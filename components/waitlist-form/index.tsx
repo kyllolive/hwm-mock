@@ -1,11 +1,9 @@
 "use client"
 import clsx from "clsx"
 import type React from "react"
-
 import { useRef, useState, useEffect } from "react"
 
 type InputForm = {
-  formAction?: (data: FormData) => Promise<{ success: true } | { success: false; error: string }>
   buttonCopy: {
     success: string
     idle: string
@@ -22,7 +20,7 @@ const STATES: Record<State, State> = {
   error: "error",
 }
 
-export function InputForm({ formAction, buttonCopy, ...props }: InputForm) {
+export function InputForm({ buttonCopy, ...props }: InputForm) {
   const [state, setState] = useState<State>(STATES.idle)
   const [error, setError] = useState<string>()
   const [value, setValue] = useState("")
@@ -42,41 +40,54 @@ export function InputForm({ formAction, buttonCopy, ...props }: InputForm) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const formEl = e.currentTarget
+
     if (state === STATES.success || state === STATES.loading) return
+
     if (errorTimeout.current) {
       clearTimeout(errorTimeout.current)
       setError(undefined)
       setState(STATES.idle)
     }
-    if (formAction && typeof formAction === "function") {
-      try {
-        setState(STATES.loading)
-        const data = await formAction(new FormData(formEl))
 
-        if (data.success) {
-          setState(STATES.success)
+    // Mock submission logic
+    setState(STATES.loading)
 
-          formEl.reset()
-          setValue("")
-        } else {
-          setState(STATES.error)
-          setError(data.error)
-          errorTimeout.current = setTimeout(() => {
-            setError(undefined)
-            setState(STATES.idle)
-          }, 3000)
-        }
-      } catch (error) {
+    // Simulate API call with setTimeout
+    setTimeout(() => {
+      // Basic email validation
+      const emailInput = formEl.querySelector('input[type="email"]') as HTMLInputElement
+      const emailValue = emailInput?.value || ""
+
+      if (!emailValue) {
         setState(STATES.error)
-        setError("There was an error while submitting the form")
-        console.error(error)
+        setError("Please enter an email address")
         errorTimeout.current = setTimeout(() => {
           setError(undefined)
           setState(STATES.idle)
         }, 3000)
+        return
       }
-    }
+
+      // Simple email regex validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(emailValue)) {
+        setState(STATES.error)
+        setError("Please enter a valid email address")
+        errorTimeout.current = setTimeout(() => {
+          setError(undefined)
+          setState(STATES.idle)
+        }, 3000)
+        return
+      }
+
+      // Simulate successful submission
+      console.log("Mock submission successful for email:", emailValue)
+      setState(STATES.success)
+      formEl.reset()
+      setValue("")
+    }, 1500) // Simulate network delay
   }
+
   const isSubmitted = state === "success"
   const inputDisabled = state === "loading"
 

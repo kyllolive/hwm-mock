@@ -1,20 +1,15 @@
-import { basehub } from "basehub";
 import { NavbarLink, NavbarLinkBackground } from "./link";
 import clsx from "clsx";
 
-export const Header = async () => {
-  const {
-    header: { navbar },
-  } = await basehub().query({
-    header: {
-      navbar: {
-        items: {
-          href: true,
-          _title: true,
-        },
-      },
-    },
-  });
+export const Header = () => {
+  // Static navbar configuration
+  const navbar = {
+    items: [
+      { href: "/", _title: "Home" },
+      { href: "/about", _title: "About" },
+      { href: "/contact", _title: "Contact" },
+    ],
+  };
 
   return (
     <div className="flex flex-col items-center justify-center">
@@ -28,12 +23,12 @@ export const Header = async () => {
         >
           {/* Animated background */}
           <NavbarLinkBackground
-            links={navbar.items.map((item) => item.href!)}
+            links={navbar.items.map((item) => item.href)}
           />
 
           {/* Navigation items */}
           {navbar.items.map(({ href, _title }) => (
-            <NavbarLink key={href} href={href ?? "/"}>
+            <NavbarLink key={href} href={href}>
               {_title}
             </NavbarLink>
           ))}

@@ -1,5 +1,4 @@
 import { ThemeProvider } from "next-themes";
-import { Settings } from "@/basehub";
 
 export function Providers({
   children,
@@ -7,8 +6,8 @@ export function Providers({
   forcedTheme,
 }: {
   children: React.ReactNode;
-  defaultTheme: Settings["defaultTheme"];
-  forcedTheme: Settings["forcedTheme"];
+  defaultTheme?: "light" | "dark" | "system";
+  forcedTheme?: "light" | "dark" | null;
 }) {
   return (
     <ThemeProvider

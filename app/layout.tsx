@@ -20,9 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.className} antialiased max-w-screen min-h-svh bg-slate-1 text-slate-12`}
-      >
+      <body className={`${geistSans.className} antialiased max-w-screen min-h-svh `}>
         <Providers defaultTheme="system" forcedTheme={null}>
           {children}
         </Providers>

@@ -30,7 +30,7 @@ export default function LandingLayout({ children }: PropsWithChildren) {
       <div className="max-w-screen-sm mx-auto w-full relative z-[1] flex flex-col min-h-screen">
         <div className="px-5 gap-8 flex flex-col flex-1 py-[12vh]">
           <Header />
-          <main className="flex justify-center">{children}</main>
+          <main className="flex justify-center bg-slate-1 text-slate-12">{children}</main>
         </div>
       </div>
     </>

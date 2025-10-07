@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogTrigger } from "@/components/ui/dialog"
+import { GetStartedModal } from "./components/get-started-modal"
 
 type OnboardingFormData = {
   step0: boolean
@@ -31,11 +33,11 @@ const onboardingSteps = [
   {
     title: "Legal Advice Disclaimer",
     description:
-      "For legal advice, please seek the assistance of an attorney. Clerky is not your attorney, nor are its employees. Clerky provides access to software and self-help materials.",
+      "For legal advice, please seek the assistance of an attorney. EnvAI is not your attorney, nor are its employees. EnvAI provides access to software and self-help materials.",
   },
   {
     title: "Terms & Privacy",
-    description: "You agree to the Clerky Terms of Service and accept Clerky's Privacy Policy.",
+    description: "You agree to the EnvAI Terms of Service and accept EnvAI's Privacy Policy.",
   },
 ]
 
@@ -54,6 +56,9 @@ export default function OnboardingPage() {
   const currentStepKey = `step${currentStep}` as keyof OnboardingFormData
   const isStepUnderstood = watch(currentStepKey)
 
+  const allStepsUnderstood =
+    watch("step0") && watch("step1") && watch("step2") && watch("step3") && watch("step4")
+
   const handleUnderstand = () => {
     setValue(currentStepKey, true)
   }
@@ -61,10 +66,6 @@ export default function OnboardingPage() {
   const handleNext = () => {
     if (currentStep < onboardingSteps.length - 1) {
       setCurrentStep(currentStep + 1)
-    } else {
-      // Navigate to dashboard or next page
-      console.log("Onboarding complete!")
-      window.location.href = "/"
     }
   }
 
@@ -75,13 +76,12 @@ export default function OnboardingPage() {
   }
 
   const currentStepData = onboardingSteps[currentStep]
-  const isLastStep = currentStep === onboardingSteps.length - 1
 
   return (
     <div className="min-h-screen flex items-center justify-center  p-4 bg-slate-1 text-slate-12">
       <div className="w-full max-w-3xl">
         <div className="mb-6">
-          <p className="text-sm text-gray-600">Kyle Cuizon</p>
+          <p className="text-sm text-gray-600">Juan Dela Cruz</p>
         </div>
 
         <h1 className="text-3xl font-normal text-gray-900 mb-8">{currentStepData.title}</h1>
@@ -132,7 +132,6 @@ export default function OnboardingPage() {
             <div className="flex justify-center">
               <Button
                 onClick={handleUnderstand}
-                variant="destructive"
                 className="py-4 px-12 font-semibold text-lg shadow-md hover:shadow-lg transition-all"
               >
                 I Understand
@@ -141,44 +140,39 @@ export default function OnboardingPage() {
           )}
         </div>
 
-        {isStepUnderstood && (
-          <div className="flex items-center justify-center gap-3 mb-12">
-            <Button
-              onClick={handlePrevious}
-              disabled={currentStep === 0}
-              className="text-gray-400 hover:text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-              aria-label="Previous step"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </Button>
-            <span className="text-gray-500 text-sm font-normal">
-              {currentStep + 1}/{onboardingSteps.length}
-            </span>
-            <Button
-              onClick={handleNext}
-              disabled={currentStep === onboardingSteps.length - 1}
-              className="text-gray-400 hover:text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-              aria-label="Next step"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </Button>
-          </div>
-        )}
-        <div className="flex gap-4">
+        <div className="flex items-center justify-center gap-8 mb-12">
+          <Button
+            onClick={handlePrevious}
+            disabled={currentStep === 0 || !isStepUnderstood}
+            size="icon"
+            variant="ghost"
+            aria-label="Previous step"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </Button>
+          <span className="text-gray-500 text-sm font-normal">
+            {currentStep + 1}/{onboardingSteps.length}
+          </span>
+          <Button
+            onClick={handleNext}
+            disabled={!isStepUnderstood}
+            size="icon"
+            aria-label="Next step"
+            variant="ghost"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </Button>
+        </div>
+        <div className="flex gap-8">
           <Button
             onClick={handlePrevious}
             disabled={currentStep === 0}
@@ -187,13 +181,17 @@ export default function OnboardingPage() {
           >
             Previous
           </Button>
-          <Button
-            onClick={handleNext}
-            disabled={!isStepUnderstood}
-            className="flex-1 py-3 px-6 bg-blue-600 hover:bg-blue-700 font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-blue-600"
-          >
-            {isLastStep ? "Get Started" : "Next"}
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                disabled={!allStepsUnderstood}
+                className="flex-1 py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-blue-600"
+              >
+                Get Started
+              </Button>
+            </DialogTrigger>
+            <GetStartedModal />
+          </Dialog>
         </div>
       </div>
     </div>

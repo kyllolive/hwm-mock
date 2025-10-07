@@ -1,5 +1,5 @@
-import { NavbarLink, NavbarLinkBackground } from "./link";
-import clsx from "clsx";
+import { NavbarLink, NavbarLinkBackground } from "./link"
+import clsx from "clsx"
 
 export const Header = () => {
   // Static navbar configuration
@@ -7,9 +7,9 @@ export const Header = () => {
     items: [
       { href: "/", _title: "Home" },
       { href: "/about", _title: "About" },
-      { href: "/contact", _title: "Contact" },
+      { href: "/alpha/login", _title: "Alpha" },
     ],
-  };
+  }
 
   return (
     <div className="flex flex-col items-center justify-center">
@@ -22,9 +22,7 @@ export const Header = () => {
           )}
         >
           {/* Animated background */}
-          <NavbarLinkBackground
-            links={navbar.items.map((item) => item.href)}
-          />
+          <NavbarLinkBackground links={navbar.items.map((item) => item.href)} />
 
           {/* Navigation items */}
           {navbar.items.map(({ href, _title }) => (
@@ -35,5 +33,5 @@ export const Header = () => {
         </div>
       </nav>
     </div>
-  );
-};
+  )
+}

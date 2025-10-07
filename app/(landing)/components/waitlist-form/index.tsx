@@ -92,13 +92,13 @@ export function InputForm({ buttonCopy, ...props }: InputForm) {
   const inputDisabled = state === "loading"
 
   return (
-    <form className="flex flex-col gap-2 w-full relative" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-2 w-full relative max-w-md mx-auto" onSubmit={handleSubmit}>
       <div className="flex items-center justify-between gap-3 relative">
         <input
           {...props}
           value={value}
           className={clsx(
-            "flex-1 text-sm pl-4 pr-28 py-2 h-11 bg-gray-11/5 cursor-text rounded-full text-gray-12 placeholder:text-gray-9 border border-gray-11/10",
+            "flex-1 text-sm pl-5 pr-32 py-3 h-12 bg-white/80 dark:bg-gray-11/10 cursor-text rounded-full text-gray-12 placeholder:text-gray-9 border border-gray-11/20 focus:outline-none focus:ring-2 focus:ring-gray-12/20 focus:border-transparent transition-all shadow-sm"
           )}
           disabled={inputDisabled}
           onChange={(e) => setValue(e.target.value)}
@@ -111,12 +111,11 @@ export function InputForm({ buttonCopy, ...props }: InputForm) {
           type="submit"
           disabled={inputDisabled}
           className={clsx(
-            "absolute h-8 px-3.5 bg-gray-12 text-gray-1 text-sm top-1/2 transform -translate-y-1/2 right-1.5 rounded-full font-medium flex gap-1 items-center",
-            "disabled:cursor-not-allowed",
+            "absolute h-9 px-5 bg-gray-12 text-gray-1 text-sm top-1/2 transform -translate-y-1/2 right-1.5 rounded-full font-medium flex gap-2 items-center transition-all hover:bg-gray-11 disabled:hover:bg-gray-12",
+            "disabled:cursor-not-allowed disabled:opacity-70",
             {
-              "bg-gray-12 text-gray-2": state === "loading",
-            },
-            inputDisabled && "cursor-not-allowed bg",
+              "bg-green-600 hover:bg-green-600": state === "success",
+            }
           )}
         >
           {state === "loading" ? (
@@ -125,20 +124,46 @@ export function InputForm({ buttonCopy, ...props }: InputForm) {
               <Loading />
             </>
           ) : isSubmitted ? (
-            buttonCopy.success
+            <>
+              <CheckIcon />
+              {buttonCopy.success}
+            </>
           ) : (
             buttonCopy.idle
           )}
         </button>
       </div>
       <div className="w-full h-2" />
-      {error && <p className="absolute text-xs text-[#ff0000] top-full -translate-y-1/2 px-2">{error}</p>}
+      {error && (
+        <p className="absolute text-xs text-red-500 dark:text-red-400 top-full -translate-y-1/2 px-4 animate-in fade-in slide-in-from-top-1 duration-200">
+          {error}
+        </p>
+      )}
     </form>
   )
 }
 
 const Loading = () => (
   <div className="flex items-center gap-2">
-    <div className="w-4 h-4 rounded-full border border-[currentColor] !border-t-[transparent] animate-spin" />
+    <div className="w-4 h-4 rounded-full border-2 border-[currentColor] !border-t-[transparent] animate-spin" />
   </div>
+)
+
+const CheckIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="animate-in zoom-in duration-200"
+  >
+    <path
+      d="M13.5 4L6 11.5L2.5 8"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
 )

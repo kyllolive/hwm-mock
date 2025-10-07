@@ -1,6 +1,7 @@
-import { InputForm } from "@/components/waitlist-form"
-import { WaitlistWrapper } from "@/components/box"
+import { InputForm } from "../(landing)/components/waitlist-form"
+import { WaitlistWrapper } from "../(landing)/components/box"
 import type { Metadata } from "next"
+import { VideoText } from "@/components/ui/video-text"
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +24,8 @@ export default function Home() {
   // Static content to replace dynamic Basehub data
   const waitlistData = {
     title: "Join Our Waitlist",
-    subtitle: "Be the first to know when we launch. Enter your email below to get early access and exclusive updates.",
+    subtitle:
+      "Be the first to know when we launch. Enter your email below to get early access and exclusive updates.",
     buttonCopy: {
       idle: "Join Waitlist",
       success: "Success!",
@@ -41,19 +43,18 @@ export default function Home() {
     <WaitlistWrapper>
       {/* Heading */}
       <div className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-medium text-slate-12 whitespace-pre-wrap text-pretty">
-          {waitlistData.title}
-        </h1>
+        <div className="relative h-[120px] w-full overflow-hidden">
+          <VideoText src="https://cdn.magicui.design/ocean-small.webm" fontSize={12}>
+            {waitlistData.title}
+          </VideoText>
+        </div>
         <div className="text-slate-10 [&>p]:tracking-tight text-pretty">
           <p>{waitlistData.subtitle}</p>
         </div>
       </div>
       {/* Form */}
       <div className="px-1 flex flex-col w-full self-stretch">
-        <InputForm
-          buttonCopy={waitlistData.buttonCopy}
-          {...waitlistData.emailInput}
-        />
+        <InputForm buttonCopy={waitlistData.buttonCopy} {...waitlistData.emailInput} />
       </div>
     </WaitlistWrapper>
   )

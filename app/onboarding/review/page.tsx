@@ -19,7 +19,7 @@ export default function ReviewPage() {
     markSectionComplete("review")
     toast.success("DENR Application submitted successfully!")
     resetStore()
-    router.push("/projects")
+    router.push("/dashboard")
   }
 
   const InfoRow = ({ label, value }: { label: string; value?: string }) => {
@@ -44,7 +44,10 @@ export default function ReviewPage() {
     <div className="mb-8 last:mb-0">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-medium text-gray-900">{title}</h3>
-        <Link href={editLink} className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium">
+        <Link
+          href={editLink}
+          className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
+        >
           Edit
         </Link>
       </div>
@@ -91,49 +94,49 @@ export default function ReviewPage() {
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
           <h2 className="text-2xl font-medium text-gray-900 mb-8">Application Information</h2>
 
-        <Section title="Company Information" editLink="/onboarding">
-          <InfoRow label="Company Name" value={formData.companyName} />
-          <InfoRow label="Company Address" value={formData.companyAddress} />
-        </Section>
-
-        <Section title="Project Details" editLink="/onboarding">
-          <InfoRow label="Project Name" value={formData.projectName} />
-          <InfoRow label="Project Address" value={formData.projectAddress} />
-          <InfoRow label="Nature of Business" value={formData.natureOfBusiness} />
-          <InfoRow label="Owner/Proponent" value={formData.ownerProponent} />
-        </Section>
-
-        <Section title="Contact Person" editLink="/onboarding">
-          <InfoRow label="Full Name" value={formData.contactName} />
-          <InfoRow label="Phone Number" value={formData.contactPhone} />
-          <InfoRow label="Email Address" value={formData.contactEmail} />
-        </Section>
-
-        {(formData.managingHeadEmail ||
-          formData.managingHeadContact ||
-          formData.pcoEmail ||
-          formData.pcoContact) && (
-          <Section title="Additional Contacts" editLink="/onboarding">
-            {(formData.managingHeadEmail || formData.managingHeadContact) && (
-              <>
-                <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3">
-                  Managing Head
-                </div>
-                <InfoRow label="Email" value={formData.managingHeadEmail} />
-                <InfoRow label="Contact Number" value={formData.managingHeadContact} />
-              </>
-            )}
-            {(formData.pcoEmail || formData.pcoContact) && (
-              <>
-                <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3 mt-3">
-                  Pollution Control Officer
-                </div>
-                <InfoRow label="Email" value={formData.pcoEmail} />
-                <InfoRow label="Contact Number" value={formData.pcoContact} />
-              </>
-            )}
+          <Section title="Company Information" editLink="/onboarding">
+            <InfoRow label="Company Name" value={formData.companyName} />
+            <InfoRow label="Company Address" value={formData.companyAddress} />
           </Section>
-        )}
+
+          <Section title="Project Details" editLink="/onboarding">
+            <InfoRow label="Project Name" value={formData.projectName} />
+            <InfoRow label="Project Address" value={formData.projectAddress} />
+            <InfoRow label="Nature of Business" value={formData.natureOfBusiness} />
+            <InfoRow label="Owner/Proponent" value={formData.ownerProponent} />
+          </Section>
+
+          <Section title="Contact Person" editLink="/onboarding">
+            <InfoRow label="Full Name" value={formData.contactName} />
+            <InfoRow label="Phone Number" value={formData.contactPhone} />
+            <InfoRow label="Email Address" value={formData.contactEmail} />
+          </Section>
+
+          {(formData.managingHeadEmail ||
+            formData.managingHeadContact ||
+            formData.pcoEmail ||
+            formData.pcoContact) && (
+            <Section title="Additional Contacts" editLink="/onboarding">
+              {(formData.managingHeadEmail || formData.managingHeadContact) && (
+                <>
+                  <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3">
+                    Managing Head
+                  </div>
+                  <InfoRow label="Email" value={formData.managingHeadEmail} />
+                  <InfoRow label="Contact Number" value={formData.managingHeadContact} />
+                </>
+              )}
+              {(formData.pcoEmail || formData.pcoContact) && (
+                <>
+                  <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3 mt-3">
+                    Pollution Control Officer
+                  </div>
+                  <InfoRow label="Email" value={formData.pcoEmail} />
+                  <InfoRow label="Contact Number" value={formData.pcoContact} />
+                </>
+              )}
+            </Section>
+          )}
         </div>
 
         {/* Documents Review */}

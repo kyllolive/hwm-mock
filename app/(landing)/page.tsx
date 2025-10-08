@@ -48,7 +48,7 @@ export default function Home() {
             {waitlistData.title}
           </VideoText>
         </div>
-        <div className="text-slate-10 [&>p]:tracking-tight text-pretty">
+        <div className="[&>p]:tracking-tight text-pretty">
           <p>{waitlistData.subtitle}</p>
         </div>
       </div>

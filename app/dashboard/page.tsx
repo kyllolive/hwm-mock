@@ -19,32 +19,48 @@ import {
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-6 p-6">
-      {/* Top Section: 2-column layout */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Left Column: Welcome + Projects */}
-        <div className="space-y-6">
-          <WelcomeSection userInfo={userInfo} />
-          <ProjectsSection projects={projects} projectLimits={projectLimits} />
+    <div className="min-h-screen bg-slate-50/50">
+      <div className="max-w-7xl mx-auto p-6 space-y-6">
+        {/* Welcome Header - Full Width */}
+        <WelcomeSection userInfo={userInfo} />
+
+        {/* Main Content Grid */}
+        <div className="grid gap-6 lg:grid-cols-3">
+          {/* Left Column - Projects & Quick Actions */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Projects Section */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <ProjectsSection projects={projects} projectLimits={projectLimits} />
+            </div>
+
+            {/* Permits Table */}
+            <PermitsTable permits={permits} />
+          </div>
+
+          {/* Right Column - Activity & Actions */}
+          <div className="space-y-6">
+            {/* Quick Actions */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <QuickActions />
+            </div>
+
+            {/* Upcoming Deadlines */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <UpcomingDeadlines deadlines={upcomingDeadlines} />
+            </div>
+
+            {/* Recent Activity */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <RecentActivity activities={recentActivity} />
+            </div>
+          </div>
         </div>
 
-        {/* Right Column: Quick Actions + Deadlines + Activity */}
-        <div className="space-y-6">
-          <QuickActions />
-          <UpcomingDeadlines deadlines={upcomingDeadlines} />
-          <RecentActivity activities={recentActivity} />
+        {/* Bottom Section - Insights & Upgrade */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ComplianceInsights trendData={complianceTrend} stats={quickStats} />
+          <UpgradeCard />
         </div>
-      </div>
-
-      {/* Middle Section: Permits Table (full width) */}
-      <div>
-        <PermitsTable permits={permits} />
-      </div>
-
-      {/* Bottom Section: Upgrade Card + Compliance Insights */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <UpgradeCard />
-        <ComplianceInsights trendData={complianceTrend} stats={quickStats} />
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
@@ -9,6 +9,21 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation"
 import { useOnboardingStore } from "@/lib/store/onboarding-store"
+import { FormSection } from "./components/form-section"
+import { StepNavigation } from "./components/step-navigation"
+import { AutoSaveIndicator } from "./components/auto-save-indicator"
+import {
+  Building2,
+  Briefcase,
+  User,
+  Users,
+  MapPin,
+  Phone,
+  Mail,
+  FileText,
+  ChevronRight,
+  Info
+} from "lucide-react"
 
 // Form validation schema
 const formSchema = z.object({
@@ -29,23 +44,20 @@ const formSchema = z.object({
 
 export type OnboardingFormData = z.infer<typeof formSchema>
 
-const sections = [
-  { id: "company", name: "Company Information" },
-  { id: "project", name: "Project Details" },
-  { id: "contact", name: "Contact Person" },
-  { id: "additional", name: "Additional Contacts" },
+const formSteps = [
+  { id: "company", title: "Company Information", icon: Building2 },
+  { id: "project", title: "Project Details", icon: Briefcase },
+  { id: "contact", title: "Contact Person", icon: User },
+  { id: "additional", title: "Additional Contacts", icon: Users },
 ]
 
 export default function OnboardingPage() {
   const router = useRouter()
-  const [activeSection, setActiveSection] = useState("company")
+  const [currentStep, setCurrentStep] = useState(0)
   const [isHydrated, setIsHydrated] = useState(false)
-
-  // Section refs for scrolling
-  const companyRef = useRef<HTMLDivElement>(null)
-  const projectRef = useRef<HTMLDivElement>(null)
-  const contactRef = useRef<HTMLDivElement>(null)
-  const additionalRef = useRef<HTMLDivElement>(null)
+  const [isSaving, setIsSaving] = useState(false)
+  const [lastSaved, setLastSaved] = useState<Date | null>(null)
+  const [collapsedSections, setCollapsedSections] = useState<string[]>([])
 
   // Get Zustand store
   const formData = useOnboardingStore((state) => state.formData)
@@ -68,7 +80,14 @@ export default function OnboardingPage() {
     if (!isHydrated) return
 
     const subscription = form.watch((value) => {
+      setIsSaving(true)
       updateFormData(value as Partial<OnboardingFormData>)
+
+      // Simulate save delay
+      setTimeout(() => {
+        setIsSaving(false)
+        setLastSaved(new Date())
+      }, 500)
     })
     return () => subscription.unsubscribe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -91,466 +110,492 @@ export default function OnboardingPage() {
     router.push("/onboarding/documents")
   }
 
+  const handleNextStep = () => {
+    if (currentStep < formSteps.length - 1) {
+      setCurrentStep(currentStep + 1)
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }
+
+  const handlePreviousStep = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1)
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }
+
+  const toggleSection = (sectionId: string) => {
+    setCollapsedSections(prev =>
+      prev.includes(sectionId)
+        ? prev.filter(id => id !== sectionId)
+        : [...prev, sectionId]
+    )
+  }
+
   const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
 
-  const scrollToSection = (ref: React.RefObject<HTMLDivElement | null>, sectionId: string) => {
-    setActiveSection(sectionId)
-    ref.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case 0: // Company Information
+        return (
+          <FormSection
+            title="Company Information"
+            description="Enter your company's legal information"
+            icon={<Building2 className="w-5 h-5 text-slate-600" />}
+          >
+            <FormField
+              control={form.control}
+              name="companyName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Company Name
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., Acme Environmental Solutions Inc."
+                      {...field}
+                      className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Enter the full legal name of your company as registered with DTI or SEC
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="companyAddress"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Company Address
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., 123 Main Street, Barangay San Roque, Quezon City, Metro Manila"
+                      {...field}
+                      className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Complete business address including barangay, city, and region
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </FormSection>
+        )
+
+      case 1: // Project Details
+        return (
+          <FormSection
+            title="Project Details"
+            description="Provide information about your project or facility"
+            icon={<Briefcase className="w-5 h-5 text-slate-600" />}
+          >
+            <FormField
+              control={form.control}
+              name="projectName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Project Name
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., Metro Manila Wastewater Treatment Facility"
+                      {...field}
+                      className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    The official name or designation of your project or facility
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="projectAddress"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Project Address
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., Lot 5 Block 3, Industrial Park, Calamba, Laguna"
+                      {...field}
+                      className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Complete address where the project/facility is located
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="natureOfBusiness"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Nature of Business
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., Manufacturing - Electronics Assembly, Food Processing, Mining Operations"
+                      {...field}
+                      className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Describe the type of business or industrial activity conducted at this facility
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="ownerProponent"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Owner/Proponent
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., Juan Dela Cruz or Acme Environmental Solutions Inc."
+                      {...field}
+                      className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                    />
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Name of the individual or organization that owns or is proposing this project
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </FormSection>
+        )
+
+      case 2: // Contact Person
+        return (
+          <FormSection
+            title="Primary Contact Person"
+            description="Who should we contact about this application?"
+            icon={<User className="w-5 h-5 text-slate-600" />}
+          >
+            <FormField
+              control={form.control}
+              name="contactName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Full Name
+                  </FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <Input
+                        placeholder="e.g., Maria Santos"
+                        {...field}
+                        className="pl-10 mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </div>
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Name of the person who will be the primary point of contact
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="contactPhone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Phone Number
+                  </FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <Input
+                        placeholder="e.g., +63 917 123 4567"
+                        {...field}
+                        className="pl-10 mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </div>
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Mobile or landline number where the contact person can be reached
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="contactEmail"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-slate-700">
+                    Email Address
+                  </FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <Input
+                        type="email"
+                        placeholder="e.g., maria.santos@company.com"
+                        {...field}
+                        className="pl-10 mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </div>
+                  </FormControl>
+                  <FormDescription className="text-xs text-slate-500 mt-1">
+                    Email address for receiving updates and official communications from DENR
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </FormSection>
+        )
+
+      case 3: // Additional Contacts
+        return (
+          <div className="space-y-6">
+            {/* Info Banner */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex gap-3">
+              <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+              <div className="text-sm text-blue-800">
+                <p className="font-medium mb-1">Optional Information</p>
+                <p>These contacts are not required but can help with better coordination and communication throughout the permit process.</p>
+              </div>
+            </div>
+
+            {/* Managing Head Section */}
+            <FormSection
+              title="Managing Head"
+              description="Department head or managing director"
+              icon={<User className="w-5 h-5 text-slate-600" />}
+              isCollapsible
+              isCollapsed={collapsedSections.includes("managing-head")}
+              onToggleCollapse={() => toggleSection("managing-head")}
+            >
+              <FormField
+                control={form.control}
+                name="managingHeadEmail"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium text-slate-700">Email Address</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        placeholder="e.g., director@company.com"
+                        {...field}
+                        className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </FormControl>
+                    <FormDescription className="text-xs text-slate-500 mt-1">
+                      Email of the department head or managing director
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="managingHeadContact"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium text-slate-700">Contact Number</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="e.g., +63 917 987 6543"
+                        {...field}
+                        className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </FormControl>
+                    <FormDescription className="text-xs text-slate-500 mt-1">
+                      Phone number of the managing head
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </FormSection>
+
+            {/* PCO Section */}
+            <FormSection
+              title="Pollution Control Officer (PCO)"
+              description="Designated environmental compliance officer"
+              icon={<FileText className="w-5 h-5 text-slate-600" />}
+              isCollapsible
+              isCollapsed={collapsedSections.includes("pco")}
+              onToggleCollapse={() => toggleSection("pco")}
+            >
+              <FormField
+                control={form.control}
+                name="pcoEmail"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium text-slate-700">Email Address</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        placeholder="e.g., pco@company.com"
+                        {...field}
+                        className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </FormControl>
+                    <FormDescription className="text-xs text-slate-500 mt-1">
+                      Email of the designated Pollution Control Officer
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="pcoContact"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium text-slate-700">Contact Number</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="e.g., +63 917 555 1234"
+                        {...field}
+                        className="mt-1 border-slate-200 focus:border-blue-500 focus:ring-blue-500 hover:border-slate-300 transition-colors"
+                      />
+                    </FormControl>
+                    <FormDescription className="text-xs text-slate-500 mt-1">
+                      Phone number of the PCO
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </FormSection>
+          </div>
+        )
+    }
   }
 
   return (
-    <div className="flex min-h-screen bg-white">
-      {/* Main Content Area */}
-      <div className="flex-1 overflow-auto bg-gray-50">
-        <div className="max-w-5xl mx-auto py-12 px-16">
-          <h1 className="text-3xl font-normal text-gray-900 mb-16">Enter Information</h1>
-
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-12">
-              {/* Company Information Section */}
-              <div ref={companyRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Company Information</h2>
-                  <div className="space-y-8">
-                  <FormField
-                    control={form.control}
-                    name="companyName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Company Name
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., Acme Environmental Solutions Inc."
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Enter the full legal name of your company as registered with DTI or SEC
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="companyAddress"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Company Address
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., 123 Main Street, Barangay San Roque, Quezon City, Metro Manila"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Complete business address including barangay, city, and region
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                </div>
-              </div>
-
-              {/* Project Details Section */}
-              <div ref={projectRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Project Details</h2>
-                  <div className="space-y-8">
-                  <FormField
-                    control={form.control}
-                    name="projectName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Project Name
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., Metro Manila Wastewater Treatment Facility"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          The official name or designation of your project or facility
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="projectAddress"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Project Address
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., Lot 5 Block 3, Industrial Park, Calamba, Laguna"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Complete address where the project/facility is located
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="natureOfBusiness"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Nature of Business
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., Manufacturing - Electronics Assembly, Food Processing, Mining Operations"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Describe the type of business or industrial activity conducted at this facility
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="ownerProponent"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Owner/Proponent
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., Juan Dela Cruz or Acme Environmental Solutions Inc."
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Name of the individual or organization that owns or is proposing this project
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                </div>
-              </div>
-
-              {/* Contact Person Section */}
-              <div ref={contactRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Contact Person</h2>
-                  <div className="space-y-8">
-                  <FormField
-                    control={form.control}
-                    name="contactName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Full Name
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., Maria Santos"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Name of the person who will be the primary point of contact
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="contactPhone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Phone Number
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="e.g., +63 917 123 4567"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Mobile or landline number where the contact person can be reached
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="contactEmail"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-sm font-medium text-gray-700">
-                          Email Address
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            type="email"
-                            placeholder="e.g., maria.santos@company.com"
-                            {...field}
-                            className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                          />
-                        </FormControl>
-                        <FormDescription className="text-xs text-gray-500 mt-1">
-                          Email address for receiving updates and official communications from DENR
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                </div>
-              </div>
-
-              {/* Additional Contacts Section */}
-              <div ref={additionalRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Additional Contacts</h2>
-
-                  <div className="bg-blue-50 border border-blue-200 rounded-md p-4 mb-8">
-                  <p className="text-sm text-blue-800">
-                    <strong>Optional:</strong> These contacts are not required but can help with better coordination and communication throughout the permit process.
-                  </p>
-                </div>
-
-                <div className="space-y-10">
-                  {/* Managing Head Section */}
-                  <div className="space-y-8">
-                    <h3 className="text-lg font-medium text-gray-900">Managing Head</h3>
-                    <div className="space-y-8">
-                      <FormField
-                        control={form.control}
-                        name="managingHeadEmail"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-sm font-medium text-gray-700">Email Address</FormLabel>
-                            <FormControl>
-                              <Input
-                                type="email"
-                                placeholder="e.g., director@company.com"
-                                {...field}
-                                className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                              />
-                            </FormControl>
-                            <FormDescription className="text-xs text-gray-500 mt-1">
-                              Email of the department head or managing director
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="managingHeadContact"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-sm font-medium text-gray-700">Contact Number</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="e.g., +63 917 987 6543"
-                                {...field}
-                                className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                              />
-                            </FormControl>
-                            <FormDescription className="text-xs text-gray-500 mt-1">
-                              Phone number of the managing head
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                  </div>
-
-                  {/* PCO Section */}
-                  <div className="space-y-8">
-                    <h3 className="text-lg font-medium text-gray-900">
-                      Pollution Control Officer (PCO)
-                    </h3>
-                    <div className="space-y-8">
-                      <FormField
-                        control={form.control}
-                        name="pcoEmail"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-sm font-medium text-gray-700">Email Address</FormLabel>
-                            <FormControl>
-                              <Input
-                                type="email"
-                                placeholder="e.g., pco@company.com"
-                                {...field}
-                                className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                              />
-                            </FormControl>
-                            <FormDescription className="text-xs text-gray-500 mt-1">
-                              Email of the designated Pollution Control Officer
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="pcoContact"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-sm font-medium text-gray-700">Contact Number</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="e.g., +63 917 555 1234"
-                                {...field}
-                                className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                              />
-                            </FormControl>
-                            <FormDescription className="text-xs text-gray-500 mt-1">
-                              Phone number of the PCO
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                  </div>
-                </div>
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <div className="pt-8 flex gap-3">
-                <Button
-                  type="submit"
-                  className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white"
-                  disabled={form.formState.isSubmitting}
-                >
-                  {form.formState.isSubmitting ? "Saving..." : "Continue to Documents"}
-                </Button>
-                {isDevelopment && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handleSkip}
-                    className="px-6 py-2"
-                  >
-                    Skip (Dev)
-                  </Button>
-                )}
-              </div>
-            </form>
-          </Form>
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="max-w-4xl mx-auto px-6 py-12">
+        {/* Page Header */}
+        <div className="mb-12 text-center">
+          <h1 className="text-3xl font-light text-slate-900 mb-2">Enter Information</h1>
+          <p className="text-slate-500">Complete your company and project details</p>
         </div>
-      </div>
 
-      {/* Right Sidebar - Card with Navigation + Summary */}
-      <div className="w-96 bg-gray-50 flex-shrink-0 py-8 px-6">
-        <div className="sticky top-8">
-          <div className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-            {/* Card Header with Icon */}
-            <div className="border-b border-gray-200 px-6 py-4">
-              <div className="flex items-center justify-center gap-8">
-                <button className="p-2 hover:bg-gray-50 rounded transition-colors">
-                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+        {/* Progress Steps */}
+        <div className="mb-12">
+          <div className="flex justify-between items-center relative">
+            {/* Progress Line */}
+            <div className="absolute left-0 right-0 top-5 h-0.5 bg-slate-200" />
+            <div
+              className="absolute left-0 top-5 h-0.5 bg-blue-600 transition-all duration-500"
+              style={{ width: `${(currentStep / (formSteps.length - 1)) * 100}%` }}
+            />
 
-            {/* Card Content */}
-            <div className="px-6 py-6">
-              {/* Form Section Navigation */}
-              <nav className="mb-8 space-y-1">
-                {sections.map((section) => (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() => {
-                      if (section.id === "company") scrollToSection(companyRef, section.id)
-                      if (section.id === "project") scrollToSection(projectRef, section.id)
-                      if (section.id === "contact") scrollToSection(contactRef, section.id)
-                      if (section.id === "additional") scrollToSection(additionalRef, section.id)
-                    }}
+            {/* Step Indicators */}
+            {formSteps.map((step, index) => {
+              const Icon = step.icon
+              const isActive = index === currentStep
+              const isCompleted = index < currentStep
+
+              return (
+                <button
+                  key={step.id}
+                  onClick={() => setCurrentStep(index)}
+                  className="relative z-10 flex flex-col items-center gap-2 bg-white"
+                >
+                  <div
                     className={`
-                      w-full text-left px-3 py-2.5 text-sm rounded transition-colors flex items-center gap-2.5
-                      ${activeSection === section.id ? "text-blue-600 font-medium" : "text-gray-600 hover:text-gray-900"}
+                      w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300
+                      ${
+                        isActive
+                          ? "bg-blue-600 text-white shadow-lg shadow-blue-200 scale-110"
+                          : isCompleted
+                          ? "bg-blue-600 text-white"
+                          : "bg-white border-2 border-slate-200 text-slate-400"
+                      }
                     `}
                   >
-                    <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${activeSection === section.id ? "bg-blue-600" : "bg-gray-300"}`} />
-                    {section.name}
-                  </button>
-                ))}
-              </nav>
-
-              {/* Divider */}
-              <div className="border-t border-gray-200 mb-6"></div>
-
-              {/* Summary Section */}
-              <div>
-                <h3 className="text-sm font-semibold text-gray-900 mb-6">SUMMARY</h3>
-                <div className="space-y-6 text-sm">
-                  <div>
-                    <div className="text-blue-600 font-medium mb-2">Company Name</div>
-                    <div className="text-gray-600">{form.watch("companyName") || "—"}</div>
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Name</div>
-                    <div className="text-gray-600">{form.watch("contactName") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Email</div>
-                    <div className="text-gray-600">{form.watch("contactEmail") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Phone</div>
-                    <div className="text-gray-600">{form.watch("contactPhone") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Address</div>
-                    <div className="text-gray-600">{form.watch("companyAddress") || "—"}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  <span
+                    className={`
+                      text-xs whitespace-nowrap transition-colors
+                      ${isActive ? "text-blue-600 font-medium" : "text-slate-500"}
+                    `}
+                  >
+                    {step.title}
+                  </span>
+                </button>
+              )
+            })}
           </div>
         </div>
+
+        {/* Auto-save Indicator */}
+        <div className="flex justify-end mb-6">
+          <AutoSaveIndicator isSaving={isSaving} lastSaved={lastSaved} />
+        </div>
+
+        {/* Form Content */}
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            {renderStepContent()}
+
+            {/* Navigation */}
+            <StepNavigation
+              currentStep={currentStep}
+              totalSteps={formSteps.length}
+              onNext={currentStep === formSteps.length - 1 ? form.handleSubmit(onSubmit) : handleNextStep}
+              onPrevious={handlePreviousStep}
+              isSubmitting={form.formState.isSubmitting}
+              nextLabel={currentStep === formSteps.length - 1 ? "Continue to Documents" : undefined}
+            />
+
+            {/* Dev Mode Skip Button */}
+            {isDevelopment && currentStep === formSteps.length - 1 && (
+              <div className="flex justify-center">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleSkip}
+                  className="text-xs text-slate-500"
+                >
+                  Skip (Dev Mode)
+                </Button>
+              </div>
+            )}
+          </form>
+        </Form>
       </div>
     </div>
   )

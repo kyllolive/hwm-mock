@@ -233,4 +233,165 @@ When `NEXT_PUBLIC_NODE_ENV === "development"`:
 
 ---
 
-**Last Updated:** 2025-10-08
+## Dashboard Design System
+
+This section defines the modern, Vercel/Supabase-inspired styling patterns used in the dashboard (`/app/dashboard/*`).
+
+### Design Philosophy
+- **Minimalist & Clean**: Remove visual clutter, focus on content
+- **Subtle Animations**: Micro-interactions for better UX
+- **Consistent Icons**: Lucide React icons throughout (no emojis)
+- **Widget-based Layout**: Smaller, focused components
+- **Better Visual Hierarchy**: Strategic use of size, color, and spacing
+
+### Dashboard Layout Structure
+
+```tsx
+// Main dashboard container with subtle background
+<div className="min-h-screen bg-slate-50/50">
+  <div className="max-w-7xl mx-auto p-6 space-y-6">
+    {/* Dashboard content */}
+  </div>
+</div>
+```
+
+### Component Patterns
+
+#### Welcome Header Widget
+```tsx
+// Gradient header with stats pills
+<div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 p-8">
+  {/* Time-based greeting */}
+  <h1 className="text-2xl font-light text-slate-900">Good morning, Name</h1>
+
+  {/* Stat pills */}
+  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200">
+    <Icon className="w-4 h-4 text-slate-600" />
+    <span className="text-sm font-medium">Label</span>
+    <span className="text-lg font-semibold">Value</span>
+  </div>
+</div>
+```
+
+#### Icon Action Cards
+```tsx
+// Hover-lift action buttons with shortcuts
+<button className="group relative flex flex-col items-center justify-center p-6 bg-white rounded-xl border border-slate-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+  <span className="absolute top-2 right-2 text-[10px] font-mono text-slate-400 opacity-0 group-hover:opacity-100">⌘N</span>
+  <Icon className="w-5 h-5 text-slate-600 group-hover:text-slate-900 mb-2" />
+  <span className="text-sm font-medium">Action</span>
+</button>
+```
+
+#### Timeline Widget
+```tsx
+// Vertical timeline with priority dots
+<div className="relative flex gap-3 group">
+  {/* Timeline dot and line */}
+  <div className="flex flex-col items-center">
+    <div className="w-2 h-2 rounded-full bg-red-500 ring-4 ring-white" />
+    <div className="w-0.5 h-full bg-slate-200" />
+  </div>
+
+  {/* Content card */}
+  <div className="flex-1 p-3 rounded-lg bg-white border border-slate-200 group-hover:shadow-sm">
+    {/* Timeline content */}
+  </div>
+</div>
+```
+
+#### Activity Feed Items
+```tsx
+// Activity with icon badges and user avatars
+<div className="group flex items-start gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:shadow-sm">
+  {/* Activity icon */}
+  <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+    <Icon className="w-3.5 h-3.5" />
+  </div>
+
+  {/* User avatar */}
+  <div className="w-4 h-4 rounded-full bg-slate-200 flex items-center justify-center">
+    <span className="text-[9px] font-medium">JD</span>
+  </div>
+</div>
+```
+
+#### Project Cards
+```tsx
+// Minimal project cards with progress rings
+<div className="group relative bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md">
+  {/* Project icon */}
+  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+    <Building2 className="w-5 h-5 text-slate-600" />
+  </div>
+
+  {/* Progress ring */}
+  <svg className="w-12 h-12 -rotate-90">
+    <circle cx="24" cy="24" r="20" strokeWidth="3" className="text-slate-200" />
+    <circle cx="24" cy="24" r="20" strokeWidth="3" strokeDasharray="126" className="text-blue-600" />
+  </svg>
+
+  {/* Status pills */}
+  <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-50 text-emerald-600">
+    <CheckCircle className="w-3 h-3" />
+    <span className="text-xs font-medium">Approved</span>
+  </div>
+</div>
+```
+
+### Dashboard Color Palette
+
+- **Background:** `bg-slate-50/50` (subtle gray background)
+- **Cards:** `bg-white` with `border-slate-200`
+- **Text Primary:** `text-slate-900`
+- **Text Secondary:** `text-slate-700`
+- **Text Tertiary:** `text-slate-500`
+- **Success:** `text-emerald-600`, `bg-emerald-50`
+- **Warning:** `text-amber-600`, `bg-amber-50`
+- **Error:** `text-red-600`, `bg-red-50`
+- **Info:** `text-blue-600`, `bg-blue-50`
+
+### Icon System
+
+Using Lucide React icons consistently:
+- **Actions:** Plus, FileText, Calendar, MessageCircle
+- **Status:** CheckCircle, Clock, AlertCircle, AlertTriangle
+- **Navigation:** ChevronRight, MoreVertical, MoreHorizontal
+- **Metrics:** TrendingUp, TrendingDown, Activity
+- **Buildings:** Building2, Warehouse, Building
+
+### Micro-interactions
+
+```css
+/* Hover lift effect */
+hover:-translate-y-0.5
+
+/* Smooth transitions */
+transition-all duration-200
+
+/* Opacity reveals */
+opacity-0 group-hover:opacity-100
+
+/* Shadow on hover */
+hover:shadow-md
+
+/* Color transitions */
+hover:text-slate-900 transition-colors
+```
+
+### Dashboard Quick Reference
+
+| Component | Key Classes | Description |
+|-----------|------------|-------------|
+| Background | `bg-slate-50/50` | Subtle gray background |
+| Cards | `bg-white rounded-xl border border-slate-200` | Clean white cards |
+| Hover Effects | `hover:shadow-md hover:-translate-y-0.5` | Lift on hover |
+| Stat Pills | `bg-white/80 backdrop-blur-sm rounded-full` | Glass-morphism pills |
+| Timeline Dots | `w-2 h-2 rounded-full ring-4 ring-white` | Priority indicators |
+| Icon Badges | `w-7 h-7 rounded-full flex items-center justify-center` | Activity type badges |
+| Progress Rings | `strokeDasharray` with calculated percentage | Visual progress |
+| Status Pills | `px-2 py-1 rounded-md` with type colors | Permit status |
+
+---
+
+**Last Updated:** 2025-01-09

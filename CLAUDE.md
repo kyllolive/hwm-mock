@@ -8,12 +8,11 @@ This document defines the consistent styling patterns used across all onboarding
 
 ```tsx
 // Consistent outer container for all onboarding pages
-<div className="max-w-5xl mx-auto py-12 px-16">
-  {/* Page content */}
-</div>
+<div className="max-w-5xl mx-auto py-12 px-16">{/* Page content */}</div>
 ```
 
 **Key measurements:**
+
 - Max width: `max-w-5xl` (896px)
 - Vertical padding: `py-12` (48px top/bottom)
 - Horizontal padding: `px-16` (64px left/right)
@@ -21,53 +20,53 @@ This document defines the consistent styling patterns used across all onboarding
 ### Typography Hierarchy
 
 #### Page Title (H1)
+
 ```tsx
-<h1 className="text-3xl font-normal text-gray-900 mb-16">
-  Page Title
-</h1>
+<h1 className="text-3xl font-normal text-gray-900 mb-16">Page Title</h1>
 ```
+
 - Font size: `text-3xl` (30px)
 - Font weight: `font-normal` (400)
 - Color: `text-gray-900`
 - Bottom margin: `mb-16` (64px)
 
 #### Section Title (H2)
+
 ```tsx
-<h2 className="text-2xl font-medium text-gray-900 mb-8">
-  Section Title
-</h2>
+<h2 className="text-2xl font-medium text-gray-900 mb-8">Section Title</h2>
 ```
+
 - Font size: `text-2xl` (24px)
 - Font weight: `font-medium` (500)
 - Color: `text-gray-900`
 - Bottom margin: `mb-8` (32px)
 
 #### Subsection Title (H3)
+
 ```tsx
-<h3 className="text-lg font-medium text-gray-900">
-  Subsection Title
-</h3>
+<h3 className="text-lg font-medium text-gray-900">Subsection Title</h3>
 ```
+
 - Font size: `text-lg` (18px)
 - Font weight: `font-medium` (500)
 - Color: `text-gray-900`
 
 #### Form Labels
+
 ```tsx
-<FormLabel className="text-sm font-medium text-gray-700">
-  Field Name
-</FormLabel>
+<FormLabel className="text-sm font-medium text-gray-700">Field Name</FormLabel>
 ```
+
 - Font size: `text-sm` (14px)
 - Font weight: `font-medium` (500)
 - Color: `text-gray-700`
 
 #### Form Descriptions
+
 ```tsx
-<FormDescription className="text-xs text-gray-500 mt-1">
-  Helper text for the field
-</FormDescription>
+<FormDescription className="text-xs text-gray-500 mt-1">Helper text for the field</FormDescription>
 ```
+
 - Font size: `text-xs` (12px)
 - Color: `text-gray-500`
 - Top margin: `mt-1` (4px)
@@ -75,11 +74,11 @@ This document defines the consistent styling patterns used across all onboarding
 ### Card Components
 
 #### Main Content Card
+
 ```tsx
-<div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-  {/* Card content */}
-</div>
+<div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">{/* Card content */}</div>
 ```
+
 - Background: `bg-white`
 - Border: `border border-gray-200` (1px solid)
 - Border radius: `rounded-lg` (8px)
@@ -89,37 +88,36 @@ This document defines the consistent styling patterns used across all onboarding
 ### Spacing Standards
 
 #### Vertical Spacing Between Cards
+
 ```tsx
-<div className="space-y-12">
-  {/* Cards with 48px gap between them */}
-</div>
+<div className="space-y-12">{/* Cards with 48px gap between them */}</div>
 ```
+
 - Between major sections: `space-y-12` (48px)
 
 #### Vertical Spacing Within Cards
+
 ```tsx
-<div className="space-y-8">
-  {/* Form fields with 32px gap between them */}
-</div>
+<div className="space-y-8">{/* Form fields with 32px gap between them */}</div>
 ```
+
 - Between form fields: `space-y-8` (32px)
 
 #### Vertical Spacing for Subsections
+
 ```tsx
-<div className="mb-8">
-  {/* Section with 32px bottom margin */}
-</div>
+<div className="mb-8">{/* Section with 32px bottom margin */}</div>
 ```
+
 - Bottom margin for sections: `mb-8` (32px)
 - Bottom margin for subsection headers: `mb-6` (24px)
 
 ### Form Input Styling
 
 ```tsx
-<Input
-  className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-/>
+<Input className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500" />
 ```
+
 - Top margin: `mt-1` (4px)
 - Border color: `border-gray-300`
 - Focus border: `focus:border-blue-500`
@@ -128,13 +126,13 @@ This document defines the consistent styling patterns used across all onboarding
 ### Button Styling
 
 #### Primary Button
+
 ```tsx
-<Button className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white">
-  Button Text
-</Button>
+<Button className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white">Button Text</Button>
 ```
 
 #### Outline Button (Secondary)
+
 ```tsx
 <Button variant="outline" className="px-6 py-2">
   Button Text
@@ -155,13 +153,12 @@ This document defines the consistent styling patterns used across all onboarding
 ### Component-Specific Patterns
 
 #### File Upload Cards (Documents Page)
+
 ```tsx
 <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
   <div className="flex items-start justify-between mb-8">
     <div>
-      <h2 className="text-2xl font-medium text-gray-900 mb-2">
-        Document Title
-      </h2>
+      <h2 className="text-2xl font-medium text-gray-900 mb-2">Document Title</h2>
       <p className="text-xs text-gray-500 mt-1">Description</p>
     </div>
   </div>
@@ -170,6 +167,7 @@ This document defines the consistent styling patterns used across all onboarding
 ```
 
 #### Review Sections
+
 ```tsx
 <div className="mb-8 last:mb-0">
   <div className="flex items-center justify-between mb-6">
@@ -178,9 +176,7 @@ This document defines the consistent styling patterns used across all onboarding
       Edit
     </Link>
   </div>
-  <div className="bg-gray-50 rounded-sm p-5">
-    {/* Section content */}
-  </div>
+  <div className="bg-gray-50 rounded-sm p-5">{/* Section content */}</div>
 </div>
 ```
 
@@ -221,15 +217,15 @@ When `NEXT_PUBLIC_NODE_ENV === "development"`:
 
 ## Quick Reference
 
-| Element | Class | Value |
-|---------|-------|-------|
-| Page container | `max-w-5xl mx-auto py-12 px-16` | 896px max, 48px v-padding, 64px h-padding |
-| H1 | `text-3xl font-normal mb-16` | 30px, weight 400, 64px bottom |
-| H2 | `text-2xl font-medium mb-8` | 24px, weight 500, 32px bottom |
-| H3 | `text-lg font-medium mb-6` | 18px, weight 500, 24px bottom |
-| Card | `bg-white border border-gray-200 rounded-lg shadow-sm p-8` | White, 1px border, 8px radius, 32px padding |
-| Card spacing | `space-y-12` | 48px between cards |
-| Field spacing | `space-y-8` | 32px between fields |
+| Element        | Class                                                      | Value                                       |
+| -------------- | ---------------------------------------------------------- | ------------------------------------------- |
+| Page container | `max-w-5xl mx-auto py-12 px-16`                            | 896px max, 48px v-padding, 64px h-padding   |
+| H1             | `text-3xl font-normal mb-16`                               | 30px, weight 400, 64px bottom               |
+| H2             | `text-2xl font-medium mb-8`                                | 24px, weight 500, 32px bottom               |
+| H3             | `text-lg font-medium mb-6`                                 | 18px, weight 500, 24px bottom               |
+| Card           | `bg-white border border-gray-200 rounded-lg shadow-sm p-8` | White, 1px border, 8px radius, 32px padding |
+| Card spacing   | `space-y-12`                                               | 48px between cards                          |
+| Field spacing  | `space-y-8`                                                | 32px between fields                         |
 
 ---
 
@@ -238,6 +234,7 @@ When `NEXT_PUBLIC_NODE_ENV === "development"`:
 This section defines the modern, Vercel/Supabase-inspired styling patterns used in the dashboard (`/app/dashboard/*`).
 
 ### Design Philosophy
+
 - **Minimalist & Clean**: Remove visual clutter, focus on content
 - **Subtle Animations**: Micro-interactions for better UX
 - **Consistent Icons**: Lucide React icons throughout (no emojis)
@@ -249,15 +246,14 @@ This section defines the modern, Vercel/Supabase-inspired styling patterns used 
 ```tsx
 // Main dashboard container with subtle background
 <div className="min-h-screen bg-slate-50/50">
-  <div className="max-w-7xl mx-auto p-6 space-y-6">
-    {/* Dashboard content */}
-  </div>
+  <div className="max-w-7xl mx-auto p-6 space-y-6">{/* Dashboard content */}</div>
 </div>
 ```
 
 ### Component Patterns
 
 #### Welcome Header Widget
+
 ```tsx
 // Gradient header with stats pills
 <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 p-8">
@@ -274,16 +270,20 @@ This section defines the modern, Vercel/Supabase-inspired styling patterns used 
 ```
 
 #### Icon Action Cards
+
 ```tsx
 // Hover-lift action buttons with shortcuts
 <button className="group relative flex flex-col items-center justify-center p-6 bg-white rounded-xl border border-slate-200 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
-  <span className="absolute top-2 right-2 text-[10px] font-mono text-slate-400 opacity-0 group-hover:opacity-100">⌘N</span>
+  <span className="absolute top-2 right-2 text-[10px] font-mono text-slate-400 opacity-0 group-hover:opacity-100">
+    ⌘N
+  </span>
   <Icon className="w-5 h-5 text-slate-600 group-hover:text-slate-900 mb-2" />
   <span className="text-sm font-medium">Action</span>
 </button>
 ```
 
 #### Timeline Widget
+
 ```tsx
 // Vertical timeline with priority dots
 <div className="relative flex gap-3 group">
@@ -301,6 +301,7 @@ This section defines the modern, Vercel/Supabase-inspired styling patterns used 
 ```
 
 #### Activity Feed Items
+
 ```tsx
 // Activity with icon badges and user avatars
 <div className="group flex items-start gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:shadow-sm">
@@ -317,6 +318,7 @@ This section defines the modern, Vercel/Supabase-inspired styling patterns used 
 ```
 
 #### Project Cards
+
 ```tsx
 // Minimal project cards with progress rings
 <div className="group relative bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md">
@@ -328,7 +330,14 @@ This section defines the modern, Vercel/Supabase-inspired styling patterns used 
   {/* Progress ring */}
   <svg className="w-12 h-12 -rotate-90">
     <circle cx="24" cy="24" r="20" strokeWidth="3" className="text-slate-200" />
-    <circle cx="24" cy="24" r="20" strokeWidth="3" strokeDasharray="126" className="text-blue-600" />
+    <circle
+      cx="24"
+      cy="24"
+      r="20"
+      strokeWidth="3"
+      strokeDasharray="126"
+      className="text-blue-600"
+    />
   </svg>
 
   {/* Status pills */}
@@ -354,6 +363,7 @@ This section defines the modern, Vercel/Supabase-inspired styling patterns used 
 ### Icon System
 
 Using Lucide React icons consistently:
+
 - **Actions:** Plus, FileText, Calendar, MessageCircle
 - **Status:** CheckCircle, Clock, AlertCircle, AlertTriangle
 - **Navigation:** ChevronRight, MoreVertical, MoreHorizontal
@@ -381,16 +391,204 @@ hover:text-slate-900 transition-colors
 
 ### Dashboard Quick Reference
 
-| Component | Key Classes | Description |
-|-----------|------------|-------------|
-| Background | `bg-slate-50/50` | Subtle gray background |
-| Cards | `bg-white rounded-xl border border-slate-200` | Clean white cards |
-| Hover Effects | `hover:shadow-md hover:-translate-y-0.5` | Lift on hover |
-| Stat Pills | `bg-white/80 backdrop-blur-sm rounded-full` | Glass-morphism pills |
-| Timeline Dots | `w-2 h-2 rounded-full ring-4 ring-white` | Priority indicators |
-| Icon Badges | `w-7 h-7 rounded-full flex items-center justify-center` | Activity type badges |
-| Progress Rings | `strokeDasharray` with calculated percentage | Visual progress |
-| Status Pills | `px-2 py-1 rounded-md` with type colors | Permit status |
+| Component      | Key Classes                                             | Description            |
+| -------------- | ------------------------------------------------------- | ---------------------- |
+| Background     | `bg-slate-50/50`                                        | Subtle gray background |
+| Cards          | `bg-white rounded-xl border border-slate-200`           | Clean white cards      |
+| Hover Effects  | `hover:shadow-md hover:-translate-y-0.5`                | Lift on hover          |
+| Stat Pills     | `bg-white/80 backdrop-blur-sm rounded-full`             | Glass-morphism pills   |
+| Timeline Dots  | `w-2 h-2 rounded-full ring-4 ring-white`                | Priority indicators    |
+| Icon Badges    | `w-7 h-7 rounded-full flex items-center justify-center` | Activity type badges   |
+| Progress Rings | `strokeDasharray` with calculated percentage            | Visual progress        |
+| Status Pills   | `px-2 py-1 rounded-md` with type colors                 | Permit status          |
+
+---
+
+## Badge & Icon Component System
+
+All badge and icon components are co-located in `/app/dashboard/components/badges.tsx` using **Tabler Icons**.
+
+### Design Principles
+
+1. **Neutral Application Types** - Icons and text use `text-slate-600` (no colored backgrounds)
+2. **Colored Status Only** - Status badges use solid backgrounds (`*-600`) with white text
+3. **Action-Based Activity** - Recent Activity shows action types (not statuses)
+4. **3 Status Types Only** - Simplified to: `approved`, `pending`, `submitted`
+5. **Minimal & Clean** - Small icons, subtle styling, clear hierarchy
+
+---
+
+### StatusBadge Component
+
+Displays **colored status badges** with white text for proper contrast.
+
+**3 Status Types:**
+
+```tsx
+type ApplicationStatus = "approved" | "pending" | "submitted"
+```
+
+**Colors:**
+
+- **Approved** - `bg-emerald-600 text-white` with IconCircleCheck
+- **Pending** - `bg-amber-600 text-white` with IconClock
+- **Submitted** - `bg-blue-600 text-white` with IconFileText
+
+**Usage:**
+
+```tsx
+import { StatusBadge } from "@/app/dashboard/components/badges"
+
+<StatusBadge status="approved" size="sm" />
+<StatusBadge status="pending" size="md" />
+```
+
+**Sizes:**
+
+- `sm`: `px-1.5 py-0.5 text-[10px] gap-1`
+- `md`: `px-2 py-1 text-xs gap-1.5`
+
+**Where Used:**
+
+- Permits Overview (shows application status)
+- ~~My Projects~~ (status removed, only shows application types)
+- ~~Recent Activity~~ (replaced with ActionBadge)
+
+---
+
+### ApplicationBadge Component
+
+Displays **neutral application type badges** (no colored backgrounds).
+
+**Supported Types:**
+
+```tsx
+type ApplicationType = "ecc" | "pto" | "discharge" | "hazwaste" | "hazwasteid" | "dp"
+```
+
+**Styling:**
+
+- Text color: `text-slate-600 dark:text-slate-400`
+- No background color
+- Tabler icons (neutral colored)
+
+**Icons:**
+
+- **ECC** - IconCircleCheck
+- **PTO** - IconClock
+- **Discharge/DP** - IconFileText
+- **Hazwaste** - IconFileText
+
+**Usage:**
+
+```tsx
+import { ApplicationBadge } from "@/app/dashboard/components/badges"
+
+<ApplicationBadge type="ecc" size="sm" />
+<ApplicationBadge type="pto" size="md" />
+```
+
+**Where Used:**
+
+- Permits Overview (with StatusBadge)
+- My Projects (without status)
+
+---
+
+### ActionBadge Component
+
+Displays **minimal action type badges** for activity feeds.
+
+**6 Action Types:**
+
+```tsx
+type ActionType = "created" | "updated" | "deleted" | "uploaded" | "submitted" | "approved"
+```
+
+**Styling:**
+
+- Background: `bg-slate-50`
+- Text: `text-slate-500`
+- Border: `border-slate-200`
+- Very small and subtle
+
+**Icons:**
+
+- **Created** - IconPlus
+- **Updated** - IconEdit
+- **Deleted** - IconTrash
+- **Uploaded** - IconUpload
+- **Submitted** - IconSend
+- **Approved** - IconCircleCheck
+
+**Usage:**
+
+```tsx
+import { ActionBadge } from "@/app/dashboard/components/badges"
+
+<ActionBadge action="uploaded" size="sm" />
+<ActionBadge action="approved" size="sm" />
+```
+
+**Where Used:**
+
+- Recent Activity (replaces StatusBadge)
+
+---
+
+### Component Design Decisions
+
+#### Permits Overview
+
+```tsx
+// Shows: Application Type (neutral) + Status (colored)
+<ApplicationBadge type="ecc" size="md" />
+<StatusBadge status="approved" size="sm" />
+```
+
+#### My Projects
+
+```tsx
+// Shows: Application Type ONLY (no status)
+<ApplicationBadge type="pto" size="sm" />
+```
+
+#### Recent Activity
+
+```tsx
+// Shows: Neutral icon + Action badge (minimal)
+<div className="w-7 h-7 rounded-full bg-slate-100 text-slate-600">
+  <Icon size={14} stroke={2} />
+</div>
+<ActionBadge action="uploaded" size="sm" />
+```
+
+---
+
+### Card Layout Patterns
+
+All dashboard cards follow a **compact, Vercel-inspired** layout:
+
+```tsx
+// Individual card-based items (not parent containers)
+<div className="space-y-1.5">
+  {items.map((item) => (
+    <div className="bg-white border border-slate-200 rounded-lg p-3 hover:shadow-sm">
+      {/* Card content */}
+    </div>
+  ))}
+</div>
+```
+
+**Key measurements:**
+
+- Card padding: `p-3` (12px)
+- Card gap: `space-y-1.5` (6px)
+- Border radius: `rounded-lg` (8px)
+- Icon size: `w-7 h-7` (28px)
+- Font sizes: `text-sm`, `text-[11px]`, `text-[10px]`
+
+**No parent containers** - Cards are individual items, not wrapped in a parent card.
 
 ---
 

@@ -1,19 +1,16 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import { Project } from "../mock-data"
 import {
   Building2,
   Warehouse,
   Building,
   Plus,
-  CheckCircle,
-  Clock,
-  FileText,
-  Send,
   MoreVertical,
   TrendingUp
 } from "lucide-react"
+import { ApplicationBadge } from "./badges"
+import type { ApplicationType } from "./badges"
 
 interface ProjectsSectionProps {
   projects: Project[]
@@ -36,34 +33,6 @@ export function ProjectsSection({
         return Warehouse
       default:
         return Building
-    }
-  }
-
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case "Approved":
-        return CheckCircle
-      case "In Review":
-        return Clock
-      case "Submitted":
-        return Send
-      default:
-        return FileText
-    }
-  }
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "Approved":
-        return "text-emerald-600 bg-emerald-50"
-      case "In Review":
-        return "text-blue-600 bg-blue-50"
-      case "Submitted":
-        return "text-purple-600 bg-purple-50"
-      case "Draft":
-        return "text-slate-600 bg-slate-50"
-      default:
-        return "text-slate-600 bg-slate-50"
     }
   }
 
@@ -114,26 +83,16 @@ export function ProjectsSection({
                     <p className="text-[10px] font-medium text-slate-600 uppercase tracking-wide">
                       Permits
                     </p>
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {project.permits.map((permit, idx) => {
-                        const StatusIcon = getStatusIcon(permit.status)
-                        const colorClass = getStatusColor(permit.status)
+                        const permitType = permit.type.toLowerCase().replace(" ", "") as ApplicationType
 
                         return (
-                          <div
+                          <ApplicationBadge
                             key={idx}
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded ${colorClass}`}
-                          >
-                            <StatusIcon className="w-2.5 h-2.5" />
-                            <span className="text-[10px] font-medium">
-                              {permit.type}
-                            </span>
-                            {permit.daysElapsed && (
-                              <span className="text-[9px] opacity-75">
-                                · {permit.daysElapsed}
-                              </span>
-                            )}
-                          </div>
+                            type={permitType}
+                            size="sm"
+                          />
                         )
                       })}
                     </div>

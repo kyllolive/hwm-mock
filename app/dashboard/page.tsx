@@ -5,7 +5,6 @@ import { UpcomingDeadlines } from "./components/upcoming-deadlines"
 import { RecentActivity } from "./components/recent-activity"
 import { PermitsTable } from "./components/permits-table"
 import { UpgradeCard } from "./components/upgrade-card"
-import { ComplianceInsights } from "./components/compliance-insights"
 import {
   userInfo,
   projects,
@@ -13,8 +12,6 @@ import {
   upcomingDeadlines,
   recentActivity,
   permits,
-  complianceTrend,
-  quickStats,
 } from "./mock-data"
 
 export default function Page() {
@@ -26,7 +23,7 @@ export default function Page() {
 
         {/* Main Content Grid */}
         <div className="grid gap-6 lg:grid-cols-3">
-          {/* Left Column - Projects & Quick Actions */}
+          {/* Left Column - Projects & Permits */}
           <div className="lg:col-span-2 space-y-6">
             {/* Projects Section */}
             <div className="bg-white rounded-xl border border-slate-200 p-6">
@@ -45,21 +42,16 @@ export default function Page() {
             </div>
 
             {/* Upcoming Deadlines */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
+            <div className="bg-white rounded-xl border border-slate-200 p-4">
               <UpcomingDeadlines deadlines={upcomingDeadlines} />
             </div>
 
             {/* Recent Activity */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <RecentActivity activities={recentActivity} />
-            </div>
-          </div>
-        </div>
+            <RecentActivity activities={recentActivity} />
 
-        {/* Bottom Section - Insights & Upgrade */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          <ComplianceInsights trendData={complianceTrend} stats={quickStats} />
-          <UpgradeCard />
+            {/* Upgrade Card - Small and Subtle */}
+            <UpgradeCard />
+          </div>
         </div>
       </div>
     </div>

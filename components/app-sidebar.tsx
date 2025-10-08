@@ -56,7 +56,7 @@ const data = {
     },
     {
       title: "Billing",
-      url: "/dashboard/billing",
+      url: "#",
       icon: PackageIcon,
     },
     {

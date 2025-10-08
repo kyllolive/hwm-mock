@@ -139,82 +139,90 @@ export default function DocumentsPage() {
   )
 
   return (
-    <div className="max-w-5xl mx-auto py-12 px-16">
-      {/* Page Header */}
-      <h1 className="text-3xl font-normal text-gray-900 mb-16">Upload Documents</h1>
+    <div className="flex min-h-screen bg-white">
+      {/* Main Content Area */}
+      <div className="flex-1 overflow-auto bg-gray-50">
+        <div className="max-w-5xl mx-auto py-12 px-16">
+          {/* Page Header */}
+          <h1 className="text-3xl font-normal text-gray-900 mb-16">Upload Documents</h1>
 
-      {/* Document Upload Cards */}
-      <div className="space-y-12">
-        <FileUploadCard
-          title="Environmental Compliance Certificate (ECC)"
-          description="Valid ECC issued by DENR for your project or facility. This certificate confirms that your project complies with environmental standards and regulations."
-          file={eccFile}
-          onChange={(e) => handleFileChange("ecc", e)}
-          onRemove={() => handleRemoveFile("ecc")}
-        />
+          {/* Document Upload Cards */}
+          <div className="space-y-12">
+            <FileUploadCard
+              title="Environmental Compliance Certificate (ECC)"
+              description="Valid ECC issued by DENR for your project or facility. This certificate confirms that your project complies with environmental standards and regulations."
+              file={eccFile}
+              onChange={(e) => handleFileChange("ecc", e)}
+              onRemove={() => handleRemoveFile("ecc")}
+            />
 
-        <FileUploadCard
-          title="SEC/DTI Certificate"
-          description="Business registration certificate from the Securities and Exchange Commission (SEC) for corporations, or Department of Trade and Industry (DTI) for sole proprietorships. This proves your business is legally registered."
-          file={secDtiFile}
-          onChange={(e) => handleFileChange("secDti", e)}
-          onRemove={() => handleRemoveFile("secDti")}
-        />
+            <FileUploadCard
+              title="SEC/DTI Certificate"
+              description="Business registration certificate from the Securities and Exchange Commission (SEC) for corporations, or Department of Trade and Industry (DTI) for sole proprietorships. This proves your business is legally registered."
+              file={secDtiFile}
+              onChange={(e) => handleFileChange("secDti", e)}
+              onRemove={() => handleRemoveFile("secDti")}
+            />
 
-        <FileUploadCard
-          title="Government ID of Proponent"
-          description="Valid government-issued ID of the project owner or proponent (e.g., Driver's License, Passport, UMID, PhilID). This verifies the identity of the person responsible for the project."
-          file={govIdFile}
-          onChange={(e) => handleFileChange("governmentId", e)}
-          onRemove={() => handleRemoveFile("governmentId")}
-        />
+            <FileUploadCard
+              title="Government ID of Proponent"
+              description="Valid government-issued ID of the project owner or proponent (e.g., Driver's License, Passport, UMID, PhilID). This verifies the identity of the person responsible for the project."
+              file={govIdFile}
+              onChange={(e) => handleFileChange("governmentId", e)}
+              onRemove={() => handleRemoveFile("governmentId")}
+            />
+          </div>
+
+          {/* Navigation Buttons */}
+          <div className="flex gap-3 pt-8">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => router.push("/onboarding")}
+              className="px-6 py-2"
+            >
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+              Back to Information
+            </Button>
+
+            <Button
+              onClick={handleContinue}
+              disabled={!allFilesUploaded && !isDevelopment}
+              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white"
+            >
+              Continue to Review
+              <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </Button>
+            {isDevelopment && !allFilesUploaded && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleSkip}
+                className="px-6 py-2"
+              >
+                Skip (Dev)
+              </Button>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex gap-4 pt-8">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => router.push("/onboarding")}
-          className="flex-1 h-12 font-medium text-base"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-          Back to Information
-        </Button>
-
-        <Button
-          onClick={handleContinue}
-          disabled={!allFilesUploaded && !isDevelopment}
-          className="flex-1 h-12 font-medium text-base bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed"
-        >
-          Continue to Review
-          <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </Button>
-        {isDevelopment && !allFilesUploaded && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleSkip}
-            className="h-12 font-medium text-base"
-          >
-            Skip (Dev)
-          </Button>
-        )}
-      </div>
+      {/* Right Sidebar - Placeholder for consistency */}
+      <div className="w-96 bg-gray-50 flex-shrink-0"></div>
     </div>
   )
 }

@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { useOnboardingStore } from "@/lib/store/onboarding-store"
-import { FileText, CheckCircle2, ChevronRight } from "lucide-react"
 
 const sections = [
   {
@@ -11,21 +10,18 @@ const sections = [
     name: "Enter Information",
     href: "/onboarding",
     description: "Project details and contact info",
-    icon: FileText,
   },
   {
     id: "documents",
     name: "Upload Documents",
     href: "/onboarding/documents",
     description: "Required certificates and IDs",
-    icon: FileText,
   },
   {
     id: "review",
     name: "Review & Submit",
     href: "/onboarding/review",
     description: "Final review and submission",
-    icon: CheckCircle2,
   },
 ] as const
 
@@ -43,129 +39,105 @@ export default function OnboardingLayout({ children }: { children: React.ReactNo
   const currentIndex = getCurrentSectionIndex()
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex flex-col">
-      {/* Modern Top Navigation Bar */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo and Title */}
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="mx-auto px-8 py-5">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                <FileText className="w-4 h-4 text-white" />
-              </div>
-              <div>
-                <h1 className="text-lg font-semibold text-slate-900">EnvAI</h1>
-                <p className="text-xs text-slate-500">DENR Permit Application</p>
-              </div>
+              <svg
+                className="w-5 h-5 text-gray-700"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+              <h1 className="text-lg font-semibold text-gray-900">EnvAI</h1>
             </div>
+            <div className="text-sm text-gray-600">DENR Application — Standard Permit</div>
+          </div>
+        </div>
+      </div>
 
-            {/* Progress Steps */}
-            <nav className="hidden md:flex items-center gap-2">
-              {sections.map((section, index) => {
-                const Icon = section.icon
-                const isActive = index === currentIndex
-                const isCompleted = completedSections[section.id as keyof typeof completedSections]
-                const isAccessible = index === 0 || completedSections[sections[index - 1].id as keyof typeof completedSections]
+      <div className="flex-1 flex px-8 py-10 gap-10">
+        {/* Left Sidebar Navigation */}
+        <div className="w-64 flex-shrink-0">
+          <nav className="space-y-0 sticky top-10">
+            {sections.map((section, index) => {
+              const isActive = index === currentIndex
+              const isCompleted = completedSections[section.id as keyof typeof completedSections]
+              const isAccessible =
+                index === 0 ||
+                completedSections[sections[index - 1].id as keyof typeof completedSections]
 
-                return (
-                  <div key={section.id} className="flex items-center">
-                    <Link
-                      href={isAccessible ? section.href : "#"}
+              return (
+                <Link
+                  key={section.id}
+                  href={isAccessible ? section.href : "#"}
+                  className={`
+                    flex items-start gap-3 py-4 transition-all relative
+                    ${isAccessible ? "cursor-pointer" : "cursor-not-allowed"}
+                  `}
+                >
+                  {/* Step indicator and connecting line container */}
+                  <div className="relative flex flex-col items-center">
+                    {/* Circle indicator */}
+                    <div
                       className={`
-                        flex items-center gap-2 px-4 py-2 rounded-lg transition-all
-                        ${isAccessible ? "cursor-pointer" : "cursor-not-allowed opacity-50"}
+                        w-2 h-2 rounded-full flex-shrink-0 mt-1.5
                         ${
                           isActive
-                            ? "bg-blue-50 text-blue-600"
+                            ? "bg-blue-600 ring-4 ring-blue-100"
                             : isCompleted
-                            ? "text-emerald-600 hover:bg-slate-50"
-                            : "text-slate-500 hover:bg-slate-50"
+                              ? "bg-blue-600"
+                              : "bg-gray-300"
+                        }
+                      `}
+                    />
+                    {/* Connecting line */}
+                    {index < sections.length - 1 && (
+                      <div
+                        className={`
+                          w-px flex-1 mt-1 mb-1
+                          ${isCompleted ? "bg-blue-600" : "bg-gray-300"}
+                        `}
+                        style={{ minHeight: "32px" }}
+                      />
+                    )}
+                  </div>
+
+                  {/* Text content */}
+                  <div className="flex-1 pb-1">
+                    <div
+                      className={`
+                        text-base font-medium
+                        ${
+                          isActive
+                            ? "text-blue-600"
+                            : isAccessible
+                              ? "text-gray-900"
+                              : "text-gray-400"
                         }
                       `}
                     >
-                      <div
-                        className={`
-                          w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium
-                          ${
-                            isActive
-                              ? "bg-blue-600 text-white"
-                              : isCompleted
-                              ? "bg-emerald-100 text-emerald-600"
-                              : "bg-slate-100 text-slate-500"
-                          }
-                        `}
-                      >
-                        {isCompleted ? (
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                        ) : (
-                          index + 1
-                        )}
-                      </div>
-                      <span className="font-medium text-sm">{section.name}</span>
-                    </Link>
-
-                    {index < sections.length - 1 && (
-                      <ChevronRight className="w-4 h-4 text-slate-300 mx-2" />
-                    )}
+                      {section.name}
+                    </div>
                   </div>
-                )
-              })}
-            </nav>
-
-            {/* Progress Percentage */}
-            <div className="flex items-center gap-3">
-              <div className="text-right">
-                <p className="text-xs text-slate-500">Progress</p>
-                <p className="text-sm font-semibold text-slate-900">
-                  {Math.round((Object.values(completedSections).filter(Boolean).length / 3) * 100)}%
-                </p>
-              </div>
-              <div className="w-12 h-12 relative">
-                <svg className="w-12 h-12 -rotate-90">
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="20"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    fill="none"
-                    className="text-slate-200"
-                  />
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="20"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    fill="none"
-                    strokeDasharray={`${(Object.values(completedSections).filter(Boolean).length / 3) * 126} 126`}
-                    className="text-blue-600 transition-all duration-500"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
+                </Link>
+              )
+            })}
+          </nav>
         </div>
 
-        {/* Mobile Progress Bar */}
-        <div className="md:hidden px-6 pb-3">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-            <span>{sections[currentIndex].name}</span>
-            <span>Step {currentIndex + 1} of 3</span>
-          </div>
-          <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-500"
-              style={{ width: `${((currentIndex + 1) / 3) * 100}%` }}
-            />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="flex-1">
-        {children}
-      </main>
+        {/* Main Content Area */}
+        <div className="flex-1 min-w-0">{children}</div>
+      </div>
     </div>
   )
 }

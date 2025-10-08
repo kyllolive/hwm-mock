@@ -78,118 +78,126 @@ export default function ReviewPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto py-12 px-16">
-      {/* Page Header */}
-      <div className="flex items-center gap-3 mb-16">
-        <h1 className="text-3xl font-normal text-gray-900">Review & Submit</h1>
-        {isDevelopment && (
-          <span className="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded">
-            DEV MODE
-          </span>
-        )}
-      </div>
+    <div className="flex min-h-screen bg-white">
+      {/* Main Content Area */}
+      <div className="flex-1 overflow-auto bg-gray-50">
+        <div className="max-w-5xl mx-auto py-12 px-16">
+          {/* Page Header */}
+          <div className="flex items-center gap-3 mb-16">
+            <h1 className="text-3xl font-normal text-gray-900">Review & Submit</h1>
+            {isDevelopment && (
+              <span className="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded">
+                DEV MODE
+              </span>
+            )}
+          </div>
 
-      {/* Form Data Review */}
-      <div className="space-y-12">
-        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-          <h2 className="text-2xl font-medium text-gray-900 mb-8">Application Information</h2>
+          {/* Form Data Review */}
+          <div className="space-y-12">
+            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+              <h2 className="text-2xl font-medium text-gray-900 mb-8">Application Information</h2>
 
-          <Section title="Company Information" editLink="/onboarding">
-            <InfoRow label="Company Name" value={formData.companyName} />
-            <InfoRow label="Company Address" value={formData.companyAddress} />
-          </Section>
+              <Section title="Company Information" editLink="/onboarding">
+                <InfoRow label="Company Name" value={formData.companyName} />
+                <InfoRow label="Company Address" value={formData.companyAddress} />
+              </Section>
 
-          <Section title="Project Details" editLink="/onboarding">
-            <InfoRow label="Project Name" value={formData.projectName} />
-            <InfoRow label="Project Address" value={formData.projectAddress} />
-            <InfoRow label="Nature of Business" value={formData.natureOfBusiness} />
-            <InfoRow label="Owner/Proponent" value={formData.ownerProponent} />
-          </Section>
+              <Section title="Project Details" editLink="/onboarding">
+                <InfoRow label="Project Name" value={formData.projectName} />
+                <InfoRow label="Project Address" value={formData.projectAddress} />
+                <InfoRow label="Nature of Business" value={formData.natureOfBusiness} />
+                <InfoRow label="Owner/Proponent" value={formData.ownerProponent} />
+              </Section>
 
-          <Section title="Contact Person" editLink="/onboarding">
-            <InfoRow label="Full Name" value={formData.contactName} />
-            <InfoRow label="Phone Number" value={formData.contactPhone} />
-            <InfoRow label="Email Address" value={formData.contactEmail} />
-          </Section>
+              <Section title="Contact Person" editLink="/onboarding">
+                <InfoRow label="Full Name" value={formData.contactName} />
+                <InfoRow label="Phone Number" value={formData.contactPhone} />
+                <InfoRow label="Email Address" value={formData.contactEmail} />
+              </Section>
 
-          {(formData.managingHeadEmail ||
-            formData.managingHeadContact ||
-            formData.pcoEmail ||
-            formData.pcoContact) && (
-            <Section title="Additional Contacts" editLink="/onboarding">
-              {(formData.managingHeadEmail || formData.managingHeadContact) && (
-                <>
-                  <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3">
-                    Managing Head
-                  </div>
-                  <InfoRow label="Email" value={formData.managingHeadEmail} />
-                  <InfoRow label="Contact Number" value={formData.managingHeadContact} />
-                </>
+              {(formData.managingHeadEmail ||
+                formData.managingHeadContact ||
+                formData.pcoEmail ||
+                formData.pcoContact) && (
+                <Section title="Additional Contacts" editLink="/onboarding">
+                  {(formData.managingHeadEmail || formData.managingHeadContact) && (
+                    <>
+                      <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3">
+                        Managing Head
+                      </div>
+                      <InfoRow label="Email" value={formData.managingHeadEmail} />
+                      <InfoRow label="Contact Number" value={formData.managingHeadContact} />
+                    </>
+                  )}
+                  {(formData.pcoEmail || formData.pcoContact) && (
+                    <>
+                      <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3 mt-3">
+                        Pollution Control Officer
+                      </div>
+                      <InfoRow label="Email" value={formData.pcoEmail} />
+                      <InfoRow label="Contact Number" value={formData.pcoContact} />
+                    </>
+                  )}
+                </Section>
               )}
-              {(formData.pcoEmail || formData.pcoContact) && (
-                <>
-                  <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3 mt-3">
-                    Pollution Control Officer
-                  </div>
-                  <InfoRow label="Email" value={formData.pcoEmail} />
-                  <InfoRow label="Contact Number" value={formData.pcoContact} />
-                </>
-              )}
-            </Section>
-          )}
-        </div>
+            </div>
 
-        {/* Documents Review */}
-        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-medium text-gray-900">Uploaded Documents</h2>
-            <Link
-              href="/onboarding/documents"
-              className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
+            {/* Documents Review */}
+            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-medium text-gray-900">Uploaded Documents</h2>
+                <Link
+                  href="/onboarding/documents"
+                  className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
+                >
+                  Edit
+                </Link>
+              </div>
+              <div className="bg-gray-50 rounded-sm p-5">
+                <DocumentItem
+                  name="Environmental Compliance Certificate (ECC)"
+                  file={documents.ecc?.file}
+                />
+                <DocumentItem name="SEC/DTI Certificate" file={documents.secDti?.file} />
+                <DocumentItem name="Government ID of Proponent" file={documents.governmentId?.file} />
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Buttons */}
+          <div className="flex gap-3 pt-8">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => router.push("/onboarding/documents")}
+              className="px-6 py-2"
             >
-              Edit
-            </Link>
-          </div>
-          <div className="bg-gray-50 rounded-sm p-5">
-            <DocumentItem
-              name="Environmental Compliance Certificate (ECC)"
-              file={documents.ecc?.file}
-            />
-            <DocumentItem name="SEC/DTI Certificate" file={documents.secDti?.file} />
-            <DocumentItem name="Government ID of Proponent" file={documents.governmentId?.file} />
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+              Back to Documents
+            </Button>
+
+            <Button
+              onClick={handleSubmit}
+              className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white"
+            >
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Submit Application
+            </Button>
           </div>
         </div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex gap-4 pt-8">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => router.push("/onboarding/documents")}
-          className="flex-1 h-12 font-medium text-base"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-          Back to Documents
-        </Button>
-
-        <Button
-          onClick={handleSubmit}
-          className="flex-1 h-12 font-medium text-base bg-green-600 hover:bg-green-700 text-white"
-        >
-          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-          Submit Application
-        </Button>
-      </div>
+      {/* Right Sidebar - Placeholder for consistency */}
+      <div className="w-96 bg-gray-50 flex-shrink-0"></div>
     </div>
   )
 }

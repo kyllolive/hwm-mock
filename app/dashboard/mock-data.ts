@@ -30,10 +30,13 @@ export interface Deadline {
 }
 
 export interface Activity {
-  description: string
+  title: string
+  description?: string
   timestamp: string
   type: "success" | "info" | "warning" // Added for icon/color mapping
-  user?: string // Added for avatar/initials
+  status?: string // Status pill text (e.g., "Approved", "In Review")
+  user: string // User name for avatar/initials
+  userInitials: string // User initials for avatar
 }
 
 export interface Permit {
@@ -115,22 +118,40 @@ export const upcomingDeadlines: Deadline[] = [
 // Recent Activity
 export const recentActivity: Activity[] = [
   {
-    description: "PTO Review started",
+    title: "PTO Review started",
+    description: "Permit to Operate application is now under review",
     timestamp: "2 hrs ago",
     type: "info",
-    user: "System"
+    status: "In Review",
+    user: "DENR Officer",
+    userInitials: "DO"
   },
   {
-    description: "Document uploaded",
+    title: "Document uploaded",
+    description: "ECC Certificate uploaded to Batangas Plant project",
     timestamp: "5 hrs ago",
     type: "info",
-    user: "Juan Dela Cruz"
+    status: "Uploaded",
+    user: "Juan Dela Cruz",
+    userInitials: "JD"
   },
   {
-    description: "ECC Approved",
+    title: "ECC Approved",
+    description: "Environmental Compliance Certificate approved for Batangas Plant",
     timestamp: "Yesterday",
     type: "success",
-    user: "DENR Officer"
+    status: "Approved",
+    user: "DENR Officer",
+    userInitials: "DO"
+  },
+  {
+    title: "Quarterly SMR Report due soon",
+    description: "Self-Monitoring Report submission deadline in 7 days",
+    timestamp: "2 days ago",
+    type: "warning",
+    status: "Due Soon",
+    user: "System",
+    userInitials: "SY"
   },
 ]
 

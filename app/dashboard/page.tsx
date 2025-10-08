@@ -36,11 +36,6 @@ export default function Page() {
 
           {/* Right Column - Activity & Actions */}
           <div className="space-y-6">
-            {/* Quick Actions */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <QuickActions />
-            </div>
-
             {/* Upcoming Deadlines */}
             <div className="bg-white rounded-xl border border-slate-200 p-4">
               <UpcomingDeadlines deadlines={upcomingDeadlines} />
@@ -48,6 +43,9 @@ export default function Page() {
 
             {/* Recent Activity */}
             <RecentActivity activities={recentActivity} />
+
+            {/* Quick Actions */}
+            <QuickActions />
 
             {/* Upgrade Card - Small and Subtle */}
             <UpgradeCard />

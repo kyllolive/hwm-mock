@@ -19,51 +19,50 @@ export function WelcomeSection({ userInfo }: WelcomeSectionProps) {
   const isPositiveTrend = userInfo.complianceChange >= 0
 
   return (
-    <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 p-8">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-grid-slate-100/50 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-
-      <div className="relative space-y-4">
-        {/* Greeting */}
-        <div>
-          <h1 className="text-2xl font-light text-slate-900">
+    <div className="relative overflow-hidden rounded-lg bg-white border border-slate-200 px-6 py-5">
+      <div className="flex items-center justify-between gap-8">
+        {/* Left: Greeting */}
+        <div className="flex-1">
+          <h1 className="text-lg font-semibold text-slate-900">
             {getGreeting()}, {firstName}
           </h1>
-          <p className="text-sm text-slate-600 mt-1">{userInfo.company}</p>
+          <p className="text-sm text-slate-500 mt-0.5">{userInfo.company}</p>
         </div>
 
-        {/* Stats Pills */}
-        <div className="flex flex-wrap items-center gap-3">
+        {/* Right: Stats - Compact Row */}
+        <div className="flex items-center gap-8">
           {/* Compliance Score */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200">
-            <Activity className="w-4 h-4 text-slate-600" />
-            <span className="text-sm font-medium text-slate-700">
-              Compliance Score
-            </span>
-            <span className="text-lg font-semibold text-slate-900">
-              {userInfo.complianceScore}%
-            </span>
-            <div className={`flex items-center gap-0.5 ${isPositiveTrend ? 'text-emerald-600' : 'text-rose-600'}`}>
-              {isPositiveTrend ? (
-                <TrendingUp className="w-3.5 h-3.5" />
-              ) : (
-                <TrendingDown className="w-3.5 h-3.5" />
-              )}
-              <span className="text-xs font-medium">
-                {Math.abs(userInfo.complianceChange)}%
-              </span>
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <div className="flex items-center gap-1.5 justify-end">
+                <span className="text-3xl font-semibold text-slate-900 leading-none">
+                  {userInfo.complianceScore}%
+                </span>
+                <div className={`flex items-center gap-0.5 ${isPositiveTrend ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  {isPositiveTrend ? (
+                    <TrendingUp className="w-4 h-4" />
+                  ) : (
+                    <TrendingDown className="w-4 h-4" />
+                  )}
+                  <span className="text-sm font-medium">
+                    {Math.abs(userInfo.complianceChange)}%
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Compliance Score</p>
             </div>
           </div>
 
-          {/* Quick Stats */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200">
-            <span className="text-sm text-slate-600">Active Projects:</span>
-            <span className="text-sm font-semibold text-slate-900">2</span>
+          {/* Active Projects */}
+          <div className="text-right">
+            <div className="text-3xl font-semibold text-slate-900 leading-none">2</div>
+            <div className="text-xs text-slate-400 mt-1">Active Projects</div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200">
-            <span className="text-sm text-slate-600">Pending Tasks:</span>
-            <span className="text-sm font-semibold text-amber-600">3</span>
+          {/* Pending Tasks */}
+          <div className="text-right">
+            <div className="text-3xl font-semibold text-amber-600 leading-none">3</div>
+            <div className="text-xs text-slate-400 mt-1">Pending Tasks</div>
           </div>
         </div>
       </div>

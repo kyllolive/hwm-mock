@@ -12,6 +12,7 @@ export default function ReviewPage() {
   const documents = useOnboardingStore((state) => state.documents)
   const markSectionComplete = useOnboardingStore((state) => state.markSectionComplete)
   const resetStore = useOnboardingStore((state) => state.resetStore)
+  const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
 
   const handleSubmit = async () => {
     console.log("Final submission:", { formData, documents })
@@ -41,8 +42,8 @@ export default function ReviewPage() {
     children: React.ReactNode
   }) => (
     <div className="mb-8 last:mb-0">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-lg font-medium text-gray-900">{title}</h3>
         <Link href={editLink} className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium">
           Edit
         </Link>
@@ -74,18 +75,21 @@ export default function ReviewPage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="max-w-5xl mx-auto py-12 px-16">
       {/* Page Header */}
-      <div className="space-y-3">
-        <h1 className="text-3xl font-bold text-gray-900">Review & Submit</h1>
-        <p className="text-base text-gray-600">
-          Please review all information carefully before submitting your DENR application. Ensure all details are accurate and complete.
-        </p>
+      <div className="flex items-center gap-3 mb-16">
+        <h1 className="text-3xl font-normal text-gray-900">Review & Submit</h1>
+        {isDevelopment && (
+          <span className="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded">
+            DEV MODE
+          </span>
+        )}
       </div>
 
       {/* Form Data Review */}
-      <div className="bg-white border border-gray-200 rounded-sm p-8 shadow-sm">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Application Information</h2>
+      <div className="space-y-12">
+        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+          <h2 className="text-2xl font-medium text-gray-900 mb-8">Application Information</h2>
 
         <Section title="Company Information" editLink="/onboarding">
           <InfoRow label="Company Name" value={formData.companyName} />
@@ -130,58 +134,32 @@ export default function ReviewPage() {
             )}
           </Section>
         )}
-      </div>
-
-      {/* Documents Review */}
-      <div className="bg-white border border-gray-200 rounded-sm p-8 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-gray-900">Uploaded Documents</h2>
-          <Link
-            href="/onboarding/documents"
-            className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
-          >
-            Edit
-          </Link>
         </div>
-        <div className="bg-gray-50 rounded-sm p-5">
-          <DocumentItem
-            name="Environmental Compliance Certificate (ECC)"
-            file={documents.ecc?.file}
-          />
-          <DocumentItem name="SEC/DTI Certificate" file={documents.secDti?.file} />
-          <DocumentItem name="Government ID of Proponent" file={documents.governmentId?.file} />
-        </div>
-      </div>
 
-      {/* Important Notice */}
-      <div className="bg-amber-50 border border-amber-200 rounded-sm p-6">
-        <div className="flex gap-4">
-          <svg
-            className="w-6 h-6 text-amber-600 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+        {/* Documents Review */}
+        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-medium text-gray-900">Uploaded Documents</h2>
+            <Link
+              href="/onboarding/documents"
+              className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
+            >
+              Edit
+            </Link>
+          </div>
+          <div className="bg-gray-50 rounded-sm p-5">
+            <DocumentItem
+              name="Environmental Compliance Certificate (ECC)"
+              file={documents.ecc?.file}
             />
-          </svg>
-          <div>
-            <p className="text-base font-semibold text-amber-900 mb-2">Important Notice</p>
-            <p className="text-sm text-amber-800 leading-relaxed">
-              By submitting this application, you confirm that all information provided is accurate
-              and complete. False or misleading information may result in rejection of your
-              application and potential legal consequences.
-            </p>
+            <DocumentItem name="SEC/DTI Certificate" file={documents.secDti?.file} />
+            <DocumentItem name="Government ID of Proponent" file={documents.governmentId?.file} />
           </div>
         </div>
       </div>
 
       {/* Navigation Buttons */}
-      <div className="flex gap-4 pt-8 border-t border-gray-200">
+      <div className="flex gap-4 pt-8">
         <Button
           type="button"
           variant="outline"

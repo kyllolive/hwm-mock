@@ -85,6 +85,14 @@ export default function OnboardingPage() {
     router.push("/onboarding/documents")
   }
 
+  const handleSkip = () => {
+    console.log("⏭️ Skipping information step (dev mode)")
+    markSectionComplete("information")
+    router.push("/onboarding/documents")
+  }
+
+  const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
+
   const scrollToSection = (ref: React.RefObject<HTMLDivElement | null>, sectionId: string) => {
     setActiveSection(sectionId)
     ref.current?.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -447,7 +455,7 @@ export default function OnboardingPage() {
               </div>
 
               {/* Submit Button */}
-              <div className="pt-8">
+              <div className="pt-8 flex gap-3">
                 <Button
                   type="submit"
                   className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white"
@@ -455,6 +463,16 @@ export default function OnboardingPage() {
                 >
                   {form.formState.isSubmitting ? "Saving..." : "Continue to Documents"}
                 </Button>
+                {isDevelopment && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleSkip}
+                    className="px-6 py-2"
+                  >
+                    Skip (Dev)
+                  </Button>
+                )}
               </div>
             </form>
           </Form>

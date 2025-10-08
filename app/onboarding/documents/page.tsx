@@ -41,6 +41,13 @@ export default function DocumentsPage() {
     router.push("/onboarding/review")
   }
 
+  const handleSkip = () => {
+    console.log("⏭️ Skipping documents step (dev mode)")
+    markSectionComplete("documents")
+    router.push("/onboarding/review")
+  }
+
+  const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
   const allFilesUploaded = eccFile && secDtiFile && govIdFile
 
   const FileUploadCard = ({
@@ -58,13 +65,13 @@ export default function DocumentsPage() {
     onRemove: () => void
     required?: boolean
   }) => (
-    <div className="bg-white border border-gray-200 rounded-sm p-7 hover:border-gray-300 hover:shadow-sm transition-all">
-      <div className="flex items-start justify-between mb-5">
+    <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+      <div className="flex items-start justify-between mb-8">
         <div>
-          <h3 className="text-base font-semibold text-gray-900 mb-2">
+          <h2 className="text-2xl font-medium text-gray-900 mb-2">
             {title} {required && <span className="text-red-500">*</span>}
-          </h3>
-          <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
+          </h2>
+          <p className="text-xs text-gray-500 mt-1">{description}</p>
         </div>
       </div>
 
@@ -132,57 +139,12 @@ export default function DocumentsPage() {
   )
 
   return (
-    <div className="space-y-10">
+    <div className="max-w-5xl mx-auto py-12 px-16">
       {/* Page Header */}
-      <div className="space-y-3">
-        <h1 className="text-3xl font-bold text-gray-900">Upload Documents</h1>
-        <p className="text-base text-gray-600">
-          Upload the required documents for your DENR application. All documents must be clear, valid, and properly formatted.
-        </p>
-      </div>
-
-      {/* Important Info Box */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-sm p-6">
-        <div className="flex gap-4">
-          <svg
-            className="w-6 h-6 text-blue-600 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <div>
-            <h3 className="text-base font-semibold text-blue-900 mb-2">Document Requirements</h3>
-            <ul className="text-sm text-blue-800 space-y-1.5">
-              <li className="flex items-start gap-2">
-                <span className="text-blue-600 mt-0.5">•</span>
-                <span><strong>File formats:</strong> PDF, PNG, or JPG only</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-600 mt-0.5">•</span>
-                <span><strong>File size:</strong> Maximum 10MB per document</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-600 mt-0.5">•</span>
-                <span><strong>Quality:</strong> Documents must be clear, legible, and not expired</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-600 mt-0.5">•</span>
-                <span><strong>Authenticity:</strong> All documents must be valid and match the information provided</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <h1 className="text-3xl font-normal text-gray-900 mb-16">Upload Documents</h1>
 
       {/* Document Upload Cards */}
-      <div className="space-y-6">
+      <div className="space-y-12">
         <FileUploadCard
           title="Environmental Compliance Certificate (ECC)"
           description="Valid ECC issued by DENR for your project or facility. This certificate confirms that your project complies with environmental standards and regulations."
@@ -208,26 +170,8 @@ export default function DocumentsPage() {
         />
       </div>
 
-      {/* Progress Indicator */}
-      {allFilesUploaded && (
-        <div className="bg-green-50 border border-green-200 rounded-sm p-4">
-          <div className="flex gap-3 items-center">
-            <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                fillRule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                clipRule="evenodd"
-              />
-            </svg>
-            <p className="text-sm font-medium text-green-900">
-              All required documents uploaded successfully. You can proceed to review.
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Navigation Buttons */}
-      <div className="flex gap-4 pt-8 border-t border-gray-200">
+      <div className="flex gap-4 pt-8">
         <Button
           type="button"
           variant="outline"
@@ -247,7 +191,7 @@ export default function DocumentsPage() {
 
         <Button
           onClick={handleContinue}
-          disabled={!allFilesUploaded}
+          disabled={!allFilesUploaded && !isDevelopment}
           className="flex-1 h-12 font-medium text-base bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
           Continue to Review
@@ -260,6 +204,16 @@ export default function DocumentsPage() {
             />
           </svg>
         </Button>
+        {isDevelopment && !allFilesUploaded && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleSkip}
+            className="h-12 font-medium text-base"
+          >
+            Skip (Dev)
+          </Button>
+        )}
       </div>
     </div>
   )

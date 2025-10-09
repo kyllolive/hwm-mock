@@ -19,8 +19,8 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [form, setForm] = useState({
-    email: "",
-    password: "",
+    email: "demo@example.com",
+    password: "password123",
   })
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

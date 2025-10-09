@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               </div>
             ) : (
               permits.map((permit) => (
-                <ApplicationItem key={permit.id} permit={permit} />
+                <ApplicationItem key={permit.id} permit={permit} projectId={id} />
               ))
             )}
           </TabsContent>

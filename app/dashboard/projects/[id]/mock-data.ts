@@ -37,6 +37,25 @@ export interface GeneratedDocument {
   // Paid feature: Enhanced documents
   enhanced?: boolean
   qualityScore?: number // 0-100, paid users get 90+
+
+  // Document lifecycle metadata
+  documentStatus?: "ai_generated" | "under_review" | "sealed" | "edited_and_sealed"
+  originallyAIGenerated?: boolean
+  editedByEngineer?: boolean
+
+  // Sealing metadata (when applicable)
+  sealedBy?: string          // "Engr. Maria Santos, PEE"
+  sealedDate?: string         // "2024-10-15"
+  professionalLicenseNumber?: string
+
+  // Version tracking
+  versionHistory?: Array<{
+    version: number
+    type: "ai_generated" | "engineer_edit" | "sealed" | "user_upload"
+    date: string
+    by?: string
+    note?: string // Optional note for user uploads
+  }>
 }
 
 // Submission tracking for paid users
@@ -178,6 +197,9 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-08",
           fileSize: "2.4 MB",
           pageCount: 12,
+          documentStatus: "ai_generated",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
         {
           id: "doc2",
@@ -187,6 +209,9 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-08",
           fileSize: "1.8 MB",
           pageCount: 3,
+          documentStatus: "ai_generated",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
         {
           id: "doc3",
@@ -196,6 +221,9 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-08",
           fileSize: "1.2 MB",
           pageCount: 2,
+          documentStatus: "ai_generated",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
       ],
       docsGenerationProgress: 100,
@@ -220,6 +248,9 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-09",
           fileSize: "3.1 MB",
           pageCount: 15,
+          documentStatus: "ai_generated",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
         {
           id: "doc5",
@@ -300,6 +331,32 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           pageCount: 14,
           enhanced: true,
           qualityScore: 95,
+          // This document was edited by engineer and then sealed
+          documentStatus: "edited_and_sealed",
+          originallyAIGenerated: true,
+          editedByEngineer: true,
+          sealedBy: "Engr. Maria Santos, PEE",
+          sealedDate: "2024-09-23",
+          professionalLicenseNumber: "PRC-123456",
+          versionHistory: [
+            {
+              version: 1,
+              type: "ai_generated",
+              date: "2024-09-20",
+            },
+            {
+              version: 2,
+              type: "engineer_edit",
+              date: "2024-09-22",
+              by: "Engr. Maria Santos, PEE",
+            },
+            {
+              version: 3,
+              type: "sealed",
+              date: "2024-09-23",
+              by: "Engr. Maria Santos, PEE",
+            },
+          ],
         },
         {
           id: "doc8",
@@ -311,6 +368,26 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           pageCount: 4,
           enhanced: true,
           qualityScore: 92,
+          // This document was sealed without edits
+          documentStatus: "sealed",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
+          sealedBy: "Engr. Juan Dela Cruz, PE",
+          sealedDate: "2024-09-23",
+          professionalLicenseNumber: "PRC-789012",
+          versionHistory: [
+            {
+              version: 1,
+              type: "ai_generated",
+              date: "2024-09-20",
+            },
+            {
+              version: 2,
+              type: "sealed",
+              date: "2024-09-23",
+              by: "Engr. Juan Dela Cruz, PE",
+            },
+          ],
         },
         {
           id: "doc9",
@@ -322,6 +399,32 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           pageCount: 2,
           enhanced: true,
           qualityScore: 94,
+          // This document has been replaced by user upload
+          documentStatus: "sealed",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
+          sealedBy: "User Upload",
+          sealedDate: "2024-09-25",
+          versionHistory: [
+            {
+              version: 1,
+              type: "ai_generated",
+              date: "2024-09-20",
+            },
+            {
+              version: 2,
+              type: "sealed",
+              date: "2024-09-23",
+              by: "Engr. Juan Dela Cruz, PE",
+            },
+            {
+              version: 3,
+              type: "user_upload",
+              date: "2024-09-25",
+              by: "John Doe",
+              note: "Updated with client-requested revisions",
+            },
+          ],
         },
       ],
       docsGenerationProgress: 100,
@@ -386,6 +489,10 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           pageCount: 20,
           enhanced: true,
           qualityScore: 97,
+          // This document is under professional review for sealing
+          documentStatus: "under_review",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
         {
           id: "doc11",
@@ -397,6 +504,10 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           pageCount: 5,
           enhanced: true,
           qualityScore: 93,
+          // This document is still AI-generated, not yet submitted for sealing
+          documentStatus: "ai_generated",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
         {
           id: "doc12",
@@ -408,6 +519,10 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           pageCount: 3,
           enhanced: true,
           qualityScore: 95,
+          // This document is still AI-generated, not yet submitted for sealing
+          documentStatus: "ai_generated",
+          originallyAIGenerated: true,
+          editedByEngineer: false,
         },
       ],
       docsGenerationProgress: 100,
@@ -416,7 +531,8 @@ export const projectPermits: Record<string, PermitDetail[]> = {
       enhancementTier: "business",
       complianceVerified: true,
       needsSignedSealed: true,
-      signedSealedRequested: false, // Not yet requested
+      signedSealedRequested: true, // Requested for Engineer's Report
+      signedSealedStatus: "in_review", // Currently being reviewed by engineer
       signedSealedTurnaroundDays: 3,
       lastUpdated: "2024-10-05",
       createdDate: "2024-10-01",

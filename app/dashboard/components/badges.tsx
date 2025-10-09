@@ -10,6 +10,8 @@ import {
   IconSend,
   IconAlertCircle,
   IconFilePencil,
+  IconSparkles,
+  IconShield,
 } from "@tabler/icons-react"
 
 // Unified status types for all use cases
@@ -220,6 +222,88 @@ export function ActionBadge({ action, size = "sm", className }: ActionBadgeProps
       )}
     >
       <Icon size={iconSizes[size]} stroke={2} />
+      {config.label}
+    </span>
+  )
+}
+
+// Document lifecycle status types
+export type DocumentStatusType = "ai_generated" | "under_review" | "sealed" | "edited_and_sealed"
+
+interface DocumentStatusBadgeProps {
+  status: DocumentStatusType
+  size?: "xs" | "sm" | "md"
+  className?: string
+}
+
+export function DocumentStatusBadge({ status, size = "xs", className }: DocumentStatusBadgeProps) {
+  const getDocumentStatusConfig = (status: DocumentStatusType) => {
+    switch (status) {
+      case "ai_generated":
+        return {
+          label: "AI-Generated",
+          bg: "bg-blue-50",
+          text: "text-blue-700",
+          icon: IconSparkles,
+          showSecondIcon: false,
+        }
+      case "under_review":
+        return {
+          label: "Under Review",
+          bg: "bg-amber-50",
+          text: "text-amber-700",
+          icon: IconClock,
+          showSecondIcon: false,
+        }
+      case "sealed":
+        return {
+          label: "Sealed & Signed",
+          bg: "bg-emerald-50",
+          text: "text-emerald-700",
+          icon: IconShield,
+          showSecondIcon: false,
+        }
+      case "edited_and_sealed":
+        return {
+          label: "Edited + Sealed",
+          bg: "bg-purple-50",
+          text: "text-purple-700",
+          icon: IconEdit,
+          secondIcon: IconShield,
+          showSecondIcon: true,
+        }
+    }
+  }
+
+  const sizeStyles = {
+    xs: "px-1.5 py-0.5 text-[10px] gap-1",
+    sm: "px-2 py-1 text-[11px] gap-1",
+    md: "px-2 py-1 text-xs gap-1.5",
+  }
+
+  const iconSizes = {
+    xs: 10,
+    sm: 11,
+    md: 12,
+  }
+
+  const config = getDocumentStatusConfig(status)
+  const Icon = config.icon
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center font-medium rounded",
+        config.bg,
+        config.text,
+        sizeStyles[size],
+        className
+      )}
+    >
+      <Icon size={iconSizes[size]} stroke={2} />
+      {config.showSecondIcon && config.secondIcon && (
+        <config.secondIcon size={iconSizes[size]} stroke={2} />
+      )}
       {config.label}
     </span>
   )

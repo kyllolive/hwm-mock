@@ -334,7 +334,6 @@ export function ApplicationItem({ permit, projectId }: ApplicationItemProps) {
                             <Edit />
                             Edit in Browser
                           </DropdownMenuItem>
-
                           <DropdownMenuItem>
                             <RefreshCw />
                             Regenerate

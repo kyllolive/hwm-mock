@@ -1,61 +1,19 @@
-import { InputForm } from "../(landing)/components/waitlist-form"
-import { WaitlistWrapper } from "../(landing)/components/box"
-import type { Metadata } from "next"
-import { VideoText } from "@/components/ui/video-text"
+import { GalleryVerticalEnd } from "lucide-react"
 
-export const metadata: Metadata = {
-  title: {
-    default: "Join Our Waitlist",
-    template: "%s | Waitlist",
-  },
-  description: "Be the first to know when we launch. Join our exclusive waitlist for early access.",
-  openGraph: {
-    type: "website",
-    images: ["/og-image.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og-image.png"],
-  },
-  icons: ["/favicon.ico"],
-}
+import { LoginForm } from "@/components/login-form"
 
-export default function Home() {
-  // Static content to replace dynamic Basehub data
-  const waitlistData = {
-    title: "Join Our Waitlist",
-    subtitle:
-      "Be the first to know when we launch. Enter your email below to get early access and exclusive updates.",
-    buttonCopy: {
-      idle: "Join Waitlist",
-      success: "Success!",
-      loading: "Joining...",
-    },
-    emailInput: {
-      name: "email",
-      type: "email",
-      placeholder: "Enter your email",
-      required: true,
-    },
-  }
-
+export default function LoginPage() {
   return (
-    <WaitlistWrapper>
-      {/* Heading */}
-      <div className="space-y-1">
-        <div className="relative h-[120px] w-full overflow-hidden">
-          <VideoText src="https://cdn.magicui.design/ocean-small.webm" fontSize={12}>
-            {waitlistData.title}
-          </VideoText>
-        </div>
-        <div className="[&>p]:tracking-tight text-pretty">
-          <p>{waitlistData.subtitle}</p>
-        </div>
+    <div className="bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+      <div className="flex w-full max-w-sm flex-col gap-6">
+        <a href="#" className="flex items-center gap-2 self-center font-medium">
+          <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
+            <GalleryVerticalEnd className="size-4" />
+          </div>
+          Apo AI.
+        </a>
+        <LoginForm />
       </div>
-      {/* Form */}
-      <div className="px-1 flex flex-col w-full self-stretch">
-        <InputForm buttonCopy={waitlistData.buttonCopy} {...waitlistData.emailInput} />
-      </div>
-    </WaitlistWrapper>
+    </div>
   )
 }

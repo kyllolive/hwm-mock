@@ -35,11 +35,11 @@ const onboardingSteps = [
   {
     title: "Legal Advice Disclaimer",
     description:
-      "For legal advice, please seek the assistance of an attorney. EnvAI is not your attorney, nor are its employees. EnvAI provides access to software and self-help materials.",
+      "For legal advice, please seek the assistance of an attorney. Apo is not your attorney, nor are its employees. Apo provides access to software and self-help materials.",
   },
   {
     title: "Terms & Privacy",
-    description: "You agree to the EnvAI Terms of Service and accept EnvAI's Privacy Policy.",
+    description: "You agree to the Apo Terms of Service and accept Apo's Privacy Policy.",
   },
 ]
 
@@ -101,7 +101,10 @@ export default function OnboardingPage() {
         <div className="flex items-center gap-3 mb-6">
           <h1 className="text-2xl font-light text-slate-900">{currentStepData.title}</h1>
           {isDevelopment && (
-            <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-xs">
+            <Badge
+              variant="outline"
+              className="bg-yellow-50 text-yellow-700 border-yellow-200 text-xs"
+            >
               DEV MODE
             </Badge>
           )}
@@ -151,10 +154,7 @@ export default function OnboardingPage() {
           {/* I Understand Button */}
           {!isStepUnderstood && (
             <div className="flex justify-center">
-              <Button
-                onClick={handleUnderstand}
-                className="py-2 px-6 font-medium transition-all"
-              >
+              <Button onClick={handleUnderstand} className="py-2 px-6 font-medium transition-all">
                 I Understand
               </Button>
             </div>

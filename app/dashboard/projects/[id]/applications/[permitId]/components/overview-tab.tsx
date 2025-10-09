@@ -410,7 +410,7 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
                       idx + 1
                     )}
                   </div>
-                  {idx < permit.submissionDetails.timelineSteps.length - 1 && (
+                  {idx < (permit.submissionDetails?.timelineSteps?.length ?? 0) - 1 && (
                     <div
                       className={`flex-1 h-0.5 ${
                         step.status === "completed" ? "bg-emerald-300" : "bg-slate-200"
@@ -421,7 +421,7 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
               ))}
             </div>
             <div className="mt-2 grid grid-cols-4 gap-2 text-[10px] text-slate-600">
-              {permit.submissionDetails.timelineSteps.map((step, idx) => (
+              {permit.submissionDetails?.timelineSteps?.map((step, idx) => (
                 <div key={idx} className="truncate">
                   {step.label}
                 </div>

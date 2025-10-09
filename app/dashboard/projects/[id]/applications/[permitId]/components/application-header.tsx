@@ -106,14 +106,17 @@ export function ApplicationHeader({ project, permit, projectId }: ApplicationHea
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
               <h1 className="text-2xl font-semibold text-slate-900">{permit.description}</h1>
-              <span
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${status.color}`}
-              >
+              <span className={`px-3 py-1 text-xs font-semibold rounded-full ${status.color}`}>
                 {status.label}
               </span>
             </div>
             <p className="text-sm text-slate-600">
-              {permit.permitType} • Last updated {new Date(permit.lastUpdated).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+              {permit.permitType} • Last updated{" "}
+              {new Date(permit.lastUpdated).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
             </p>
           </div>
 
@@ -132,7 +135,6 @@ export function ApplicationHeader({ project, permit, projectId }: ApplicationHea
                     <Download />
                     Export PDF
                   </DropdownMenuItem>
-
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>

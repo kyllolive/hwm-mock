@@ -26,10 +26,26 @@ interface ProjectListItemProps {
 
 export function ProjectListItemCard({ project }: ProjectListItemProps) {
   const projectStatus = getProjectStatus(project.permits)
+  const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
 
   return (
-    <Item variant="outline" className="hover:border-slate-300 hover:shadow-sm transition-all" asChild>
+    <Item variant="outline" className="hover:border-slate-300 hover:shadow-sm transition-all relative" asChild>
       <Link href={`/dashboard/projects/${project.id}`}>
+        {/* Development Mode Tier Badge */}
+        {isDevelopment && (
+          <div className="absolute top-2 right-2 z-10">
+            <span
+              className={`px-1.5 py-0.5 text-[9px] font-semibold rounded border ${
+                project.tier === "free"
+                  ? "bg-yellow-50 border-yellow-200 text-yellow-700"
+                  : "bg-blue-50 border-blue-200 text-blue-700"
+              }`}
+            >
+              {project.tier.toUpperCase()}
+            </span>
+          </div>
+        )}
+
         {/* Avatar */}
         <ItemMedia variant="icon" className="size-10 rounded-md bg-slate-900 text-white">
           <span className="text-sm font-medium">{project.initials}</span>

@@ -24,6 +24,7 @@ export interface ProjectListItem {
   projectType: string // e.g., "Manufacturing Facility", "Warehouse", etc.
   lastUpdated: string // Relative time
   createdDate: string
+  tier: "free" | "paid" // Project tier (for development testing)
 }
 
 export const projectsList: ProjectListItem[] = [
@@ -44,6 +45,7 @@ export const projectsList: ProjectListItem[] = [
     projectType: "Manufacturing Facility",
     lastUpdated: "2h ago",
     createdDate: "Jan 5, 2024",
+    tier: "free",
   },
   {
     id: "2",
@@ -61,6 +63,7 @@ export const projectsList: ProjectListItem[] = [
     projectType: "Storage & Distribution Facility",
     lastUpdated: "1d ago",
     createdDate: "Mar 10, 2024",
+    tier: "paid",
   },
   {
     id: "3",
@@ -78,6 +81,7 @@ export const projectsList: ProjectListItem[] = [
     projectType: "Industrial Development",
     lastUpdated: "3d ago",
     createdDate: "Oct 1, 2024",
+    tier: "free",
   },
   {
     id: "4",
@@ -97,6 +101,7 @@ export const projectsList: ProjectListItem[] = [
     projectType: "Recycling & Waste Management",
     lastUpdated: "5h ago",
     createdDate: "Feb 15, 2024",
+    tier: "paid",
   },
 ]
 

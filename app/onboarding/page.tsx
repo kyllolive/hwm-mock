@@ -499,35 +499,14 @@ export default function OnboardingPage() {
         </div>
       </div>
 
-      {/* Right Sidebar - Card with Navigation + Summary */}
+      {/* Right Sidebar - Navigation + Summary */}
       <div className="w-96 bg-gray-50 flex-shrink-0 py-8 px-6">
-        <div className="sticky top-8">
-          <div className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-            {/* Card Header with Icon */}
-            <div className="border-b border-gray-200 px-6 py-4">
-              <div className="flex items-center justify-center gap-8">
-                <button className="p-2 hover:bg-gray-50 rounded transition-colors">
-                  <svg
-                    className="w-5 h-5 text-blue-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Card Content */}
-            <div className="px-6 py-6">
-              {/* Form Section Navigation */}
-              <nav className="mb-8 space-y-1">
+        <div className="sticky top-8 space-y-6">
+          {/* Form Section Navigation */}
+          <div className="space-y-3">
+            <h2 className="text-base font-semibold text-slate-900">Navigation</h2>
+            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-3">
+              <nav className="space-y-1">
                 {sections.map((section) => (
                   <button
                     key={section.id}
@@ -540,44 +519,43 @@ export default function OnboardingPage() {
                     }}
                     className={`
                       w-full text-left px-3 py-2.5 text-sm rounded transition-colors flex items-center gap-2.5
-                      ${activeSection === section.id ? "text-blue-600 font-medium" : "text-gray-600 hover:text-gray-900"}
+                      ${activeSection === section.id ? "text-blue-600 font-medium bg-blue-50" : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"}
                     `}
                   >
                     <div
-                      className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${activeSection === section.id ? "bg-blue-600" : "bg-gray-300"}`}
+                      className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${activeSection === section.id ? "bg-blue-600" : "bg-slate-300"}`}
                     />
                     {section.name}
                   </button>
                 ))}
               </nav>
+            </div>
+          </div>
 
-              {/* Divider */}
-              <div className="border-t border-gray-200 mb-6"></div>
-
-              {/* Summary Section */}
-              <div>
-                <h3 className="text-sm font-semibold text-gray-900 mb-6">SUMMARY</h3>
-                <div className="space-y-6 text-sm">
-                  <div>
-                    <div className="text-blue-600 font-medium mb-2">Company Name</div>
-                    <div className="text-gray-600">{form.watch("companyName") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Name</div>
-                    <div className="text-gray-600">{form.watch("contactName") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Email</div>
-                    <div className="text-gray-600">{form.watch("contactEmail") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Phone</div>
-                    <div className="text-gray-600">{form.watch("contactPhone") || "—"}</div>
-                  </div>
-                  <div>
-                    <div className="text-gray-700 mb-2">Incorporator Address</div>
-                    <div className="text-gray-600">{form.watch("companyAddress") || "—"}</div>
-                  </div>
+          {/* Summary Section */}
+          <div className="space-y-3">
+            <h2 className="text-base font-semibold text-slate-900">Summary</h2>
+            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+              <div className="space-y-4 text-sm">
+                <div>
+                  <div className="text-blue-600 font-medium mb-1.5">Company Name</div>
+                  <div className="text-slate-600">{form.watch("companyName") || "—"}</div>
+                </div>
+                <div>
+                  <div className="text-slate-700 font-medium mb-1.5">Incorporator Name</div>
+                  <div className="text-slate-600">{form.watch("contactName") || "—"}</div>
+                </div>
+                <div>
+                  <div className="text-slate-700 font-medium mb-1.5">Incorporator Email</div>
+                  <div className="text-slate-600">{form.watch("contactEmail") || "—"}</div>
+                </div>
+                <div>
+                  <div className="text-slate-700 font-medium mb-1.5">Incorporator Phone</div>
+                  <div className="text-slate-600">{form.watch("contactPhone") || "—"}</div>
+                </div>
+                <div>
+                  <div className="text-slate-700 font-medium mb-1.5">Incorporator Address</div>
+                  <div className="text-slate-600">{form.watch("companyAddress") || "—"}</div>
                 </div>
               </div>
             </div>

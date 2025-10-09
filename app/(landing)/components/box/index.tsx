@@ -14,7 +14,7 @@ export function WaitlistWrapper({ children }: PropsWithChildren) {
   return (
     <div
       className={clsx(
-        "w-full mx-auto max-w-[500px] flex flex-col justify-center items-center bg-gray-1/85 pb-0 overflow-hidden rounded-2xl",
+        "w-full mx-auto max-w-[500px] flex flex-col justify-center items-center bg-card border border-border pb-0 overflow-hidden rounded-2xl",
         "shadow-[0px_170px_48px_0px_rgba(18,_18,_19,_0.00),_0px_109px_44px_0px_rgba(18,_18,_19,_0.01),_0px_61px_37px_0px_rgba(18,_18,_19,_0.05),_0px_27px_27px_0px_rgba(18,_18,_19,_0.09),_0px_7px_15px_0px_rgba(18,_18,_19,_0.10)]"
       )}
     >
@@ -28,8 +28,8 @@ export function WaitlistWrapper({ children }: PropsWithChildren) {
         </div>
         <div className="flex flex-col gap-3">{children}</div>
       </div>
-      <footer className="flex justify-between items-center w-full self-stretch px-8 py-3 text-sm bg-gray-12/[.07] overflow-hidden">
-        {config.copyright && <p className="text-xs text-slate-10">{config.copyright}</p>}
+      <footer className="flex justify-between items-center w-full self-stretch px-8 py-3 text-sm bg-muted/30 border-t border-border overflow-hidden">
+        {config.copyright && <p className="text-xs text-muted-foreground">{config.copyright}</p>}
         {config.showThemeSwitcher && !config.forcedTheme && <ThemeSwitcher />}
       </footer>
     </div>

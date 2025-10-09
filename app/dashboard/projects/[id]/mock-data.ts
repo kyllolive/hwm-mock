@@ -6,47 +6,103 @@ export interface ProjectDetail {
   icon: string
   type: string
   region: string
+  psicCode: string
+  address: string
   createdDate: string
   progress: number
+}
+
+// Application/Permit statuses
+export type ApplicationStatus =
+  | "not_started"
+  | "generating_docs"
+  | "docs_ready"
+  | "submitted_to_denr"
+  | "under_review"
+  | "approved"
+  | "renewal_due"
+  | "expired"
+
+// Generated document types (what the AI can create)
+export type GeneratedDocType = "engineers_report" | "plumbing_layout" | "sketch_plan"
+
+export interface GeneratedDocument {
+  id: string
+  type: GeneratedDocType
+  name: string
+  status: "pending" | "generating" | "complete" | "error"
+  generatedDate?: string
+  fileSize?: string
+  pageCount?: number
+}
+
+// Submission tracking for paid users
+export interface SubmissionDetails {
+  trackingNumber: string
+  submittedBy: string
+  submittedDate: string
+  denrOffice: string
+  currentStatus: "received" | "under_review" | "approved" | "revision_needed"
+  estimatedCompletionDate?: string
+  lastUpdated: string
+  notes?: string
+}
+
+// Renewal information
+export interface RenewalStatus {
+  canRenew: boolean
+  expiryDate: string
+  daysUntilExpiry: number
+  previousCertificateNumber?: string
 }
 
 export interface PermitDetail {
   id: string
   name: string
-  status: "Approved" | "Under Review" | "Draft" | "Expired"
-  icon: string
+  permitType: string // "PTO", "DP", "ECC", "Hazwaste ID"
+  description: string // Full name
+  status: ApplicationStatus
+
+  // Document generation (FREE feature)
+  generatedDocuments: GeneratedDocument[]
+  docsGenerationProgress: number // 0-100
+
+  // Paid features
+  requiresUpgrade: boolean // true for free users wanting to submit
+  canSubmitToDENR: boolean // Only true for paid users
+  submissionDetails?: SubmissionDetails
+
+  // Signed & sealed documents (paid feature)
+  needsSignedSealed: boolean
+  signedSealedRequested?: boolean
+  signedSealedStatus?: "pending" | "in_review" | "ready" | "delivered"
+
+  // Approval details
+  certificateNumber?: string
+  issuingOffice?: string
+  approvedDate?: string
   validUntil?: string
-  submittedDate?: string
-  lastSaved?: string
-  progress?: number
-  description?: string
+
+  // Renewal
+  renewalStatus?: RenewalStatus
+
+  // Metadata
+  lastUpdated: string
+  createdDate: string
 }
 
-export interface Milestone {
+export interface Document {
   id: string
   name: string
-  status: "completed" | "in_progress" | "pending"
-  icon: string
-}
-
-export interface RequiredAction {
-  id: string
-  description: string
-  icon: string
-  priority: "high" | "medium" | "low"
-}
-
-export interface TimelineEvent {
-  id: string
-  date: string
-  title: string
-  description: string
-}
-
-export interface QuickStats {
-  complianceRate: number
-  avgProcessingDays: number
-  totalFeesPaid: string
+  type: "ai-artifact" | "project-doc" | "reference-doc"
+  fileType: "pdf" | "docx" | "xlsx" | "image"
+  size: string
+  uploadedDate?: string
+  generatedDate?: string
+  status: "complete" | "generating" | "uploaded" | "pending"
+  category?: string
+  usedForPermit?: string // Which permit this doc is associated with
+  canRegenerate?: boolean // For AI artifacts
 }
 
 // Project Details
@@ -57,6 +113,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
     icon: "🏭",
     type: "Manufacturing Facility",
     region: "Region IV-A",
+    psicCode: "3700",
+    address: "Brgy. Pinamucan, Batangas City, Batangas",
     createdDate: "Jan 5, 2024",
     progress: 75,
   },
@@ -66,6 +124,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
     icon: "🏢",
     type: "Storage Facility",
     region: "Region IV-A",
+    psicCode: "5210",
+    address: "Calamba City, Laguna",
     createdDate: "Mar 10, 2024",
     progress: 66,
   },
@@ -75,273 +135,439 @@ export const projectDetails: Record<string, ProjectDetail> = {
     icon: "🏗️",
     type: "Future Manufacturing Site",
     region: "Region IV-A",
+    psicCode: "4100",
+    address: "General Trias, Cavite",
     createdDate: "Oct 1, 2024",
     progress: 10,
   },
 }
 
 // Permits for each project
+// Simulating FREE user for Project 1, PAID user for Project 2, FREE user for Project 3
 export const projectPermits: Record<string, PermitDetail[]> = {
+  // Project 1: Batangas Plant (FREE USER)
   "1": [
     {
       id: "p1",
-      name: "ECC",
-      status: "Approved",
-      icon: "✅",
-      validUntil: "Dec 31, 2025",
-      description: "Environmental Compliance Certificate",
+      name: "DP",
+      permitType: "DP",
+      description: "Discharge Permit",
+      status: "docs_ready",
+      generatedDocuments: [
+        {
+          id: "doc1",
+          type: "engineers_report",
+          name: "Engineer's Report - Discharge Permit",
+          status: "complete",
+          generatedDate: "2024-10-08",
+          fileSize: "2.4 MB",
+          pageCount: 12,
+        },
+        {
+          id: "doc2",
+          type: "plumbing_layout",
+          name: "Plumbing & Drainage Layout",
+          status: "complete",
+          generatedDate: "2024-10-08",
+          fileSize: "1.8 MB",
+          pageCount: 3,
+        },
+        {
+          id: "doc3",
+          type: "sketch_plan",
+          name: "Sketch Plan",
+          status: "complete",
+          generatedDate: "2024-10-08",
+          fileSize: "1.2 MB",
+          pageCount: 2,
+        },
+      ],
+      docsGenerationProgress: 100,
+      requiresUpgrade: true, // FREE USER - show paywall
+      canSubmitToDENR: false,
+      needsSignedSealed: true,
+      lastUpdated: "2024-10-08",
+      createdDate: "2024-10-05",
     },
     {
       id: "p2",
       name: "PTO",
-      status: "Under Review",
-      icon: "🔄",
-      submittedDate: "Oct 5, 2024",
-      progress: 40,
+      permitType: "PTO",
       description: "Permit to Operate",
+      status: "generating_docs",
+      generatedDocuments: [
+        {
+          id: "doc4",
+          type: "engineers_report",
+          name: "Engineer's Report - PTO",
+          status: "complete",
+          generatedDate: "2024-10-09",
+          fileSize: "3.1 MB",
+          pageCount: 15,
+        },
+        {
+          id: "doc5",
+          type: "plumbing_layout",
+          name: "Plumbing & Drainage Layout",
+          status: "generating",
+        },
+        {
+          id: "doc6",
+          type: "sketch_plan",
+          name: "Sketch Plan",
+          status: "pending",
+        },
+      ],
+      docsGenerationProgress: 33,
+      requiresUpgrade: false,
+      canSubmitToDENR: false,
+      needsSignedSealed: true,
+      lastUpdated: "2024-10-09",
+      createdDate: "2024-10-09",
     },
     {
       id: "p3",
-      name: "Discharge Permit",
-      status: "Draft",
-      icon: "📝",
-      progress: 40,
-      lastSaved: "Oct 5",
-      description: "Wastewater Discharge Permit",
+      name: "Hazwaste ID",
+      permitType: "Hazwaste ID",
+      description: "Hazardous Waste Generator ID",
+      status: "not_started",
+      generatedDocuments: [],
+      docsGenerationProgress: 0,
+      requiresUpgrade: false,
+      canSubmitToDENR: false,
+      needsSignedSealed: true,
+      lastUpdated: "2024-10-01",
+      createdDate: "2024-10-01",
     },
   ],
+
+  // Project 2: Laguna Warehouse (PAID USER)
   "2": [
     {
       id: "p4",
-      name: "ECC",
-      status: "Approved",
-      icon: "✅",
-      validUntil: "Jan 15, 2026",
-      description: "Environmental Compliance Certificate",
+      name: "PTO",
+      permitType: "PTO",
+      description: "Permit to Operate",
+      status: "renewal_due",
+      generatedDocuments: [],
+      docsGenerationProgress: 0,
+      requiresUpgrade: false,
+      canSubmitToDENR: true, // PAID USER
+      needsSignedSealed: false,
+      certificateNumber: "PTO-R4A-2024-0891",
+      issuingOffice: "EMB Region IV-A",
+      approvedDate: "2024-03-15",
+      validUntil: "2025-03-15",
+      renewalStatus: {
+        canRenew: true,
+        expiryDate: "2025-03-15",
+        daysUntilExpiry: 158,
+        previousCertificateNumber: "PTO-R4A-2024-0891",
+      },
+      lastUpdated: "2024-03-15",
+      createdDate: "2024-02-01",
     },
     {
       id: "p5",
-      name: "Hazwaste ID",
-      status: "Approved",
-      icon: "✅",
-      validUntil: "Mar 30, 2025",
-      description: "Hazardous Waste Generator ID",
+      name: "DP",
+      permitType: "DP",
+      description: "Discharge Permit",
+      status: "submitted_to_denr",
+      generatedDocuments: [
+        {
+          id: "doc7",
+          type: "engineers_report",
+          name: "Engineer's Report - Discharge Permit",
+          status: "complete",
+          generatedDate: "2024-09-20",
+          fileSize: "2.8 MB",
+          pageCount: 14,
+        },
+        {
+          id: "doc8",
+          type: "plumbing_layout",
+          name: "Plumbing & Drainage Layout",
+          status: "complete",
+          generatedDate: "2024-09-20",
+          fileSize: "2.1 MB",
+          pageCount: 4,
+        },
+        {
+          id: "doc9",
+          type: "sketch_plan",
+          name: "Sketch Plan",
+          status: "complete",
+          generatedDate: "2024-09-20",
+          fileSize: "1.5 MB",
+          pageCount: 2,
+        },
+      ],
+      docsGenerationProgress: 100,
+      requiresUpgrade: false,
+      canSubmitToDENR: true,
+      submissionDetails: {
+        trackingNumber: "DP-2024-R4A-09245",
+        submittedBy: "EnvAI System",
+        submittedDate: "2024-09-25",
+        denrOffice: "EMB Region IV-A - Calamba Office",
+        currentStatus: "under_review",
+        estimatedCompletionDate: "2024-11-25",
+        lastUpdated: "2024-10-08",
+        notes: "Application is currently under technical review. All documents verified.",
+      },
+      needsSignedSealed: true,
+      signedSealedRequested: true,
+      signedSealedStatus: "delivered",
+      lastUpdated: "2024-10-08",
+      createdDate: "2024-09-15",
     },
-  ],
-  "3": [
     {
       id: "p6",
-      name: "EIA Study",
-      status: "Draft",
-      icon: "📝",
-      progress: 20,
-      lastSaved: "Oct 3",
-      description: "Environmental Impact Assessment",
+      name: "ECC",
+      permitType: "ECC",
+      description: "Environmental Compliance Certificate",
+      status: "docs_ready",
+      generatedDocuments: [
+        {
+          id: "doc10",
+          type: "engineers_report",
+          name: "Engineer's Report - ECC",
+          status: "complete",
+          generatedDate: "2024-10-05",
+          fileSize: "4.2 MB",
+          pageCount: 20,
+        },
+        {
+          id: "doc11",
+          type: "plumbing_layout",
+          name: "Plumbing & Drainage Layout",
+          status: "complete",
+          generatedDate: "2024-10-05",
+          fileSize: "2.5 MB",
+          pageCount: 5,
+        },
+        {
+          id: "doc12",
+          type: "sketch_plan",
+          name: "Sketch Plan",
+          status: "complete",
+          generatedDate: "2024-10-05",
+          fileSize: "1.8 MB",
+          pageCount: 3,
+        },
+      ],
+      docsGenerationProgress: 100,
+      requiresUpgrade: false,
+      canSubmitToDENR: true, // PAID USER - can submit
+      needsSignedSealed: true,
+      lastUpdated: "2024-10-05",
+      createdDate: "2024-10-01",
+    },
+  ],
+
+  // Project 3: Cavite Expansion (FREE USER)
+  "3": [
+    {
+      id: "p7",
+      name: "DP",
+      permitType: "DP",
+      description: "Discharge Permit",
+      status: "not_started",
+      generatedDocuments: [],
+      docsGenerationProgress: 0,
+      requiresUpgrade: false,
+      canSubmitToDENR: false,
+      needsSignedSealed: true,
+      lastUpdated: "2024-10-01",
+      createdDate: "2024-10-01",
+    },
+    {
+      id: "p8",
+      name: "PTO",
+      permitType: "PTO",
+      description: "Permit to Operate",
+      status: "not_started",
+      generatedDocuments: [],
+      docsGenerationProgress: 0,
+      requiresUpgrade: false,
+      canSubmitToDENR: false,
+      needsSignedSealed: true,
+      lastUpdated: "2024-10-01",
+      createdDate: "2024-10-01",
     },
   ],
 }
 
-// Milestones for each project
-export const projectMilestones: Record<string, Milestone[]> = {
+// Documents for each project
+export const projectDocuments: Record<string, Document[]> = {
   "1": [
+    // AI-Generated Artifacts
     {
-      id: "m1",
-      name: "Project Registration",
-      status: "completed",
-      icon: "✓",
+      id: "doc1",
+      name: "Engineer's Report - Discharge Permit",
+      type: "ai-artifact",
+      fileType: "pdf",
+      size: "2.4 MB",
+      generatedDate: "Oct 8, 2024",
+      status: "complete",
+      category: "Reports",
+      usedForPermit: "Discharge Permit",
+      canRegenerate: true,
     },
     {
-      id: "m2",
-      name: "ECC Obtained",
-      status: "completed",
-      icon: "✓",
+      id: "doc2",
+      name: "Waste Characterization Study",
+      type: "ai-artifact",
+      fileType: "pdf",
+      size: "1.8 MB",
+      generatedDate: "Oct 7, 2024",
+      status: "complete",
+      category: "Technical Reports",
+      usedForPermit: "Discharge Permit",
+      canRegenerate: true,
     },
     {
-      id: "m3",
-      name: "Initial Inspection Passed",
-      status: "completed",
-      icon: "✓",
+      id: "doc3",
+      name: "Environmental Management Plan",
+      type: "ai-artifact",
+      fileType: "docx",
+      size: "856 KB",
+      generatedDate: "Oct 6, 2024",
+      status: "complete",
+      category: "Plans",
+      usedForPermit: "PTO",
+      canRegenerate: true,
+    },
+    // Project Documents (User Uploads)
+    {
+      id: "doc4",
+      name: "Business Permit 2024",
+      type: "project-doc",
+      fileType: "pdf",
+      size: "1.2 MB",
+      uploadedDate: "Jan 10, 2024",
+      status: "uploaded",
+      category: "Legal Documents",
     },
     {
-      id: "m4",
-      name: "PTO Under Review",
-      status: "in_progress",
-      icon: "⏳",
+      id: "doc5",
+      name: "Land Title Certificate",
+      type: "project-doc",
+      fileType: "pdf",
+      size: "3.1 MB",
+      uploadedDate: "Jan 10, 2024",
+      status: "uploaded",
+      category: "Legal Documents",
     },
     {
-      id: "m5",
-      name: "Discharge Permit",
-      status: "pending",
-      icon: "○",
+      id: "doc6",
+      name: "Site Photos - Facility Layout",
+      type: "project-doc",
+      fileType: "image",
+      size: "15.3 MB",
+      uploadedDate: "Jan 15, 2024",
+      status: "uploaded",
+      category: "Photos",
     },
     {
-      id: "m6",
-      name: "Full Compliance",
-      status: "pending",
-      icon: "○",
+      id: "doc7",
+      name: "Equipment List & Specifications",
+      type: "project-doc",
+      fileType: "xlsx",
+      size: "245 KB",
+      uploadedDate: "Feb 1, 2024",
+      status: "uploaded",
+      category: "Technical Data",
+    },
+    // Reference Documents (For Auto-Generation)
+    {
+      id: "doc8",
+      name: "DENR DAO 2021-19 Guidelines",
+      type: "reference-doc",
+      fileType: "pdf",
+      size: "4.2 MB",
+      uploadedDate: "Jan 5, 2024",
+      status: "uploaded",
+      category: "Regulations",
+    },
+    {
+      id: "doc9",
+      name: "EMB Form Templates",
+      type: "reference-doc",
+      fileType: "pdf",
+      size: "890 KB",
+      uploadedDate: "Jan 5, 2024",
+      status: "uploaded",
+      category: "Templates",
+    },
+    {
+      id: "doc10",
+      name: "Previous PTO Application (2023)",
+      type: "reference-doc",
+      fileType: "pdf",
+      size: "5.6 MB",
+      uploadedDate: "Jan 5, 2024",
+      status: "uploaded",
+      category: "Reference Materials",
     },
   ],
   "2": [
+    // AI-Generated Artifacts
     {
-      id: "m7",
-      name: "Project Registration",
-      status: "completed",
-      icon: "✓",
+      id: "doc11",
+      name: "Hazwaste Management Plan",
+      type: "ai-artifact",
+      fileType: "pdf",
+      size: "1.9 MB",
+      generatedDate: "Mar 12, 2024",
+      status: "complete",
+      category: "Plans",
+      usedForPermit: "Hazwaste ID",
+      canRegenerate: true,
+    },
+    // Project Documents
+    {
+      id: "doc12",
+      name: "Business Permit 2024",
+      type: "project-doc",
+      fileType: "pdf",
+      size: "1.1 MB",
+      uploadedDate: "Mar 10, 2024",
+      status: "uploaded",
+      category: "Legal Documents",
     },
     {
-      id: "m8",
-      name: "ECC Obtained",
-      status: "completed",
-      icon: "✓",
-    },
-    {
-      id: "m9",
-      name: "Hazwaste Registration",
-      status: "completed",
-      icon: "✓",
-    },
-    {
-      id: "m10",
-      name: "Full Compliance",
-      status: "pending",
-      icon: "○",
-    },
-  ],
-  "3": [
-    {
-      id: "m11",
-      name: "Site Acquisition",
-      status: "completed",
-      icon: "✓",
-    },
-    {
-      id: "m12",
-      name: "EIA Study",
-      status: "in_progress",
-      icon: "⏳",
-    },
-    {
-      id: "m13",
-      name: "Permit Applications",
-      status: "pending",
-      icon: "○",
-    },
-  ],
-}
-
-// Required Actions for each project
-export const requiredActions: Record<string, RequiredAction[]> = {
-  "1": [
-    {
-      id: "a1",
-      description: "Upload Waste Analysis Report",
-      icon: "⚠️",
-      priority: "high",
-    },
-    {
-      id: "a2",
-      description: "Complete DP Application",
-      icon: "📋",
-      priority: "medium",
-    },
-    {
-      id: "a3",
-      description: "Schedule Q4 Inspection",
-      icon: "🔔",
-      priority: "medium",
-    },
-  ],
-  "2": [
-    {
-      id: "a4",
-      description: "Submit Q4 SMR Report",
-      icon: "📋",
-      priority: "high",
+      id: "doc13",
+      name: "Warehouse Floor Plan",
+      type: "project-doc",
+      fileType: "pdf",
+      size: "2.3 MB",
+      uploadedDate: "Mar 11, 2024",
+      status: "uploaded",
+      category: "Technical Drawings",
     },
   ],
   "3": [
+    // Project Documents
     {
-      id: "a5",
-      description: "Complete EIA Study",
-      icon: "⚠️",
-      priority: "high",
+      id: "doc14",
+      name: "Land Acquisition Documents",
+      type: "project-doc",
+      fileType: "pdf",
+      size: "4.5 MB",
+      uploadedDate: "Oct 1, 2024",
+      status: "uploaded",
+      category: "Legal Documents",
     },
     {
-      id: "a6",
-      description: "Prepare Initial Documents",
-      icon: "📋",
-      priority: "medium",
-    },
-  ],
-}
-
-// Quick Stats for each project
-export const quickStats: Record<string, QuickStats> = {
-  "1": {
-    complianceRate: 85,
-    avgProcessingDays: 12,
-    totalFeesPaid: "₱125,000",
-  },
-  "2": {
-    complianceRate: 92,
-    avgProcessingDays: 8,
-    totalFeesPaid: "₱85,000",
-  },
-  "3": {
-    complianceRate: 0,
-    avgProcessingDays: 0,
-    totalFeesPaid: "₱15,000",
-  },
-}
-
-// Timeline Events for each project
-export const timelineEvents: Record<string, TimelineEvent[]> = {
-  "1": [
-    {
-      id: "t1",
-      date: "October 5, 2024",
-      title: "PTO Renewal Application Submitted",
-      description: 'Added 5 documents • Status changed to "Under Review"',
-    },
-    {
-      id: "t2",
-      date: "September 28, 2024",
-      title: "Quarterly Inspection Completed",
-      description: "No violations found • Certificate issued",
-    },
-    {
-      id: "t3",
-      date: "September 15, 2024",
-      title: "SMR Q3 Report Submitted",
-      description: "Acknowledged by EMB Region IV-A",
-    },
-  ],
-  "2": [
-    {
-      id: "t4",
-      date: "October 1, 2024",
-      title: "Annual Hazwaste Report Filed",
-      description: "Submitted to DENR • Awaiting acknowledgment",
-    },
-    {
-      id: "t5",
-      date: "September 20, 2024",
-      title: "Site Inspection Passed",
-      description: "All storage areas compliant",
-    },
-  ],
-  "3": [
-    {
-      id: "t6",
-      date: "October 3, 2024",
-      title: "EIA Study Progress Update",
-      description: "20% complete • Environmental baseline survey ongoing",
-    },
-    {
-      id: "t7",
-      date: "October 1, 2024",
-      title: "Project Created",
-      description: "Initial setup and documentation started",
+      id: "doc15",
+      name: "Preliminary Site Survey",
+      type: "project-doc",
+      fileType: "pdf",
+      size: "3.2 MB",
+      uploadedDate: "Oct 2, 2024",
+      status: "uploaded",
+      category: "Technical Reports",
     },
   ],
 }

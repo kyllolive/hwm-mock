@@ -1,83 +1,99 @@
+"use client"
+
 import Link from "next/link"
+import { MapPin, MoreVertical, User, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { ProjectListItem } from "../mock-data"
+import {
+  getStatusIndicator,
+  getStatusColor,
+  getProjectStatus,
+  type ApplicationStatus,
+} from "@/app/dashboard/components/badges"
+import {
+  Item,
+  ItemMedia,
+  ItemContent,
+  ItemTitle,
+  ItemDescription,
+  ItemActions,
+  ItemFooter,
+} from "@/components/ui/item"
 
 interface ProjectListItemProps {
   project: ProjectListItem
 }
 
 export function ProjectListItemCard({ project }: ProjectListItemProps) {
-  const getStatusColor = (status: ProjectListItem["status"]) => {
-    switch (status) {
-      case "Active":
-        return "bg-green-100 text-green-800 border-green-200"
-      case "Planning":
-        return "bg-blue-100 text-blue-800 border-blue-200"
-      case "On Hold":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200"
-      case "Completed":
-        return "bg-gray-100 text-gray-800 border-gray-200"
-      default:
-        return "bg-gray-100 text-gray-800 border-gray-200"
-    }
-  }
+  const projectStatus = getProjectStatus(project.permits)
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6 transition-shadow hover:shadow-md">
-      <div className="space-y-4">
-        {/* Header Row */}
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <div className="mb-2 flex items-center gap-3">
-              <span className="text-2xl">{project.icon}</span>
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900">{project.name}</h3>
-                <p className="text-sm text-gray-600">{project.location}</p>
+    <Item variant="outline" className="hover:border-slate-300 hover:shadow-sm transition-all" asChild>
+      <Link href={`/dashboard/projects/${project.id}`}>
+        {/* Avatar */}
+        <ItemMedia variant="icon" className="size-10 rounded-md bg-slate-900 text-white">
+          <span className="text-sm font-medium">{project.initials}</span>
+        </ItemMedia>
+
+        {/* Main Content */}
+        <ItemContent>
+          <ItemTitle className="text-slate-900">{project.projectName}</ItemTitle>
+          <ItemDescription className="flex items-center gap-1 text-slate-500">
+            <MapPin className="w-3 h-3 flex-shrink-0" />
+            <span className="truncate">{project.address}</span>
+          </ItemDescription>
+        </ItemContent>
+
+        {/* Actions */}
+        <ItemActions>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 opacity-0 group-hover/item:opacity-100"
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+            }}
+          >
+            <MoreVertical className="w-4 h-4" />
+          </Button>
+        </ItemActions>
+
+        {/* Footer with Permits, PCO, Status, Last Updated */}
+        <ItemFooter className="flex-col items-start gap-2">
+          {/* Permits Row */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {project.permits.map((permit, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded text-[11px]"
+              >
+                <span className="font-medium text-slate-700">{permit.type}</span>
+                <span className={`${getStatusColor(permit.status as ApplicationStatus)}`}>
+                  {getStatusIndicator(permit.status as ApplicationStatus)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Info Row */}
+          <div className="flex items-center justify-between w-full gap-2 text-xs">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1 text-slate-500">
+                <User className="w-3 h-3 flex-shrink-0" />
+                <span className="truncate">PCO: {project.pco}</span>
+              </div>
+              <div className="flex items-center gap-1 text-slate-400">
+                <Clock className="w-3 h-3 flex-shrink-0" />
+                <span>Updated {project.lastUpdated}</span>
               </div>
             </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Badge variant="outline" className={`${getStatusColor(project.status)}`}>
-              {project.status}
-            </Badge>
-            <div className="text-right">
-              <div className="text-sm font-medium text-gray-900">
-                {project.permitsCurrent}/{project.permitsTotal}
-              </div>
-              <div className="text-xs text-gray-500">Permits</div>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <span className={`font-medium ${projectStatus.color}`}>{projectStatus.label}</span>
             </div>
-            <div className="text-right">
-              <div className="text-sm font-medium text-gray-900">{project.documentsCount}</div>
-              <div className="text-xs text-gray-500">Docs</div>
-            </div>
-            <Link href={`/dashboard/projects/${project.id}`}>
-              <Button variant="outline" size="sm">
-                View →
-              </Button>
-            </Link>
           </div>
-        </div>
-
-        {/* Project Type & Created Date */}
-        <div className="text-sm text-gray-600">
-          {project.projectType} • Created {project.createdDate}
-        </div>
-
-        {/* Progress Bar */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-gray-700">{project.progress}% Complete</span>
-            <span className="text-gray-500">Last updated: {project.lastUpdated}</span>
-          </div>
-          <div className="h-2 w-full rounded-full bg-gray-200">
-            <div
-              className="h-2 rounded-full bg-blue-600 transition-all"
-              style={{ width: `${project.progress}%` }}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+        </ItemFooter>
+      </Link>
+    </Item>
   )
 }

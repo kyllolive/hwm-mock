@@ -413,7 +413,7 @@ All badge and icon components are co-located in `/app/dashboard/components/badge
 1. **Neutral Application Types** - Icons and text use `text-slate-600` (no colored backgrounds)
 2. **Colored Status Only** - Status badges use solid backgrounds (`*-600`) with white text
 3. **Action-Based Activity** - Recent Activity shows action types (not statuses)
-4. **3 Status Types Only** - Simplified to: `approved`, `pending`, `submitted`
+4. **Unified Status System** - All status types centralized in `badges.tsx`
 5. **Minimal & Clean** - Small icons, subtle styling, clear hierarchy
 
 ---
@@ -422,17 +422,27 @@ All badge and icon components are co-located in `/app/dashboard/components/badge
 
 Displays **colored status badges** with white text for proper contrast.
 
-**3 Status Types:**
+**All Status Types:**
 
 ```tsx
-type ApplicationStatus = "approved" | "pending" | "submitted"
+type ApplicationStatus =
+  | "approved"
+  | "pending"
+  | "submitted"
+  | "draft"
+  | "expired"
+  | "completed"
+  | "failed"
+  | "under review"
 ```
 
-**Colors:**
+**Colors & Icons:**
 
-- **Approved** - `bg-emerald-600 text-white` with IconCircleCheck
+- **Approved/Completed** - `bg-emerald-600 text-white` with IconCircleCheck
 - **Pending** - `bg-amber-600 text-white` with IconClock
-- **Submitted** - `bg-blue-600 text-white` with IconFileText
+- **Submitted/Under Review** - `bg-blue-600 text-white` with IconFileText
+- **Draft** - `bg-slate-400 text-white` with IconFilePencil
+- **Expired/Failed** - `bg-red-600 text-white` with IconAlertCircle
 
 **Usage:**
 
@@ -451,8 +461,61 @@ import { StatusBadge } from "@/app/dashboard/components/badges"
 **Where Used:**
 
 - Permits Overview (shows application status)
-- ~~My Projects~~ (status removed, only shows application types)
-- ~~Recent Activity~~ (replaced with ActionBadge)
+- Transaction History (billing)
+- Permit Status Cards (project details)
+- All components that display status
+
+---
+
+### Utility Functions
+
+The badges system also exports **3 utility functions** for custom implementations:
+
+#### `getStatusIndicator(status: ApplicationStatus): string`
+
+Returns symbol icons for minimal displays:
+
+- ✓ (approved, completed)
+- ○ (pending)
+- ● (submitted, under review)
+- · (draft)
+- ! (expired, failed)
+
+#### `getStatusColor(status: ApplicationStatus): string`
+
+Returns Tailwind color classes:
+
+- `text-emerald-600` (approved, completed)
+- `text-amber-600` (pending)
+- `text-blue-600` (submitted, under review)
+- `text-slate-400` (draft)
+- `text-red-600` (expired, failed)
+
+#### `getProjectStatus(permits: PermitForStatus[]): { label: string; color: string }`
+
+Computes overall project status from an array of permits:
+
+- **Action Required** - Has expired/failed permits
+- **Compliant** - All approved/completed
+- **In Progress** - Has pending/submitted/under review
+- **Draft** - None of the above
+
+**Usage Example:**
+
+```tsx
+import {
+  getStatusIndicator,
+  getStatusColor,
+  getProjectStatus,
+} from "@/app/dashboard/components/badges"
+
+// Minimal display with symbols
+<span className={getStatusColor(permit.status)}>{getStatusIndicator(permit.status)}</span>
+
+// Project status computation
+const projectStatus = getProjectStatus(project.permits)
+<span className={projectStatus.color}>{projectStatus.label}</span>
+```
 
 ---
 
@@ -536,7 +599,7 @@ import { ActionBadge } from "@/app/dashboard/components/badges"
 
 ---
 
-### Component Design Decisions
+### Component Design Decisions & Usage Patterns
 
 #### Permits Overview
 
@@ -561,6 +624,59 @@ import { ActionBadge } from "@/app/dashboard/components/badges"
   <Icon size={14} stroke={2} />
 </div>
 <ActionBadge action="uploaded" size="sm" />
+```
+
+#### Project List Item (Minimal Display)
+
+```tsx
+// Shows: Permit type + status symbol (space-efficient)
+import { getStatusIndicator, getStatusColor } from "@/app/dashboard/components/badges"
+
+<div className="flex items-center gap-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded text-[11px]">
+  <span className="font-medium text-slate-700">{permit.type}</span>
+  <span className={getStatusColor(permit.status as ApplicationStatus)}>
+    {getStatusIndicator(permit.status as ApplicationStatus)}
+  </span>
+</div>
+```
+
+#### Transaction History
+
+```tsx
+// Shows: Status badge in table cells
+<StatusBadge status={transaction.status as ApplicationStatus} size="sm" />
+```
+
+#### Permit Status Card
+
+```tsx
+// Shows: Status badge at top of card
+const mapStatus = (status: string): ApplicationStatus => {
+  const statusMap: Record<string, ApplicationStatus> = {
+    "Approved": "approved",
+    "Under Review": "under review",
+    "Draft": "draft",
+    "Expired": "expired",
+  }
+  return statusMap[status] || "pending"
+}
+
+<StatusBadge status={mapStatus(permit.status)} size="md" />
+```
+
+### Type Standardization
+
+All mock data files now use the unified `ApplicationStatus` type:
+
+```tsx
+// In mock-data.ts files
+import type { ApplicationStatus } from "@/app/dashboard/components/badges"
+
+export interface Permit {
+  type: string
+  status: ApplicationStatus
+  // ...
+}
 ```
 
 ---
@@ -589,6 +705,46 @@ All dashboard cards follow a **compact, Vercel-inspired** layout:
 - Font sizes: `text-sm`, `text-[11px]`, `text-[10px]`
 
 **No parent containers** - Cards are individual items, not wrapped in a parent card.
+
+---
+
+---
+
+## Badge System Architecture Summary
+
+### Single Source of Truth
+
+All status, application type, and action badges are centralized in `/app/dashboard/components/badges.tsx`:
+
+**Exports:**
+- `StatusBadge` - Colored status badges (8 types)
+- `ApplicationBadge` - Neutral application type badges (6 types)
+- `ActionBadge` - Minimal action badges (6 types)
+- `getStatusIndicator()` - Symbol icons utility
+- `getStatusColor()` - Color classes utility
+- `getProjectStatus()` - Status computation utility
+- `ApplicationStatus` type - Unified status type
+- `ApplicationType` type - Application types
+- `ActionType` type - Action types
+- `PermitForStatus` interface - For status computation
+
+**Components Using Badge System:**
+- `/dashboard/components/permits-table.tsx` - StatusBadge + ApplicationBadge
+- `/dashboard/components/projects-section.tsx` - ApplicationBadge
+- `/dashboard/components/recent-activity.tsx` - ActionBadge
+- `/dashboard/projects/components/project-list-item.tsx` - getStatusIndicator + getStatusColor + getProjectStatus
+- `/dashboard/billing/components/transaction-history.tsx` - StatusBadge
+- `/dashboard/projects/[id]/components/permit-status-card.tsx` - StatusBadge
+
+**Mock Data Files:**
+- `/dashboard/mock-data.ts` - Uses ApplicationStatus
+- `/dashboard/projects/mock-data.ts` - Uses ApplicationStatus
+
+**Benefits:**
+- ✓ Consistent colors, icons, and styling
+- ✓ Single place to update badge logic
+- ✓ Full TypeScript type safety
+- ✓ Reusable across all dashboard pages
 
 ---
 

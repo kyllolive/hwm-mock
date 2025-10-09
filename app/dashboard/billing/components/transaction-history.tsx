@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Table,
@@ -9,35 +8,13 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Transaction } from "../mock-data"
+import { StatusBadge, type ApplicationStatus } from "@/app/dashboard/components/badges"
 
 interface TransactionHistoryProps {
   transactions: Transaction[]
 }
 
 export function TransactionHistory({ transactions }: TransactionHistoryProps) {
-  const getStatusBadge = (status: Transaction["status"]) => {
-    switch (status) {
-      case "completed":
-        return (
-          <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
-            Completed
-          </Badge>
-        )
-      case "pending":
-        return (
-          <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100">
-            Pending
-          </Badge>
-        )
-      case "failed":
-        return (
-          <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
-            Failed
-          </Badge>
-        )
-    }
-  }
-
   return (
     <Card>
       <CardHeader>
@@ -67,7 +44,9 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
                     <TableCell className="font-medium">
                       {transaction.amount}
                     </TableCell>
-                    <TableCell>{getStatusBadge(transaction.status)}</TableCell>
+                    <TableCell>
+                      <StatusBadge status={transaction.status as ApplicationStatus} size="sm" />
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

@@ -1,41 +1,28 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { PermitStatusCard } from "./components/permit-status-card"
-import { ProjectProgress } from "./components/project-progress"
-import { RequiredActions } from "./components/required-actions"
-import { QuickStats } from "./components/quick-stats"
-import { Timeline } from "./components/timeline"
-import {
-  projectDetails,
-  projectPermits,
-  projectMilestones,
-  requiredActions,
-  quickStats,
-  timelineEvents,
-} from "./mock-data"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ApplicationItem } from "./components/application-item"
+import { DocumentsTab } from "./components/documents-tab"
+import { MapPin, Building2, Calendar } from "lucide-react"
+import { projectDetails, projectPermits, projectDocuments } from "./mock-data"
 
 interface ProjectDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
-export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
-  const projectId = params.id
-  const project = projectDetails[projectId]
-  const permits = projectPermits[projectId] || []
-  const milestones = projectMilestones[projectId] || []
-  const actions = requiredActions[projectId] || []
-  const stats = quickStats[projectId]
-  const timeline = timelineEvents[projectId] || []
+export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  const { id } = await params
+  const project = projectDetails[id]
+  const permits = projectPermits[id] || []
+  const documents = projectDocuments[id] || []
 
   // If project not found, show error
   if (!project) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 p-12">
-        <h1 className="text-2xl font-semibold text-gray-900">
-          Project not found
-        </h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Project not found</h1>
         <Link href="/dashboard/projects">
           <Button variant="outline">← Back to Projects</Button>
         </Link>
@@ -44,76 +31,94 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-6">
-      {/* Back Button */}
-      <Link href="/dashboard">
-        <Button variant="ghost" className="w-fit gap-2">
-          ← Back to Dashboard
-        </Button>
-      </Link>
-
-      {/* Project Header */}
-      <div className="space-y-2">
-        <h1 className="flex items-center gap-2 text-3xl font-semibold text-gray-900">
-          <span>{project.icon}</span>
-          <span>{project.name}</span>
-        </h1>
-        <p className="text-sm text-gray-600">
-          {project.type} • {project.region} • Created {project.createdDate}
-        </p>
-      </div>
-
-      {/* Tabs Navigation (Static for now) */}
-      <div className="flex gap-6 border-b border-gray-200">
-        <button className="border-b-2 border-blue-600 pb-2 text-sm font-medium text-blue-600">
-          Overview
-        </button>
-        <button className="pb-2 text-sm font-medium text-gray-600 hover:text-gray-900">
-          Permits
-        </button>
-        <button className="pb-2 text-sm font-medium text-gray-600 hover:text-gray-900">
-          Documents
-        </button>
-        <button className="pb-2 text-sm font-medium text-gray-600 hover:text-gray-900">
-          Timeline
-        </button>
-        <button className="pb-2 text-sm font-medium text-gray-600 hover:text-gray-900">
-          Team
-        </button>
-        <button className="pb-2 text-sm font-medium text-gray-600 hover:text-gray-900">
-          Settings
-        </button>
-      </div>
-
-      {/* Main Content - Two Column Layout */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Left Column: Permit Status */}
-        <div className="space-y-6">
-          <h2 className="text-xl font-semibold text-gray-900">
-            Permit Status Overview
-          </h2>
-
-          <div className="space-y-4">
-            {permits.map((permit) => (
-              <PermitStatusCard key={permit.id} permit={permit} />
-            ))}
-          </div>
-
-          <Button variant="outline" className="w-full">
-            + Add New Permit
+    <div className="min-h-screen bg-slate-50/50">
+      <div className="max-w-7xl mx-auto p-6 space-y-6">
+        {/* Back Button */}
+        <Link href="/dashboard/projects">
+          <Button variant="ghost" className="gap-2 -ml-2 text-slate-600 hover:text-slate-900">
+            ← Back to Projects
           </Button>
+        </Link>
+
+        {/* Project Header Card */}
+        <div className="bg-white border border-slate-200 rounded-lg p-6">
+          <div className="flex items-start justify-between mb-4">
+            <div className="flex items-start gap-4">
+              {/* Project Icon */}
+              <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-2xl">
+                {project.icon}
+              </div>
+
+              {/* Project Info */}
+              <div className="flex-1">
+                <h1 className="text-xl font-semibold text-slate-900 mb-2">{project.name}</h1>
+
+                {/* Metadata Grid */}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
+                  <div className="flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                    <span>{project.type}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                    <span>{project.region}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-slate-400">•</span>
+                    <span>PSIC: {project.psicCode}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                    <span>Created {project.createdDate}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Button */}
+            <Button size="sm" className="h-8 gap-2">
+              + New Application
+            </Button>
+          </div>
         </div>
 
-        {/* Right Column: Progress, Actions, Stats */}
-        <div className="space-y-6">
-          <ProjectProgress progress={project.progress} milestones={milestones} />
-          {actions.length > 0 && <RequiredActions actions={actions} />}
-          <QuickStats stats={stats} />
-        </div>
+        {/* Tabs */}
+        <Tabs defaultValue="applications" className="space-y-6">
+          <TabsList className="bg-white border border-slate-200 p-1">
+            <TabsTrigger value="applications" className="data-[state=active]:bg-slate-100">
+              Applications
+            </TabsTrigger>
+            <TabsTrigger value="documents" className="data-[state=active]:bg-slate-100">
+              Documents
+            </TabsTrigger>
+            <TabsTrigger value="activity" className="data-[state=active]:bg-slate-100">
+              Activity
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="applications" className="space-y-6">
+            {permits.length === 0 ? (
+              <div className="bg-white border border-slate-200 rounded-lg p-8 text-center">
+                <p className="text-sm text-slate-500">No applications yet</p>
+              </div>
+            ) : (
+              permits.map((permit) => (
+                <ApplicationItem key={permit.id} permit={permit} />
+              ))
+            )}
+          </TabsContent>
+
+          <TabsContent value="documents">
+            <DocumentsTab documents={documents} />
+          </TabsContent>
+
+          <TabsContent value="activity">
+            <div className="bg-white border border-slate-200 rounded-lg p-8 text-center">
+              <p className="text-sm text-slate-500">Activity view coming soon</p>
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
-
-      {/* Timeline Section (Full Width) */}
-      <Timeline events={timeline} />
     </div>
   )
 }

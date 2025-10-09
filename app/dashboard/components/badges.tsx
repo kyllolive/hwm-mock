@@ -8,10 +8,12 @@ import {
   IconEdit,
   IconUpload,
   IconSend,
+  IconAlertCircle,
+  IconFilePencil,
 } from "@tabler/icons-react"
 
-// Only 3 status types
-export type ApplicationStatus = "approved" | "pending" | "submitted"
+// Unified status types for all use cases
+export type ApplicationStatus = "approved" | "pending" | "submitted" | "draft" | "expired" | "completed" | "failed" | "under review"
 
 interface StatusBadgeProps {
   status: ApplicationStatus
@@ -23,6 +25,7 @@ export function StatusBadge({ status, size = "md", className }: StatusBadgeProps
   const getStatusConfig = (status: ApplicationStatus) => {
     switch (status) {
       case "approved":
+      case "completed":
         return {
           bg: "bg-emerald-600",
           text: "text-white",
@@ -35,10 +38,24 @@ export function StatusBadge({ status, size = "md", className }: StatusBadgeProps
           icon: IconClock,
         }
       case "submitted":
+      case "under review":
         return {
           bg: "bg-blue-600",
           text: "text-white",
           icon: IconFileText,
+        }
+      case "draft":
+        return {
+          bg: "bg-slate-400",
+          text: "text-white",
+          icon: IconFilePencil,
+        }
+      case "expired":
+      case "failed":
+        return {
+          bg: "bg-red-600",
+          text: "text-white",
+          icon: IconAlertCircle,
         }
     }
   }
@@ -104,11 +121,6 @@ export function ApplicationBadge({ type, size = "md", className }: ApplicationBa
       case "hazwasteid":
         return {
           label: "Hazwaste",
-          icon: IconFileText,
-        }
-      default:
-        return {
-          label: type.toUpperCase(),
           icon: IconFileText,
         }
     }
@@ -183,11 +195,6 @@ export function ActionBadge({ action, size = "sm", className }: ActionBadgeProps
           label: "Approved",
           icon: IconCircleCheck,
         }
-      default:
-        return {
-          label: action.charAt(0).toUpperCase() + action.slice(1),
-          icon: IconFileText,
-        }
     }
   }
 
@@ -218,3 +225,80 @@ export function ActionBadge({ action, size = "sm", className }: ActionBadgeProps
   )
 }
 
+// Utility Functions
+
+/**
+ * Get status indicator symbol for minimal displays
+ */
+export function getStatusIndicator(status: ApplicationStatus): string {
+  switch (status) {
+    case "approved":
+    case "completed":
+      return "✓"
+    case "pending":
+      return "○"
+    case "submitted":
+    case "under review":
+      return "●"
+    case "draft":
+      return "·"
+    case "expired":
+    case "failed":
+      return "!"
+    default:
+      return "○"
+  }
+}
+
+/**
+ * Get status color class
+ */
+export function getStatusColor(status: ApplicationStatus): string {
+  switch (status) {
+    case "approved":
+    case "completed":
+      return "text-emerald-600"
+    case "pending":
+      return "text-amber-600"
+    case "submitted":
+    case "under review":
+      return "text-blue-600"
+    case "draft":
+      return "text-slate-400"
+    case "expired":
+    case "failed":
+      return "text-red-600"
+    default:
+      return "text-slate-400"
+  }
+}
+
+/**
+ * Compute overall project status from permits array
+ */
+export interface PermitForStatus {
+  status: ApplicationStatus
+}
+
+export function getProjectStatus(permits: PermitForStatus[]): {
+  label: string
+  color: string
+} {
+  const hasExpired = permits.some(
+    (p) => p.status === "expired" || p.status === "failed"
+  )
+  const hasPending = permits.some(
+    (p) =>
+      p.status === "pending" ||
+      p.status === "submitted" ||
+      p.status === "under review"
+  )
+  const allApproved = permits.every(
+    (p) => p.status === "approved" || p.status === "completed"
+  )
+
+  if (hasExpired) return { label: "Action Required", color: "text-red-600" }
+  if (allApproved) return { label: "Compliant", color: "text-emerald-600" }
+  if (hasPending) return { label: "In Progress", color: "text-amber-600" }
+  return { label: "Draft", color: "text-slate-500" }
+}

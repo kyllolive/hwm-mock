@@ -1,5 +1,7 @@
 // Mock data for DENR Compliance Portal Dashboard
 
+import type { ApplicationStatus } from "@/app/dashboard/components/badges"
+
 export interface UserInfo {
   name: string
   company: string
@@ -9,7 +11,7 @@ export interface UserInfo {
 
 export interface PermitStatus {
   type: string
-  status: "submitted" | "pending" | "approved"
+  status: ApplicationStatus
   daysElapsed?: string
 }
 
@@ -40,7 +42,7 @@ export interface Activity {
 
 export interface Permit {
   type: string
-  status: "approved" | "pending" | "submitted"
+  status: ApplicationStatus
   validUntil: string | null
   daysLeft: number | null
 }

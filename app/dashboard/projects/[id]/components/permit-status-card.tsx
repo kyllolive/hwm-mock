@@ -1,40 +1,22 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { PermitDetail } from "../mock-data"
+import { StatusBadge, type ApplicationStatus } from "@/app/dashboard/components/badges"
 
 interface PermitStatusCardProps {
   permit: PermitDetail
 }
 
 export function PermitStatusCard({ permit }: PermitStatusCardProps) {
-  const getStatusBadge = () => {
-    switch (permit.status) {
-      case "Approved":
-        return (
-          <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
-            {permit.icon} APPROVED
-          </Badge>
-        )
-      case "Under Review":
-        return (
-          <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100">
-            {permit.icon} UNDER REVIEW
-          </Badge>
-        )
-      case "Draft":
-        return (
-          <Badge className="bg-gray-100 text-gray-800 hover:bg-gray-100">
-            {permit.icon} DRAFT
-          </Badge>
-        )
-      case "Expired":
-        return (
-          <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
-            {permit.icon} EXPIRED
-          </Badge>
-        )
+  // Map permit status strings to ApplicationStatus
+  const mapStatus = (status: string): ApplicationStatus => {
+    const statusMap: Record<string, ApplicationStatus> = {
+      "Approved": "approved",
+      "Under Review": "under review",
+      "Draft": "draft",
+      "Expired": "expired",
     }
+    return statusMap[status] || "pending"
   }
 
   const getActions = () => {
@@ -86,7 +68,7 @@ export function PermitStatusCard({ permit }: PermitStatusCardProps) {
         <CardTitle className="text-base font-semibold">{permit.name}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {getStatusBadge()}
+        <StatusBadge status={mapStatus(permit.status)} size="md" />
 
         {permit.validUntil && (
           <p className="text-sm text-gray-600">

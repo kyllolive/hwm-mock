@@ -65,13 +65,13 @@ export default function DocumentsPage() {
     onRemove: () => void
     required?: boolean
   }) => (
-    <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-      <div className="flex items-start justify-between mb-8">
+    <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+      <div className="flex items-start justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-medium text-gray-900 mb-2">
+          <h2 className="text-lg font-semibold text-slate-900 mb-2">
             {title} {required && <span className="text-red-500">*</span>}
           </h2>
-          <p className="text-xs text-gray-500 mt-1">{description}</p>
+          <p className="text-xs text-slate-600 mt-1">{description}</p>
         </div>
       </div>
 
@@ -88,13 +88,13 @@ export default function DocumentsPage() {
                 />
               </svg>
               <div>
-                <p className="text-sm font-medium text-gray-900">{file.name}</p>
-                <p className="text-xs text-gray-500">{(file.size / 1024).toFixed(2)} KB</p>
+                <p className="text-sm font-medium text-slate-900">{file.name}</p>
+                <p className="text-xs text-slate-500">{(file.size / 1024).toFixed(2)} KB</p>
               </div>
             </div>
             <button
               onClick={onRemove}
-              className="text-gray-400 hover:text-red-600 transition-colors"
+              className="text-slate-400 hover:text-red-600 transition-colors"
               type="button"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,9 +110,9 @@ export default function DocumentsPage() {
         </div>
       ) : (
         <label className="block cursor-pointer">
-          <div className="border-2 border-dashed border-gray-300 rounded-sm p-8 text-center hover:border-blue-400 hover:bg-blue-50 transition-all">
+          <div className="border-2 border-dashed border-slate-300 rounded-sm p-8 text-center hover:border-blue-400 hover:bg-blue-50 transition-all">
             <svg
-              className="w-10 h-10 text-gray-400 mx-auto mb-3"
+              className="w-10 h-10 text-slate-400 mx-auto mb-3"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -124,8 +124,8 @@ export default function DocumentsPage() {
                 d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
               />
             </svg>
-            <p className="text-sm font-medium text-gray-700 mb-1">Click to upload or drag and drop</p>
-            <p className="text-xs text-gray-500">PDF, PNG, JPG up to 10MB</p>
+            <p className="text-sm font-medium text-slate-700 mb-1">Click to upload or drag and drop</p>
+            <p className="text-xs text-slate-500">PDF, PNG, JPG up to 10MB</p>
           </div>
           <input
             type="file"
@@ -141,13 +141,13 @@ export default function DocumentsPage() {
   return (
     <div className="flex min-h-screen bg-white">
       {/* Main Content Area */}
-      <div className="flex-1 overflow-auto bg-gray-50">
-        <div className="max-w-5xl mx-auto py-12 px-16">
+      <div className="flex-1 overflow-auto bg-slate-50">
+        <div className="max-w-5xl mx-auto py-8 px-12">
           {/* Page Header */}
-          <h1 className="text-3xl font-normal text-gray-900 mb-16">Upload Documents</h1>
+          <h1 className="text-2xl font-light text-slate-900 mb-6">Upload Documents</h1>
 
           {/* Document Upload Cards */}
-          <div className="space-y-12">
+          <div className="space-y-6">
             <FileUploadCard
               title="Environmental Compliance Certificate (ECC)"
               description="Valid ECC issued by DENR for your project or facility. This certificate confirms that your project complies with environmental standards and regulations."
@@ -174,7 +174,7 @@ export default function DocumentsPage() {
           </div>
 
           {/* Navigation Buttons */}
-          <div className="flex gap-3 pt-8">
+          <div className="flex gap-3 pt-6">
             <Button
               type="button"
               variant="outline"
@@ -195,7 +195,7 @@ export default function DocumentsPage() {
             <Button
               onClick={handleContinue}
               disabled={!allFilesUploaded && !isDevelopment}
-              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white"
+              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white"
             >
               Continue to Review
               <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -222,7 +222,7 @@ export default function DocumentsPage() {
       </div>
 
       {/* Right Sidebar - Placeholder for consistency */}
-      <div className="w-96 bg-gray-50 flex-shrink-0"></div>
+      <div className="w-96 bg-slate-50 flex-shrink-0"></div>
     </div>
   )
 }

@@ -195,7 +195,9 @@ export function ApplicationItem({ permit, projectId }: ApplicationItemProps) {
                   style={{ width: `${permit.docsGenerationProgress}%` }}
                 />
               </div>
-              <span className="text-xs font-medium text-slate-900">{permit.docsGenerationProgress}%</span>
+              <span className="text-xs font-medium text-slate-900">
+                {permit.docsGenerationProgress}%
+              </span>
             </div>
           </div>
 
@@ -251,8 +253,15 @@ export function ApplicationItem({ permit, projectId }: ApplicationItemProps) {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <p className="text-xs text-slate-500">
-              Project Documents ({permit.generatedDocuments.filter((d) => d.documentStatus === "ai_generated").length} AI •{" "}
-              {permit.generatedDocuments.filter((d) => d.documentStatus === "sealed" || d.documentStatus === "edited_and_sealed").length} Sealed)
+              Project Documents (
+              {permit.generatedDocuments.filter((d) => d.documentStatus === "ai_generated").length}{" "}
+              AI •{" "}
+              {
+                permit.generatedDocuments.filter(
+                  (d) => d.documentStatus === "sealed" || d.documentStatus === "edited_and_sealed"
+                ).length
+              }{" "}
+              Sealed)
             </p>
             <Button
               variant="outline"
@@ -325,10 +334,7 @@ export function ApplicationItem({ permit, projectId }: ApplicationItemProps) {
                             <Edit />
                             Edit in Browser
                           </DropdownMenuItem>
-                          <DropdownMenuItem>
-                            <Copy />
-                            Duplicate
-                          </DropdownMenuItem>
+
                           <DropdownMenuItem>
                             <RefreshCw />
                             Regenerate
@@ -368,7 +374,9 @@ export function ApplicationItem({ permit, projectId }: ApplicationItemProps) {
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-slate-900 truncate">{doc.name}</p>
                     {doc.uploadedDate ? (
-                      <p className="text-[10px] text-slate-500">Uploaded {formatDate(doc.uploadedDate)}</p>
+                      <p className="text-[10px] text-slate-500">
+                        Uploaded {formatDate(doc.uploadedDate)}
+                      </p>
                     ) : (
                       <p className="text-[10px] text-amber-600">Required</p>
                     )}

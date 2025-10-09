@@ -83,8 +83,12 @@ export function DocumentsTab({ permit }: DocumentsTabProps) {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-amber-900 mb-1">
-                    Enhancement Available ({permit.generatedDocuments.filter((doc) => !doc.enhanced).length}{" "}
-                    document{permit.generatedDocuments.filter((doc) => !doc.enhanced).length !== 1 ? "s" : ""})
+                    Enhancement Available (
+                    {permit.generatedDocuments.filter((doc) => !doc.enhanced).length} document
+                    {permit.generatedDocuments.filter((doc) => !doc.enhanced).length !== 1
+                      ? "s"
+                      : ""}
+                    )
                   </p>
                   <p className="text-sm text-amber-800 mb-3">
                     Improve accuracy, verify compliance, and apply professional formatting — enhance
@@ -156,7 +160,10 @@ export function DocumentsTab({ permit }: DocumentsTabProps) {
 
                     {/* Individual Enhancement Button */}
                     {!doc.enhanced && permit.enhancementTier === "business" && (
-                      <Button size="sm" className="gap-2 bg-amber-600 hover:bg-amber-700 text-white">
+                      <Button
+                        size="sm"
+                        className="gap-2 bg-amber-600 hover:bg-amber-700 text-white"
+                      >
                         <Sparkles className="w-3.5 h-3.5" />
                         Enhance
                       </Button>
@@ -188,10 +195,6 @@ export function DocumentsTab({ permit }: DocumentsTabProps) {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-48">
                         <DropdownMenuGroup>
-                          <DropdownMenuItem>
-                            <Copy />
-                            Duplicate
-                          </DropdownMenuItem>
                           <DropdownMenuItem>
                             <RefreshCw />
                             Regenerate
@@ -292,7 +295,9 @@ export function DocumentsTab({ permit }: DocumentsTabProps) {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-slate-900 truncate">{doc.name}</p>
                   {doc.uploadedDate ? (
-                    <p className="text-xs text-slate-500">Uploaded {formatDate(doc.uploadedDate)}</p>
+                    <p className="text-xs text-slate-500">
+                      Uploaded {formatDate(doc.uploadedDate)}
+                    </p>
                   ) : (
                     <p className="text-xs text-amber-600">Required</p>
                   )}
@@ -350,9 +355,7 @@ export function DocumentsTab({ permit }: DocumentsTabProps) {
           <p className="text-sm font-medium text-slate-900 mb-1">
             Drop files here or click to upload
           </p>
-          <p className="text-xs text-slate-500">
-            Supports PDF, DOC, DOCX, JPG, PNG up to 10MB
-          </p>
+          <p className="text-xs text-slate-500">Supports PDF, DOC, DOCX, JPG, PNG up to 10MB</p>
         </div>
       </div>
     </div>

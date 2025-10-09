@@ -132,10 +132,7 @@ export function ApplicationHeader({ project, permit, projectId }: ApplicationHea
                     <Download />
                     Export PDF
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Copy />
-                    Duplicate Application
-                  </DropdownMenuItem>
+
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>

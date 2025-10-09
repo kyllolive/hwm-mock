@@ -109,33 +109,33 @@ export default function OnboardingPage() {
   return (
     <div className="flex min-h-screen bg-white">
       {/* Main Content Area */}
-      <div className="flex-1 overflow-auto bg-gray-50">
-        <div className="max-w-5xl mx-auto py-12 px-16">
-          <h1 className="text-3xl font-normal text-gray-900 mb-16">Enter Information</h1>
+      <div className="flex-1 overflow-auto bg-slate-50">
+        <div className="max-w-5xl mx-auto py-8 px-12">
+          <h1 className="text-2xl font-light text-slate-900 mb-6">Enter Information</h1>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-12">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               {/* Company Information Section */}
               <div ref={companyRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Company Information</h2>
-                  <div className="space-y-8">
+                <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Company Information</h2>
+                  <div className="space-y-6">
                     <FormField
                       control={form.control}
                       name="companyName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Company Name
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., Acme Environmental Solutions Inc."
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Enter the full legal name of your company as registered with DTI or SEC
                           </FormDescription>
                           <FormMessage />
@@ -148,17 +148,17 @@ export default function OnboardingPage() {
                       name="companyAddress"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Company Address
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., 123 Main Street, Barangay San Roque, Quezon City, Metro Manila"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Complete business address including barangay, city, and region
                           </FormDescription>
                           <FormMessage />
@@ -171,25 +171,25 @@ export default function OnboardingPage() {
 
               {/* Project Details Section */}
               <div ref={projectRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Project Details</h2>
-                  <div className="space-y-8">
+                <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Project Details</h2>
+                  <div className="space-y-6">
                     <FormField
                       control={form.control}
                       name="projectName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Project Name
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., Metro Manila Wastewater Treatment Facility"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             The official name or designation of your project or facility
                           </FormDescription>
                           <FormMessage />
@@ -202,17 +202,17 @@ export default function OnboardingPage() {
                       name="projectAddress"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Project Address
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., Lot 5 Block 3, Industrial Park, Calamba, Laguna"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Complete address where the project/facility is located
                           </FormDescription>
                           <FormMessage />
@@ -225,17 +225,17 @@ export default function OnboardingPage() {
                       name="natureOfBusiness"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Nature of Business
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., Manufacturing - Electronics Assembly, Food Processing, Mining Operations"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Describe the type of business or industrial activity conducted at this
                             facility
                           </FormDescription>
@@ -249,17 +249,17 @@ export default function OnboardingPage() {
                       name="ownerProponent"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Owner/Proponent
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., Juan Dela Cruz or Acme Environmental Solutions Inc."
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Name of the individual or organization that owns or is proposing this
                             project
                           </FormDescription>
@@ -273,25 +273,25 @@ export default function OnboardingPage() {
 
               {/* Contact Person Section */}
               <div ref={contactRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Contact Person</h2>
-                  <div className="space-y-8">
+                <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Contact Person</h2>
+                  <div className="space-y-6">
                     <FormField
                       control={form.control}
                       name="contactName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Full Name
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., Maria Santos"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Name of the person who will be the primary point of contact
                           </FormDescription>
                           <FormMessage />
@@ -304,17 +304,17 @@ export default function OnboardingPage() {
                       name="contactPhone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Phone Number
                           </FormLabel>
                           <FormControl>
                             <Input
                               placeholder="e.g., +63 917 123 4567"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Mobile or landline number where the contact person can be reached
                           </FormDescription>
                           <FormMessage />
@@ -327,7 +327,7 @@ export default function OnboardingPage() {
                       name="contactEmail"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-medium text-gray-700">
+                          <FormLabel className="text-sm font-medium text-slate-700">
                             Email Address
                           </FormLabel>
                           <FormControl>
@@ -335,10 +335,10 @@ export default function OnboardingPage() {
                               type="email"
                               placeholder="e.g., maria.santos@company.com"
                               {...field}
-                              className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                              className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                             />
                           </FormControl>
-                          <FormDescription className="text-xs text-gray-500 mt-1">
+                          <FormDescription className="text-xs text-slate-600 mt-1">
                             Email address for receiving updates and official communications from
                             DENR
                           </FormDescription>
@@ -352,27 +352,27 @@ export default function OnboardingPage() {
 
               {/* Additional Contacts Section */}
               <div ref={additionalRef} className="scroll-mt-8">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-                  <h2 className="text-2xl font-medium text-gray-900 mb-8">Additional Contacts</h2>
+                <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+                  <h2 className="text-lg font-semibold text-slate-900 mb-4">Additional Contacts</h2>
 
-                  <div className="bg-blue-50 border border-blue-200 rounded-md p-4 mb-8">
+                  <div className="bg-blue-50 border border-blue-200 rounded-md p-4 mb-6">
                     <p className="text-sm text-blue-800">
                       <strong>Optional:</strong> These contacts are not required but can help with
                       better coordination and communication throughout the permit process.
                     </p>
                   </div>
 
-                  <div className="space-y-10">
+                  <div className="space-y-6">
                     {/* Managing Head Section */}
-                    <div className="space-y-8">
-                      <h3 className="text-lg font-medium text-gray-900">Managing Head</h3>
-                      <div className="space-y-8">
+                    <div className="space-y-6">
+                      <h3 className="text-base font-medium text-slate-900">Managing Head</h3>
+                      <div className="space-y-6">
                         <FormField
                           control={form.control}
                           name="managingHeadEmail"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-sm font-medium text-gray-700">
+                              <FormLabel className="text-sm font-medium text-slate-700">
                                 Email Address
                               </FormLabel>
                               <FormControl>
@@ -380,10 +380,10 @@ export default function OnboardingPage() {
                                   type="email"
                                   placeholder="e.g., director@company.com"
                                   {...field}
-                                  className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                 />
                               </FormControl>
-                              <FormDescription className="text-xs text-gray-500 mt-1">
+                              <FormDescription className="text-xs text-slate-600 mt-1">
                                 Email of the department head or managing director
                               </FormDescription>
                               <FormMessage />
@@ -396,17 +396,17 @@ export default function OnboardingPage() {
                           name="managingHeadContact"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-sm font-medium text-gray-700">
+                              <FormLabel className="text-sm font-medium text-slate-700">
                                 Contact Number
                               </FormLabel>
                               <FormControl>
                                 <Input
                                   placeholder="e.g., +63 917 987 6543"
                                   {...field}
-                                  className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                 />
                               </FormControl>
-                              <FormDescription className="text-xs text-gray-500 mt-1">
+                              <FormDescription className="text-xs text-slate-600 mt-1">
                                 Phone number of the managing head
                               </FormDescription>
                               <FormMessage />
@@ -417,17 +417,17 @@ export default function OnboardingPage() {
                     </div>
 
                     {/* PCO Section */}
-                    <div className="space-y-8">
-                      <h3 className="text-lg font-medium text-gray-900">
+                    <div className="space-y-6">
+                      <h3 className="text-base font-medium text-slate-900">
                         Pollution Control Officer (PCO)
                       </h3>
-                      <div className="space-y-8">
+                      <div className="space-y-6">
                         <FormField
                           control={form.control}
                           name="pcoEmail"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-sm font-medium text-gray-700">
+                              <FormLabel className="text-sm font-medium text-slate-700">
                                 Email Address
                               </FormLabel>
                               <FormControl>
@@ -435,10 +435,10 @@ export default function OnboardingPage() {
                                   type="email"
                                   placeholder="e.g., pco@company.com"
                                   {...field}
-                                  className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                 />
                               </FormControl>
-                              <FormDescription className="text-xs text-gray-500 mt-1">
+                              <FormDescription className="text-xs text-slate-600 mt-1">
                                 Email of the designated Pollution Control Officer
                               </FormDescription>
                               <FormMessage />
@@ -451,17 +451,17 @@ export default function OnboardingPage() {
                           name="pcoContact"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-sm font-medium text-gray-700">
+                              <FormLabel className="text-sm font-medium text-slate-700">
                                 Contact Number
                               </FormLabel>
                               <FormControl>
                                 <Input
                                   placeholder="e.g., +63 917 555 1234"
                                   {...field}
-                                  className="mt-1 border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                                  className="mt-1 border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                 />
                               </FormControl>
-                              <FormDescription className="text-xs text-gray-500 mt-1">
+                              <FormDescription className="text-xs text-slate-600 mt-1">
                                 Phone number of the PCO
                               </FormDescription>
                               <FormMessage />
@@ -475,7 +475,7 @@ export default function OnboardingPage() {
               </div>
 
               {/* Submit Button */}
-              <div className="pt-8 flex gap-3">
+              <div className="pt-6 flex gap-3">
                 <Button
                   type="submit"
                   className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white"
@@ -500,12 +500,12 @@ export default function OnboardingPage() {
       </div>
 
       {/* Right Sidebar - Navigation + Summary */}
-      <div className="w-96 bg-gray-50 flex-shrink-0 py-8 px-6">
+      <div className="w-96 bg-slate-50 flex-shrink-0 py-8 px-6">
         <div className="sticky top-8 space-y-6">
           {/* Form Section Navigation */}
           <div className="space-y-3">
             <h2 className="text-base font-semibold text-slate-900">Navigation</h2>
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-3">
+            <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-3">
               <nav className="space-y-1">
                 {sections.map((section) => (
                   <button
@@ -535,7 +535,7 @@ export default function OnboardingPage() {
           {/* Summary Section */}
           <div className="space-y-3">
             <h2 className="text-base font-semibold text-slate-900">Summary</h2>
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+            <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-4">
               <div className="space-y-4 text-sm">
                 <div>
                   <div className="text-blue-600 font-medium mb-1.5">Company Name</div>

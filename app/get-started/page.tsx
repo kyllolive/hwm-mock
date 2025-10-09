@@ -2,9 +2,11 @@
 
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogTrigger } from "@/components/ui/dialog"
 import { GetStartedModal } from "./components/get-started-modal"
+import { Badge } from "@/components/ui/badge"
 
 type OnboardingFormData = {
   step0: boolean
@@ -42,7 +44,9 @@ const onboardingSteps = [
 ]
 
 export default function OnboardingPage() {
+  const router = useRouter()
   const [currentStep, setCurrentStep] = useState(0)
+  const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
   const { watch, setValue } = useForm<OnboardingFormData>({
     defaultValues: {
       step0: false,
@@ -78,43 +82,60 @@ export default function OnboardingPage() {
   const currentStepData = onboardingSteps[currentStep]
 
   return (
-    <div className="min-h-screen flex items-center justify-center  p-4 bg-slate-1 text-slate-12">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
       <div className="w-full max-w-3xl">
-        <div className="mb-6">
-          <p className="text-sm text-gray-600">Juan Dela Cruz</p>
+        <div className="mb-4 flex items-center justify-between">
+          <p className="text-sm text-slate-600">Juan Dela Cruz</p>
+          {isDevelopment && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => router.push("/dashboard")}
+              className="text-xs"
+            >
+              Skip to Dashboard
+            </Button>
+          )}
         </div>
 
-        <h1 className="text-3xl font-normal text-gray-900 mb-8">{currentStepData.title}</h1>
+        <div className="flex items-center gap-3 mb-6">
+          <h1 className="text-2xl font-light text-slate-900">{currentStepData.title}</h1>
+          {isDevelopment && (
+            <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-xs">
+              DEV MODE
+            </Badge>
+          )}
+        </div>
 
-        <div className="bg-white rounded border border-gray-200 p-12 mb-8">
-          <div className="mb-10">
-            <div className="flex items-center justify-center gap-8 mb-8">
-              <div className="w-44 h-32 border border-gray-300 rounded-sm bg-white flex items-center justify-center overflow-hidden">
+        <div className="bg-white rounded-lg border border-slate-200 p-6 mb-6">
+          <div className="mb-6">
+            <div className="flex items-center justify-center gap-8 mb-6">
+              <div className="w-44 h-32 border border-slate-300 rounded-sm bg-white flex items-center justify-center overflow-hidden">
                 <div className="w-full h-full bg-gradient-to-br from-blue-50 to-blue-100 flex flex-col p-3">
                   <div className="bg-blue-500 h-6 w-full mb-2 rounded-sm"></div>
                   <div className="space-y-1.5 flex-1">
-                    <div className="bg-white h-4 w-full rounded-sm border border-gray-200"></div>
+                    <div className="bg-white h-4 w-full rounded-sm border border-slate-200"></div>
                     <div className="bg-blue-400 h-6 w-full rounded-sm"></div>
-                    <div className="bg-white h-4 w-full rounded-sm border border-gray-200"></div>
-                    <div className="bg-white h-4 w-full rounded-sm border border-gray-200"></div>
+                    <div className="bg-white h-4 w-full rounded-sm border border-slate-200"></div>
+                    <div className="bg-white h-4 w-full rounded-sm border border-slate-200"></div>
                   </div>
                 </div>
               </div>
 
-              <div className="w-44 h-32 border border-gray-300 rounded-sm bg-white flex items-center justify-center overflow-hidden">
+              <div className="w-44 h-32 border border-slate-300 rounded-sm bg-white flex items-center justify-center overflow-hidden">
                 <div className="w-full h-full bg-white flex flex-col p-3 justify-start">
                   {/* Simulate document */}
                   <div className="space-y-1">
                     <div className="bg-blue-500 h-2 w-3/4 rounded-sm"></div>
-                    <div className="bg-gray-300 h-1 w-full rounded-sm"></div>
-                    <div className="bg-gray-300 h-1 w-full rounded-sm"></div>
-                    <div className="bg-gray-300 h-1 w-5/6 rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-full rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-full rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-5/6 rounded-sm"></div>
                     <div className="h-2"></div>
-                    <div className="bg-gray-300 h-1 w-full rounded-sm"></div>
-                    <div className="bg-gray-300 h-1 w-full rounded-sm"></div>
-                    <div className="bg-gray-300 h-1 w-4/5 rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-full rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-full rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-4/5 rounded-sm"></div>
                     <div className="h-2"></div>
-                    <div className="bg-gray-300 h-1 w-full rounded-sm"></div>
+                    <div className="bg-slate-300 h-1 w-full rounded-sm"></div>
                     <div className="bg-blue-400 h-1 w-2/3 rounded-sm"></div>
                   </div>
                 </div>
@@ -122,7 +143,7 @@ export default function OnboardingPage() {
             </div>
 
             {/* Description */}
-            <p className="text-gray-700 text-center leading-relaxed text-base max-w-2xl mx-auto">
+            <p className="text-slate-600 text-center leading-relaxed text-sm max-w-2xl mx-auto">
               {currentStepData.description}
             </p>
           </div>
@@ -132,7 +153,7 @@ export default function OnboardingPage() {
             <div className="flex justify-center">
               <Button
                 onClick={handleUnderstand}
-                className="py-4 px-12 font-semibold text-lg shadow-md hover:shadow-lg transition-all"
+                className="py-2 px-6 font-medium transition-all"
               >
                 I Understand
               </Button>
@@ -140,7 +161,7 @@ export default function OnboardingPage() {
           )}
         </div>
 
-        <div className="flex items-center justify-center gap-8 mb-12">
+        <div className="flex items-center justify-center gap-8 mb-6">
           <Button
             onClick={handlePrevious}
             disabled={currentStep === 0 || !isStepUnderstood}
@@ -157,7 +178,7 @@ export default function OnboardingPage() {
               />
             </svg>
           </Button>
-          <span className="text-gray-500 text-sm font-normal">
+          <span className="text-slate-500 text-sm font-normal">
             {currentStep + 1}/{onboardingSteps.length}
           </span>
           <Button
@@ -172,12 +193,12 @@ export default function OnboardingPage() {
             </svg>
           </Button>
         </div>
-        <div className="flex gap-8">
+        <div className="flex gap-4">
           <Button
             onClick={handlePrevious}
             disabled={currentStep === 0}
-            variant="secondary"
-            className="flex-1 py-3 px-6 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed"
+            variant="outline"
+            className="flex-1 py-2 px-6 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Previous
           </Button>
@@ -185,7 +206,7 @@ export default function OnboardingPage() {
             <DialogTrigger asChild>
               <Button
                 disabled={!allStepsUnderstood}
-                className="flex-1 py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-blue-600"
+                className="flex-1 py-2 px-6 bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-blue-600"
               >
                 Get Started
               </Button>

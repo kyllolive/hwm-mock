@@ -70,17 +70,9 @@ function ReplaceDocumentDialog({ doc, open, onOpenChange }: ReplaceDocumentDialo
         <div className="space-y-4 mt-4">
           {/* File Upload */}
           <div>
-            <Label className="text-sm font-medium text-slate-900 mb-2 block">
-              Upload File
-            </Label>
-            <Input
-              type="file"
-              accept=".pdf,.doc,.docx"
-              className="cursor-pointer"
-            />
-            <p className="text-xs text-slate-500 mt-1">
-              Supported formats: PDF, DOC, DOCX
-            </p>
+            <Label className="text-sm font-medium text-slate-900 mb-2 block">Upload File</Label>
+            <Input type="file" accept=".pdf,.doc,.docx" className="cursor-pointer" />
+            <p className="text-xs text-slate-500 mt-1">Supported formats: PDF, DOC, DOCX</p>
           </div>
 
           {/* Optional Note */}
@@ -105,9 +97,7 @@ function ReplaceDocumentDialog({ doc, open, onOpenChange }: ReplaceDocumentDialo
             <div className="flex items-start gap-2">
               <History className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs font-medium text-blue-900 mb-1">
-                  Version tracking
-                </p>
+                <p className="text-xs font-medium text-blue-900 mb-1">Version tracking</p>
                 <p className="text-xs text-blue-800">
                   This will create version {doc.versionHistory ? doc.versionHistory.length + 1 : 2}.
                   The previous version will remain accessible in the version history.
@@ -118,11 +108,7 @@ function ReplaceDocumentDialog({ doc, open, onOpenChange }: ReplaceDocumentDialo
 
           {/* Action Buttons */}
           <div className="flex gap-3 pt-2">
-            <Button
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-              className="flex-1"
-            >
+            <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1">
               Cancel
             </Button>
             <Button className="flex-1 gap-2">
@@ -193,7 +179,8 @@ function VersionHistoryDialog({ doc, open, onOpenChange }: VersionHistoryDialogP
         <DialogHeader>
           <DialogTitle className="text-lg">{doc.name}</DialogTitle>
           <DialogDescription className="text-xs">
-            {versions.length} version{versions.length !== 1 ? "s" : ""} • Current: v{versions[0].version}
+            {versions.length} version{versions.length !== 1 ? "s" : ""} • Current: v
+            {versions[0].version}
           </DialogDescription>
         </DialogHeader>
 
@@ -211,9 +198,11 @@ function VersionHistoryDialog({ doc, open, onOpenChange }: VersionHistoryDialogP
               return (
                 <div key={idx} className="relative flex gap-4 group">
                   {/* Timeline dot */}
-                  <div className={`relative z-10 flex-shrink-0 w-8 h-8 rounded-full border-2 bg-white ${
-                    isLatest ? "border-blue-600" : "border-slate-300"
-                  } flex items-center justify-center`}>
+                  <div
+                    className={`relative z-10 flex-shrink-0 w-8 h-8 rounded-full border-2 bg-white ${
+                      isLatest ? "border-blue-600" : "border-slate-300"
+                    } flex items-center justify-center`}
+                  >
                     <Icon className={`w-4 h-4 ${isLatest ? iconConfig.color : "text-slate-400"}`} />
                   </div>
 
@@ -221,7 +210,9 @@ function VersionHistoryDialog({ doc, open, onOpenChange }: VersionHistoryDialogP
                   <div className="flex-1 min-w-0 pb-2">
                     <div className="flex items-center justify-between gap-3 mb-1">
                       <div className="flex items-center gap-2">
-                        <p className={`text-sm font-medium ${isLatest ? "text-slate-900" : "text-slate-600"}`}>
+                        <p
+                          className={`text-sm font-medium ${isLatest ? "text-slate-900" : "text-slate-600"}`}
+                        >
                           v{version.version} - {getVersionLabel(version.type)}
                         </p>
                         {isLatest && (
@@ -364,7 +355,9 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
             <div className={`w-2 h-2 rounded-full ${statusConfig.dotColor}`} />
             <div>
               <p className="text-sm font-medium text-slate-900">{statusConfig.label}</p>
-              <p className="text-xs text-slate-500">Last updated {formatDate(permit.lastUpdated)}</p>
+              <p className="text-xs text-slate-500">
+                Last updated {formatDate(permit.lastUpdated)}
+              </p>
             </div>
           </div>
 
@@ -407,8 +400,8 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
                       step.status === "completed"
                         ? "bg-emerald-600 text-white"
                         : step.status === "in_progress"
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-200 text-slate-500"
+                          ? "bg-blue-600 text-white"
+                          : "bg-slate-200 text-slate-500"
                     }`}
                   >
                     {step.status === "completed" ? (
@@ -447,7 +440,10 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
               <p className="text-sm font-medium text-amber-900 mb-1">Action Required</p>
               <div className="space-y-1 text-xs text-amber-800">
                 {missingDocs.length > 0 && (
-                  <p>• {missingDocs.length} supporting document{missingDocs.length !== 1 ? "s" : ""} missing</p>
+                  <p>
+                    • {missingDocs.length} supporting document{missingDocs.length !== 1 ? "s" : ""}{" "}
+                    missing
+                  </p>
                 )}
                 {permit.status === "renewal_due" && permit.renewalStatus && (
                   <p>• Permit expires in {permit.renewalStatus.daysUntilExpiry} days</p>
@@ -466,8 +462,17 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
               <FileText className="w-4 h-4 text-slate-600" />
               <h3 className="text-sm font-semibold text-slate-900">Project Documents</h3>
               <span className="text-xs text-slate-500">
-                {permit.generatedDocuments.filter((d) => d.documentStatus === "ai_generated").length} AI •{" "}
-                {permit.generatedDocuments.filter((d) => d.documentStatus === "sealed" || d.documentStatus === "edited_and_sealed").length} Sealed
+                {
+                  permit.generatedDocuments.filter((d) => d.documentStatus === "ai_generated")
+                    .length
+                }{" "}
+                AI •{" "}
+                {
+                  permit.generatedDocuments.filter(
+                    (d) => d.documentStatus === "sealed" || d.documentStatus === "edited_and_sealed"
+                  ).length
+                }{" "}
+                Sealed
               </span>
             </div>
             <Button variant="outline" size="sm" className="h-8 gap-2">
@@ -501,7 +506,10 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
                   <p className="text-xs text-slate-500">
                     {doc.fileSize} • {doc.pageCount} pages
                     {doc.sealedBy ? (
-                      <> • Sealed by {doc.sealedBy} on {formatDate(doc.sealedDate)}</>
+                      <>
+                        {" "}
+                        • Sealed by {doc.sealedBy} on {formatDate(doc.sealedDate)}
+                      </>
                     ) : (
                       <> • Generated {formatDate(doc.generatedDate)}</>
                     )}
@@ -510,30 +518,15 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
 
                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <ButtonGroup>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      aria-label="Preview"
-                    >
+                    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Preview">
                       <Eye className="w-3.5 h-3.5" />
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      aria-label="Download"
-                    >
+                    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Download">
                       <Download className="w-3.5 h-3.5" />
                     </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7"
-                          aria-label="More"
-                        >
+                        <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="More">
                           <MoreHorizontal className="w-3.5 h-3.5" />
                         </Button>
                       </DropdownMenuTrigger>
@@ -546,10 +539,6 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
                           <DropdownMenuItem onClick={() => setReplaceDoc(doc)}>
                             <Upload />
                             Replace Document
-                          </DropdownMenuItem>
-                          <DropdownMenuItem>
-                            <Copy />
-                            Duplicate
                           </DropdownMenuItem>
                           <DropdownMenuItem>
                             <RefreshCw />
@@ -592,7 +581,8 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
               <Upload className="w-4 h-4 text-slate-600" />
               <h3 className="text-sm font-semibold text-slate-900">Supporting Documents</h3>
               <span className="text-xs text-slate-500">
-                {supportingDocs.filter((d) => d.status === "uploaded").length}/{supportingDocs.length} uploaded
+                {supportingDocs.filter((d) => d.status === "uploaded").length}/
+                {supportingDocs.length} uploaded
               </span>
             </div>
             <Button variant="outline" size="sm" className="h-8 gap-2">
@@ -604,10 +594,7 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
 
         <div className="divide-y divide-slate-200">
           {supportingDocs.map((doc, idx) => (
-            <div
-              key={idx}
-              className="group p-3 hover:bg-slate-50 transition-colors"
-            >
+            <div key={idx} className="group p-3 hover:bg-slate-50 transition-colors">
               <div className="flex items-center gap-3">
                 {doc.status === "uploaded" ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
@@ -618,7 +605,9 @@ export function OverviewTab({ permit, projectId }: OverviewTabProps) {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-slate-900 truncate">{doc.name}</p>
                   {doc.uploadedDate ? (
-                    <p className="text-xs text-slate-500">Uploaded {formatDate(doc.uploadedDate)}</p>
+                    <p className="text-xs text-slate-500">
+                      Uploaded {formatDate(doc.uploadedDate)}
+                    </p>
                   ) : (
                     <p className="text-xs text-amber-600 font-medium">Required</p>
                   )}

@@ -31,7 +31,7 @@ export function GetStartedModal() {
       </button>
 
       <DialogHeader className="space-y-3">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path
               strokeLinecap="round"
@@ -41,14 +41,14 @@ export function GetStartedModal() {
             />
           </svg>
           <span>EnvAI</span>
-          <span className="text-gray-400">|</span>
+          <span className="text-slate-400">|</span>
           <span>v2.2.1</span>
         </div>
-        <DialogTitle className="text-2xl font-normal">Free Plan - CMR / SMR</DialogTitle>
+        <DialogTitle className="text-lg font-semibold text-slate-900">Free Plan - CMR / SMR</DialogTitle>
       </DialogHeader>
 
       <div className="space-y-6 py-4">
-        <p className="text-gray-700 leading-relaxed">
+        <p className="text-sm text-slate-600 leading-relaxed">
           {/* This creates a Delaware corporation for your startup. The Delaware Division of
           Corporations typically takes 1-3 business days to process the filing. */}
           This creates a standard permit for your startup. DENR typically takes 3-5 days to process
@@ -57,12 +57,12 @@ export function GetStartedModal() {
 
         <Button
           onClick={handleStartDocumentSet}
-          className="w-full py-6 bg-blue-600 hover:bg-blue-700 text-white font-medium text-base"
+          className="w-full py-2 px-6 bg-blue-600 hover:bg-blue-700 text-white"
         >
           Start Document Set
         </Button>
 
-        <button className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+        <button className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
           More Information
         </button>
       </div>

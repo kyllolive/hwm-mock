@@ -65,6 +65,12 @@ export default function OnboardingPage() {
 
   const handleUnderstand = () => {
     setValue(currentStepKey, true)
+    // Automatically advance to next step if not on the last step
+    if (currentStep < onboardingSteps.length - 1) {
+      setTimeout(() => {
+        setCurrentStep(currentStep + 1)
+      }, 300)
+    }
   }
 
   const handleNext = () => {

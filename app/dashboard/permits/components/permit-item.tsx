@@ -1,164 +1,136 @@
 "use client"
 
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { ButtonGroup } from "@/components/ui/button-group"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
-} from "@/components/ui/item"
-import { Badge } from "@/components/ui/badge"
-import { ChevronRight, ExternalLink, Clock, AlertCircle, CheckCircle2, FileText } from "lucide-react"
+import { MoreHorizontal } from "lucide-react"
 import { PermitItem as PermitData } from "../mock-data"
-import { getStatusColor } from "@/app/dashboard/components/badges"
+import { StatusBadge, ApplicationBadge } from "@/app/dashboard/components/badges"
+import type { ApplicationStatus, ApplicationType } from "@/app/dashboard/components/badges"
 
 interface PermitItemProps {
   permit: PermitData
 }
 
 export function PermitItem({ permit }: PermitItemProps) {
-  // Format date helper
-  const formatDate = (dateString?: string) => {
+  // Format relative time (like "2d ago")
+  const getRelativeTime = (dateString?: string) => {
     if (!dateString) return null
     const date = new Date(dateString)
-    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+    const now = new Date()
+    const diffMs = now.getTime() - date.getTime()
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60))
+    const diffMinutes = Math.floor(diffMs / (1000 * 60))
+
+    if (diffMinutes < 60) return `${diffMinutes}m ago`
+    if (diffHours < 24) return `${diffHours}h ago`
+    return `${diffDays}d ago`
   }
 
-  // Get status icon
-  const getStatusIcon = () => {
-    if (permit.requiresAction) {
-      return <AlertCircle className="w-4 h-4 text-red-600" />
-    }
+  // Get the most recent activity timestamp
+  const getActivityTime = () => {
+    if (permit.lastUpdated) return getRelativeTime(permit.lastUpdated)
+    if (permit.submittedDate) return getRelativeTime(permit.submittedDate)
+    if (permit.approvedDate) return getRelativeTime(permit.approvedDate)
+    return null
+  }
+
+  // Get status indicator dot color based on status
+  const getStatusDotColor = () => {
+    if (permit.requiresAction) return "bg-red-500"
     switch (permit.status) {
       case "approved":
-        return <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+      case "completed":
+        return "bg-emerald-500"
       case "under review":
-        return <Clock className="w-4 h-4 text-blue-600" />
+      case "submitted":
+        return "bg-blue-500"
+      case "pending":
+        return "bg-amber-500"
       case "draft":
-        return <FileText className="w-4 h-4 text-slate-400" />
+        return "bg-slate-300"
       default:
-        return <FileText className="w-4 h-4 text-slate-400" />
+        return "bg-slate-300"
     }
   }
 
-  // Get urgency indicator for expiring permits
-  const getExpiryDisplay = () => {
-    if (!permit.daysUntilExpiry || !permit.expiresDate) return null
+  // Get display status (with action labels if needed)
+  const getDisplayStatus = (): ApplicationStatus => {
+    if (permit.requiresAction) {
+      // Map action types to appropriate status for badge display
+      if (permit.actionType === "renew") return "expired"
+      if (permit.actionType === "upload" || permit.actionType === "complete") return "failed"
+    }
+    return permit.status
+  }
 
+  // Get expiry info
+  const getExpiryInfo = () => {
+    if (!permit.daysUntilExpiry) return null
     const days = permit.daysUntilExpiry
-    let color = "text-slate-500"
-    let label = "Expires"
 
     if (days <= 30) {
-      color = "text-red-600"
-      label = "Expires in"
+      return { text: `${days}d`, color: "text-red-600" }
     } else if (days <= 90) {
-      color = "text-amber-600"
-      label = "Expires in"
+      return { text: `${days}d`, color: "text-amber-600" }
     }
-
-    return (
-      <span className={`text-xs ${color}`}>
-        {label} {days <= 90 ? `${days}d` : formatDate(permit.expiresDate)}
-      </span>
-    )
+    return null
   }
 
-  // Build description parts
-  const descriptionParts: string[] = []
+  const activityTime = getActivityTime()
+  const expiryInfo = getExpiryInfo()
+  const displayStatus = getDisplayStatus()
 
-  if (permit.projectName) {
-    descriptionParts.push(permit.projectName)
-  }
-
-  if (permit.certificateNumber) {
-    descriptionParts.push(permit.certificateNumber)
-  } else if (permit.submittedDate) {
-    descriptionParts.push(`Submitted ${formatDate(permit.submittedDate)}`)
-  } else if (permit.lastUpdated) {
-    descriptionParts.push(`Last saved ${formatDate(permit.lastUpdated)}`)
-  }
-
-  const expiryDisplay = getExpiryDisplay()
-  if (expiryDisplay) {
-    descriptionParts.push("")
+  // Map permit type to ApplicationType for badge
+  const getPermitTypeForBadge = (): ApplicationType => {
+    const typeMap: Record<string, ApplicationType> = {
+      "PTO": "pto",
+      "DP": "dp",
+      "ECC": "ecc",
+      "Hazwaste ID": "hazwasteid",
+      "PCO ID": "hazwasteid", // Reuse hazwaste icon for PCO
+      "COC": "discharge",
+    }
+    return typeMap[permit.permitType] || "ecc"
   }
 
   return (
     <Link href={`/dashboard/projects/${permit.projectId}`}>
-      <Item className="group cursor-pointer">
-        {/* Icon */}
-        <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 flex-shrink-0">
-          {getStatusIcon()}
+      <div className="group flex items-center gap-3 px-4 py-2.5 border-b border-slate-200 hover:bg-slate-50/50 transition-colors">
+        {/* Main Content */}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <ApplicationBadge type={getPermitTypeForBadge()} size="sm" />
+            <span className="text-xs text-slate-500 truncate">{permit.projectName}</span>
+          </div>
+          <div className="flex items-center gap-2 mt-0.5">
+            <StatusBadge status={displayStatus} size="sm" />
+            {permit.certificateNumber && (
+              <span className="text-[11px] font-mono text-slate-500">{permit.certificateNumber}</span>
+            )}
+          </div>
         </div>
 
-        {/* Content */}
-        <ItemContent>
-          <ItemTitle className="group-hover:text-slate-900 transition-colors flex items-center gap-2">
-            {permit.permitName}
-            <Badge variant="outline" className="font-normal">
-              {permit.permitType}
-            </Badge>
-          </ItemTitle>
-          <ItemDescription className="flex items-center gap-2 flex-wrap">
-            {descriptionParts.slice(0, -1).map((part, idx) => (
-              <span key={idx}>
-                {part}
-                {idx < descriptionParts.length - 2 && (
-                  <span className="text-slate-400 mx-1.5">•</span>
-                )}
-              </span>
-            ))}
-            {expiryDisplay && (
-              <>
-                <span className="text-slate-400">•</span>
-                {expiryDisplay}
-              </>
-            )}
-          </ItemDescription>
-        </ItemContent>
-
-        {/* Actions */}
-        <ItemActions>
-          <ButtonGroup
+        {/* Right Side - Time & Actions */}
+        <div className="flex items-center gap-3 flex-shrink-0">
+          {expiryInfo && (
+            <div className="flex items-center gap-1">
+              <span className={`text-xs font-medium ${expiryInfo.color}`}>{expiryInfo.text}</span>
+            </div>
+          )}
+          {activityTime && (
+            <span className="text-xs text-slate-400 min-w-[50px] text-right">{activityTime}</span>
+          )}
+          <button
+            className="opacity-0 group-hover:opacity-100 p-1 hover:bg-slate-200 rounded transition-opacity"
             onClick={(e) => {
               e.preventDefault()
               e.stopPropagation()
             }}
           >
-            {permit.actionType === "renew" && (
-              <Button size="sm" variant="default">
-                Renew
-              </Button>
-            )}
-
-            {permit.actionType === "complete" && (
-              <Button size="sm" variant="default">
-                Continue
-              </Button>
-            )}
-
-            {permit.actionType === "upload" && (
-              <Button size="sm" variant="default">
-                Upload Docs
-              </Button>
-            )}
-
-            {permit.status === "approved" && !permit.requiresAction && (
-              <Button size="sm" variant="outline">
-                <ExternalLink className="w-3.5 h-3.5" />
-              </Button>
-            )}
-
-            <Button size="sm" variant="ghost">
-              <ChevronRight className="w-4 h-4" />
-            </Button>
-          </ButtonGroup>
-        </ItemActions>
-      </Item>
+            <MoreHorizontal className="w-4 h-4 text-slate-500" />
+          </button>
+        </div>
+      </div>
     </Link>
   )
 }

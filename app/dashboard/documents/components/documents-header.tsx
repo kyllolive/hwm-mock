@@ -1,62 +1,86 @@
 "use client"
 
 import { useState } from "react"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
+
+type FilterType = "all" | "certificate" | "application" | "report" | "technical" | "assessment" | "draft"
 
 export function DocumentsHeader() {
   const [searchQuery, setSearchQuery] = useState("")
+  const [typeFilter, setTypeFilter] = useState<FilterType>("all")
+
+  // Document counts by type (in real app, calculate from data)
+  const counts = {
+    all: 47,
+    certificate: 12,
+    application: 8,
+    report: 15,
+    technical: 6,
+    assessment: 4,
+    draft: 2,
+  }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">Document Vault</h2>
-
-      {/* Search Bar */}
-      <div className="mb-4">
-        <div className="relative">
-          <input
-            type="text"
+    <div className="mb-4">
+      {/* Search & Type Filter */}
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Input
             placeholder="Search documents..."
+            className="pl-9 h-9 bg-white border-slate-200"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
-          <div className="absolute right-3 top-1/2 -translate-y-1/2">
-            <svg
-              className="w-5 h-5 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </div>
         </div>
-      </div>
 
-      {/* Filters */}
-      <div className="flex gap-3">
-        <div className="flex-1">
-          <label className="block text-xs font-medium text-gray-700 mb-1">Filter:</label>
-          <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-            <option>All Types</option>
-            <option>Certificate</option>
-            <option>Application</option>
-            <option>Report</option>
-            <option>Technical</option>
-            <option>Assessment</option>
-          </select>
-        </div>
-        <div className="flex-1">
-          <label className="block text-xs font-medium text-gray-700 mb-1">&nbsp;</label>
-          <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-            <option>All Projects</option>
-            <option>Batangas</option>
-            <option>Laguna</option>
-          </select>
+        {/* Type Filter Tabs */}
+        <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1">
+          <button
+            className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+              typeFilter === "all"
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            }`}
+            onClick={() => setTypeFilter("all")}
+          >
+            All
+            <span className="ml-1.5 text-[10px] opacity-60">{counts.all}</span>
+          </button>
+          <button
+            className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+              typeFilter === "certificate"
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            }`}
+            onClick={() => setTypeFilter("certificate")}
+          >
+            Certificates
+            <span className="ml-1.5 text-[10px] opacity-60">{counts.certificate}</span>
+          </button>
+          <button
+            className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+              typeFilter === "report"
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            }`}
+            onClick={() => setTypeFilter("report")}
+          >
+            Reports
+            <span className="ml-1.5 text-[10px] opacity-60">{counts.report}</span>
+          </button>
+          <button
+            className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+              typeFilter === "technical"
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            }`}
+            onClick={() => setTypeFilter("technical")}
+          >
+            Technical
+            <span className="ml-1.5 text-[10px] opacity-60">{counts.technical}</span>
+          </button>
         </div>
       </div>
     </div>

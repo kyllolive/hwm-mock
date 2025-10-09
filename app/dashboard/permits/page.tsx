@@ -1,13 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { ButtonGroup } from "@/components/ui/button-group"
 import { Input } from "@/components/ui/input"
-import { Search, SlidersHorizontal } from "lucide-react"
-import {
-  allPermits,
-} from "./mock-data"
+import { Search, FileText } from "lucide-react"
+import { allPermits } from "./mock-data"
 import { PermitItem } from "./components/permit-item"
 
 type FilterType = "all" | "attention" | "approved" | "review" | "draft"
@@ -43,84 +39,105 @@ export default function PermitsPage() {
   // Count by filter type
   const counts = {
     all: allPermits.length,
-    attention: allPermits.filter(p => p.requiresAction).length,
-    approved: allPermits.filter(p => p.status === "approved").length,
-    review: allPermits.filter(p => p.status === "under review").length,
-    draft: allPermits.filter(p => p.status === "draft").length,
+    attention: allPermits.filter((p) => p.requiresAction).length,
+    approved: allPermits.filter((p) => p.status === "approved").length,
+    review: allPermits.filter((p) => p.status === "under review").length,
+    draft: allPermits.filter((p) => p.status === "draft").length,
   }
 
   return (
     <div className="min-h-screen bg-slate-50/50">
-      <div className="max-w-5xl mx-auto p-6 space-y-6">
+      <div className="max-w-6xl mx-auto p-6">
         {/* Header */}
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">Permits</h1>
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold text-slate-900">Permits</h1>
           <p className="text-sm text-slate-500 mt-1">
-            {filteredPermits.length} {filteredPermits.length === 1 ? 'permit' : 'permits'}
+            Manage and track all environmental permits across your projects
           </p>
         </div>
 
-        {/* Search Bar */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <Input
-            placeholder="Search permits, projects, or certificate numbers..."
-            className="pl-9 bg-white border-slate-200 focus:border-slate-300"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
+        {/* Search & Filter Bar */}
+        <div className="flex items-center gap-3 mb-4">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Input
+              placeholder="Search permits..."
+              className="pl-9 h-9 bg-white border-slate-200"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1">
+            <button
+              className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+                filter === "all"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+              onClick={() => setFilter("all")}
+            >
+              All
+              <span className="ml-1.5 text-[10px] opacity-60">{counts.all}</span>
+            </button>
+            <button
+              className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+                filter === "attention"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+              onClick={() => setFilter("attention")}
+            >
+              Attention
+              <span className="ml-1.5 text-[10px] opacity-60">{counts.attention}</span>
+            </button>
+            <button
+              className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+                filter === "approved"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+              onClick={() => setFilter("approved")}
+            >
+              Approved
+              <span className="ml-1.5 text-[10px] opacity-60">{counts.approved}</span>
+            </button>
+            <button
+              className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+                filter === "review"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+              onClick={() => setFilter("review")}
+            >
+              Review
+              <span className="ml-1.5 text-[10px] opacity-60">{counts.review}</span>
+            </button>
+            <button
+              className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+                filter === "draft"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+              onClick={() => setFilter("draft")}
+            >
+              Draft
+              <span className="ml-1.5 text-[10px] opacity-60">{counts.draft}</span>
+            </button>
+          </div>
         </div>
 
-        {/* Filter Buttons */}
-        <ButtonGroup>
-          <Button
-            variant={filter === "all" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setFilter("all")}
-          >
-            All ({counts.all})
-          </Button>
-          <Button
-            variant={filter === "attention" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setFilter("attention")}
-          >
-            Needs Attention ({counts.attention})
-          </Button>
-          <Button
-            variant={filter === "approved" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setFilter("approved")}
-          >
-            Approved ({counts.approved})
-          </Button>
-          <Button
-            variant={filter === "review" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setFilter("review")}
-          >
-            In Review ({counts.review})
-          </Button>
-          <Button
-            variant={filter === "draft" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setFilter("draft")}
-          >
-            Draft ({counts.draft})
-          </Button>
-        </ButtonGroup>
-
         {/* Permits List */}
-        <div className="space-y-2">
+        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
           {filteredPermits.length === 0 ? (
-            <div className="text-center py-12">
-              <SlidersHorizontal className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <div className="text-center py-16">
+              <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <p className="text-sm text-slate-500">No permits found</p>
+              <p className="text-xs text-slate-400 mt-1">Try adjusting your search or filter</p>
             </div>
           ) : (
-            filteredPermits.map((permit) => (
-              <PermitItem key={permit.id} permit={permit} />
-            ))
+            filteredPermits.map((permit) => <PermitItem key={permit.id} permit={permit} />)
           )}
         </div>
       </div>

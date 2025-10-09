@@ -34,6 +34,9 @@ export interface GeneratedDocument {
   generatedDate?: string
   fileSize?: string
   pageCount?: number
+  // Paid feature: Enhanced documents
+  enhanced?: boolean
+  qualityScore?: number // 0-100, paid users get 90+
 }
 
 // Submission tracking for paid users
@@ -46,6 +49,14 @@ export interface SubmissionDetails {
   estimatedCompletionDate?: string
   lastUpdated: string
   notes?: string
+  // Enhanced tracking for paid users
+  completionPercentage?: number // 0-100 estimated progress
+  documentsVerified?: boolean // All docs verified by system
+  timelineSteps?: {
+    label: string
+    status: "completed" | "in_progress" | "pending"
+    date?: string
+  }[]
 }
 
 // Renewal information
@@ -72,10 +83,15 @@ export interface PermitDetail {
   canSubmitToDENR: boolean // Only true for paid users
   submissionDetails?: SubmissionDetails
 
+  // Paid feature: Enhanced AI documents
+  enhancementTier?: "free" | "business" // Business tier gets enhanced docs
+  complianceVerified?: boolean // Auto-compliance check (paid feature)
+
   // Signed & sealed documents (paid feature)
   needsSignedSealed: boolean
   signedSealedRequested?: boolean
   signedSealedStatus?: "pending" | "in_review" | "ready" | "delivered"
+  signedSealedTurnaroundDays?: number // Estimated days for completion
 
   // Approval details
   certificateNumber?: string
@@ -282,6 +298,8 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-09-20",
           fileSize: "2.8 MB",
           pageCount: 14,
+          enhanced: true,
+          qualityScore: 95,
         },
         {
           id: "doc8",
@@ -291,6 +309,8 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-09-20",
           fileSize: "2.1 MB",
           pageCount: 4,
+          enhanced: true,
+          qualityScore: 92,
         },
         {
           id: "doc9",
@@ -300,11 +320,15 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-09-20",
           fileSize: "1.5 MB",
           pageCount: 2,
+          enhanced: true,
+          qualityScore: 94,
         },
       ],
       docsGenerationProgress: 100,
       requiresUpgrade: false,
       canSubmitToDENR: true,
+      enhancementTier: "business",
+      complianceVerified: true,
       submissionDetails: {
         trackingNumber: "DP-2024-R4A-09245",
         submittedBy: "EnvAI System",
@@ -314,10 +338,34 @@ export const projectPermits: Record<string, PermitDetail[]> = {
         estimatedCompletionDate: "2024-11-25",
         lastUpdated: "2024-10-08",
         notes: "Application is currently under technical review. All documents verified.",
+        completionPercentage: 65,
+        documentsVerified: true,
+        timelineSteps: [
+          {
+            label: "Submitted to DENR",
+            status: "completed",
+            date: "2024-09-25",
+          },
+          {
+            label: "Documents Verified",
+            status: "completed",
+            date: "2024-09-28",
+          },
+          {
+            label: "Technical Review",
+            status: "in_progress",
+            date: "2024-10-02",
+          },
+          {
+            label: "Final Approval",
+            status: "pending",
+          },
+        ],
       },
       needsSignedSealed: true,
       signedSealedRequested: true,
       signedSealedStatus: "delivered",
+      signedSealedTurnaroundDays: 3,
       lastUpdated: "2024-10-08",
       createdDate: "2024-09-15",
     },
@@ -336,6 +384,8 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-05",
           fileSize: "4.2 MB",
           pageCount: 20,
+          enhanced: true,
+          qualityScore: 97,
         },
         {
           id: "doc11",
@@ -345,6 +395,8 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-05",
           fileSize: "2.5 MB",
           pageCount: 5,
+          enhanced: true,
+          qualityScore: 93,
         },
         {
           id: "doc12",
@@ -354,14 +406,70 @@ export const projectPermits: Record<string, PermitDetail[]> = {
           generatedDate: "2024-10-05",
           fileSize: "1.8 MB",
           pageCount: 3,
+          enhanced: true,
+          qualityScore: 95,
         },
       ],
       docsGenerationProgress: 100,
       requiresUpgrade: false,
       canSubmitToDENR: true, // PAID USER - can submit
+      enhancementTier: "business",
+      complianceVerified: true,
       needsSignedSealed: true,
+      signedSealedRequested: false, // Not yet requested
+      signedSealedTurnaroundDays: 3,
       lastUpdated: "2024-10-05",
       createdDate: "2024-10-01",
+    },
+    {
+      id: "p7",
+      name: "Hazwaste ID",
+      permitType: "Hazwaste ID",
+      description: "Hazardous Waste Generator ID",
+      status: "docs_ready",
+      generatedDocuments: [
+        {
+          id: "doc13",
+          type: "engineers_report",
+          name: "Engineer's Report - Hazwaste ID",
+          status: "complete",
+          generatedDate: "2024-10-09",
+          fileSize: "3.5 MB",
+          pageCount: 18,
+          enhanced: true, // Enhanced document
+          qualityScore: 94,
+        },
+        {
+          id: "doc14",
+          type: "plumbing_layout",
+          name: "Waste Management Layout",
+          status: "complete",
+          generatedDate: "2024-10-09",
+          fileSize: "2.2 MB",
+          pageCount: 4,
+          enhanced: false, // Unenhanced - can be enhanced individually
+        },
+        {
+          id: "doc15",
+          type: "sketch_plan",
+          name: "Facility Sketch Plan",
+          status: "complete",
+          generatedDate: "2024-10-09",
+          fileSize: "1.6 MB",
+          pageCount: 2,
+          enhanced: false, // Unenhanced - can be enhanced individually
+        },
+      ],
+      docsGenerationProgress: 100,
+      requiresUpgrade: false,
+      canSubmitToDENR: true, // PAID USER - can request enhancements
+      enhancementTier: "business", // Has business plan, mixed enhancement state
+      complianceVerified: false, // Partial compliance (not all docs enhanced)
+      needsSignedSealed: true,
+      signedSealedRequested: false,
+      signedSealedTurnaroundDays: 3,
+      lastUpdated: "2024-10-09",
+      createdDate: "2024-10-07",
     },
   ],
 

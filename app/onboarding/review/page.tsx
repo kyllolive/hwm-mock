@@ -1,10 +1,27 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
 import { useRouter } from "next/navigation"
 import { useOnboardingStore } from "@/lib/store/onboarding-store"
 import Link from "next/link"
 import { toast } from "sonner"
+import {
+  CheckCircle2,
+  FileText,
+  Shield,
+  Clock,
+  Edit2,
+  Lock,
+  Sparkles,
+  Building2,
+  User,
+  Mail,
+  Phone,
+  MapPin,
+} from "lucide-react"
+import { useState } from "react"
 
 export default function ReviewPage() {
   const router = useRouter()
@@ -13,21 +30,38 @@ export default function ReviewPage() {
   const markSectionComplete = useOnboardingStore((state) => state.markSectionComplete)
   const resetStore = useOnboardingStore((state) => state.resetStore)
   const isDevelopment = process.env.NEXT_PUBLIC_NODE_ENV === "development"
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async () => {
+    setIsSubmitting(true)
     console.log("Final submission:", { formData, documents })
+
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+
     markSectionComplete("review")
-    toast.success("DENR Application submitted successfully!")
+    toast.success("Application submitted successfully!", {
+      description: "We'll review your application and get back to you within 2-3 business days.",
+      duration: 5000,
+    })
     resetStore()
     router.push("/dashboard")
   }
 
-  const InfoRow = ({ label, value }: { label: string; value?: string }) => {
+  // Calculate completion
+  const documentsCount = [documents.ecc, documents.secDti, documents.governmentId].filter(Boolean).length
+  const totalDocuments = 3
+  const isComplete = documentsCount === totalDocuments
+
+  const InfoRow = ({ label, value, icon }: { label: string; value?: string; icon?: React.ReactNode }) => {
     if (!value) return null
     return (
-      <div className="flex justify-between py-4 border-b border-gray-100 last:border-0">
-        <span className="text-sm font-medium text-gray-600">{label}</span>
-        <span className="text-sm text-gray-900 text-right max-w-md">{value}</span>
+      <div className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
+        <div className="flex items-center gap-2">
+          {icon && <span className="text-slate-400">{icon}</span>}
+          <span className="text-sm text-slate-600">{label}</span>
+        </div>
+        <span className="text-sm font-medium text-slate-900 text-right max-w-md">{value}</span>
       </div>
     )
   }
@@ -35,169 +69,259 @@ export default function ReviewPage() {
   const Section = ({
     title,
     editLink,
+    icon,
     children,
   }: {
     title: string
     editLink: string
+    icon?: React.ReactNode
     children: React.ReactNode
   }) => (
-    <div className="mb-8 last:mb-0">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-medium text-gray-900">{title}</h3>
+    <div className="group">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          {icon && <span className="text-blue-600">{icon}</span>}
+          <h3 className="text-base font-semibold text-slate-900">{title}</h3>
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        </div>
         <Link
           href={editLink}
-          className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
+          className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700 font-medium opacity-0 group-hover:opacity-100 transition-opacity"
         >
+          <Edit2 className="w-3.5 h-3.5" />
           Edit
         </Link>
       </div>
-      <div className="bg-gray-50 rounded-sm p-5 space-y-0">{children}</div>
+      <div className="bg-slate-50/50 border border-slate-100 rounded-lg p-4">{children}</div>
     </div>
   )
 
   const DocumentItem = ({ name, file }: { name: string; file: File | null | undefined }) => {
     if (!file) return null
+    const extension = file.name.split(".").pop()?.toUpperCase() || "FILE"
     return (
-      <div className="flex items-center justify-between py-4 border-b border-gray-100 last:border-0">
+      <div className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
         <div className="flex items-center gap-3">
-          <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-              clipRule="evenodd"
-            />
-          </svg>
+          <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0">
+            <FileText className="w-5 h-5 text-emerald-600" />
+          </div>
           <div>
-            <p className="text-sm font-medium text-gray-900">{name}</p>
-            <p className="text-xs text-gray-500">{file.name}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium text-slate-900">{file.name}</p>
+              <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                {extension}
+              </Badge>
+            </div>
+            <p className="text-xs text-slate-500">{(file.size / 1024).toFixed(2)} KB • Uploaded</p>
           </div>
         </div>
-        <span className="text-xs text-gray-500">{(file.size / 1024).toFixed(2)} KB</span>
+        <CheckCircle2 className="w-5 h-5 text-emerald-500" />
       </div>
     )
   }
 
   return (
-    <div className="flex min-h-screen bg-white">
-      {/* Main Content Area */}
-      <div className="flex-1 overflow-auto bg-gray-50">
-        <div className="max-w-5xl mx-auto py-12 px-16">
-          {/* Page Header */}
-          <div className="flex items-center gap-3 mb-16">
-            <h1 className="text-3xl font-normal text-gray-900">Review & Submit</h1>
-            {isDevelopment && (
-              <span className="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded">
-                DEV MODE
-              </span>
-            )}
-          </div>
-
-          {/* Form Data Review */}
-          <div className="space-y-12">
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-              <h2 className="text-2xl font-medium text-gray-900 mb-8">Application Information</h2>
-
-              <Section title="Company Information" editLink="/onboarding">
-                <InfoRow label="Company Name" value={formData.companyName} />
-                <InfoRow label="Company Address" value={formData.companyAddress} />
-              </Section>
-
-              <Section title="Project Details" editLink="/onboarding">
-                <InfoRow label="Project Name" value={formData.projectName} />
-                <InfoRow label="Project Address" value={formData.projectAddress} />
-                <InfoRow label="Nature of Business" value={formData.natureOfBusiness} />
-                <InfoRow label="Owner/Proponent" value={formData.ownerProponent} />
-              </Section>
-
-              <Section title="Contact Person" editLink="/onboarding">
-                <InfoRow label="Full Name" value={formData.contactName} />
-                <InfoRow label="Phone Number" value={formData.contactPhone} />
-                <InfoRow label="Email Address" value={formData.contactEmail} />
-              </Section>
-
-              {(formData.managingHeadEmail ||
-                formData.managingHeadContact ||
-                formData.pcoEmail ||
-                formData.pcoContact) && (
-                <Section title="Additional Contacts" editLink="/onboarding">
-                  {(formData.managingHeadEmail || formData.managingHeadContact) && (
-                    <>
-                      <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3">
-                        Managing Head
-                      </div>
-                      <InfoRow label="Email" value={formData.managingHeadEmail} />
-                      <InfoRow label="Contact Number" value={formData.managingHeadContact} />
-                    </>
-                  )}
-                  {(formData.pcoEmail || formData.pcoContact) && (
-                    <>
-                      <div className="text-xs font-semibold text-gray-700 uppercase tracking-wide py-3 mt-3">
-                        Pollution Control Officer
-                      </div>
-                      <InfoRow label="Email" value={formData.pcoEmail} />
-                      <InfoRow label="Contact Number" value={formData.pcoContact} />
-                    </>
-                  )}
-                </Section>
-              )}
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50">
+      <div className="max-w-5xl mx-auto py-12 px-16">
+        {/* Premium Header with Progress */}
+        <div className="mb-12">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-4xl font-bold text-slate-900">Review & Submit</h1>
+                {isDevelopment && (
+                  <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
+                    DEV MODE
+                  </Badge>
+                )}
+              </div>
+              <p className="text-slate-600">Review your information before final submission</p>
             </div>
-
-            {/* Documents Review */}
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-medium text-gray-900">Uploaded Documents</h2>
-                <Link
-                  href="/onboarding/documents"
-                  className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
-                >
-                  Edit
-                </Link>
-              </div>
-              <div className="bg-gray-50 rounded-sm p-5">
-                <DocumentItem
-                  name="Environmental Compliance Certificate (ECC)"
-                  file={documents.ecc?.file}
-                />
-                <DocumentItem name="SEC/DTI Certificate" file={documents.secDti?.file} />
-                <DocumentItem name="Government ID of Proponent" file={documents.governmentId?.file} />
-              </div>
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-blue-600" />
+              <span className="text-sm font-medium text-blue-600">Almost there!</span>
             </div>
           </div>
 
-          {/* Navigation Buttons */}
-          <div className="flex gap-3 pt-8">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => router.push("/onboarding/documents")}
-              className="px-6 py-2"
-            >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-              Back to Documents
-            </Button>
-
-            <Button
-              onClick={handleSubmit}
-              className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white"
-            >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              Submit Application
-            </Button>
+          {/* Progress Bar */}
+          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm font-medium text-slate-700">Application Progress</span>
+              <span className="text-sm font-semibold text-emerald-600">100% Complete</span>
+            </div>
+            <Progress value={100} className="h-2 mb-4" />
+            <div className="flex items-center justify-between text-xs text-slate-500">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <span>Information Collected</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <span>{documentsCount}/{totalDocuments} Documents</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Shield className="w-4 h-4 text-blue-500" />
+                <span>Ready to Submit</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Right Sidebar - Placeholder for consistency */}
-      <div className="w-96 bg-gray-50 flex-shrink-0"></div>
+        {/* Application Information Card */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 mb-6">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+              <Building2 className="w-5 h-5 text-blue-600" />
+            </div>
+            <h2 className="text-2xl font-semibold text-slate-900">Application Information</h2>
+          </div>
+
+          <div className="space-y-6">
+            <Section title="Company Information" editLink="/onboarding" icon={<Building2 className="w-4 h-4" />}>
+              <InfoRow label="Company Name" value={formData.companyName} icon={<Building2 className="w-4 h-4" />} />
+              <InfoRow label="Company Address" value={formData.companyAddress} icon={<MapPin className="w-4 h-4" />} />
+            </Section>
+
+            <Section title="Project Details" editLink="/onboarding" icon={<FileText className="w-4 h-4" />}>
+              <InfoRow label="Project Name" value={formData.projectName} />
+              <InfoRow label="Project Address" value={formData.projectAddress} icon={<MapPin className="w-4 h-4" />} />
+              <InfoRow label="Nature of Business" value={formData.natureOfBusiness} />
+              <InfoRow label="Owner/Proponent" value={formData.ownerProponent} icon={<User className="w-4 h-4" />} />
+            </Section>
+
+            <Section title="Contact Person" editLink="/onboarding" icon={<User className="w-4 h-4" />}>
+              <InfoRow label="Full Name" value={formData.contactName} icon={<User className="w-4 h-4" />} />
+              <InfoRow label="Phone Number" value={formData.contactPhone} icon={<Phone className="w-4 h-4" />} />
+              <InfoRow label="Email Address" value={formData.contactEmail} icon={<Mail className="w-4 h-4" />} />
+            </Section>
+
+            {(formData.managingHeadEmail ||
+              formData.managingHeadContact ||
+              formData.pcoEmail ||
+              formData.pcoContact) && (
+              <Section title="Additional Contacts" editLink="/onboarding" icon={<User className="w-4 h-4" />}>
+                {(formData.managingHeadEmail || formData.managingHeadContact) && (
+                  <>
+                    <div className="text-xs font-semibold text-slate-700 uppercase tracking-wide py-2">
+                      Managing Head
+                    </div>
+                    <InfoRow label="Email" value={formData.managingHeadEmail} icon={<Mail className="w-4 h-4" />} />
+                    <InfoRow label="Contact Number" value={formData.managingHeadContact} icon={<Phone className="w-4 h-4" />} />
+                  </>
+                )}
+                {(formData.pcoEmail || formData.pcoContact) && (
+                  <>
+                    <div className="text-xs font-semibold text-slate-700 uppercase tracking-wide py-2 mt-3">
+                      Pollution Control Officer
+                    </div>
+                    <InfoRow label="Email" value={formData.pcoEmail} icon={<Mail className="w-4 h-4" />} />
+                    <InfoRow label="Contact Number" value={formData.pcoContact} icon={<Phone className="w-4 h-4" />} />
+                  </>
+                )}
+              </Section>
+            )}
+          </div>
+        </div>
+
+        {/* Documents Review Card */}
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 mb-8">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center">
+                <FileText className="w-5 h-5 text-emerald-600" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-semibold text-slate-900">Uploaded Documents</h2>
+                <p className="text-sm text-slate-500">{documentsCount} of {totalDocuments} documents uploaded</p>
+              </div>
+            </div>
+            <Link
+              href="/onboarding/documents"
+              className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700 font-medium"
+            >
+              <Edit2 className="w-3.5 h-3.5" />
+              Edit
+            </Link>
+          </div>
+          <div className="bg-slate-50/50 border border-slate-100 rounded-lg p-4">
+            <DocumentItem
+              name="Environmental Compliance Certificate (ECC)"
+              file={documents.ecc?.file}
+            />
+            <DocumentItem name="SEC/DTI Certificate" file={documents.secDti?.file} />
+            <DocumentItem name="Government ID of Proponent" file={documents.governmentId?.file} />
+          </div>
+        </div>
+
+        {/* Security & Trust Banner */}
+        <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-100 rounded-xl p-6 mb-8">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Shield className="w-6 h-6 text-blue-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Secure Submission</h3>
+              <p className="text-sm text-slate-600 mb-3">
+                Your information is encrypted and securely transmitted to DENR. Estimated review time: 2-3 business days.
+              </p>
+              <div className="flex items-center gap-4 text-xs text-slate-500">
+                <div className="flex items-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>SSL Encrypted</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>Fast Processing</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Verified Platform</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Premium Action Buttons */}
+        <div className="flex items-center justify-between gap-4">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => router.push("/onboarding/documents")}
+            className="px-6 py-3"
+            disabled={isSubmitting}
+          >
+            <Edit2 className="w-4 h-4 mr-2" />
+            Back to Documents
+          </Button>
+
+          <Button
+            onClick={handleSubmit}
+            disabled={!isComplete || isSubmitting}
+            className="px-8 py-3 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white font-semibold shadow-lg shadow-emerald-500/30 disabled:shadow-none disabled:from-slate-300 disabled:to-slate-300"
+          >
+            {isSubmitting ? (
+              <>
+                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Submitting...
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="w-5 h-5 mr-2" />
+                Submit Application
+              </>
+            )}
+          </Button>
+        </div>
+
+        {/* Helpful Note */}
+        <p className="text-center text-sm text-slate-500 mt-6">
+          By submitting, you confirm that all information provided is accurate and complete.
+        </p>
+      </div>
     </div>
   )
 }

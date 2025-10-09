@@ -3,127 +3,121 @@
 import { DocumentsHeader } from "./components/documents-header"
 import { DocumentsTable } from "./components/documents-table"
 import { QuickStats } from "./components/quick-stats"
-import { DocumentsToolbar } from "./components/documents-toolbar"
+import { Button } from "@/components/ui/button"
+import { Upload } from "lucide-react"
 
-// Mock data
+// Enhanced mock data with file metadata
 const mockDocuments = [
   {
     id: "1",
     name: "ECC_2024.pdf",
+    extension: "pdf",
     type: "Certificate",
-    project: "Batangas",
-    date: "Feb 28",
-    icon: "📜",
+    project: "Batangas Plant",
+    uploadedDate: "2024-02-28T10:30:00Z",
+    size: "2.4 MB",
+    uploadedBy: "Maria Santos",
   },
   {
     id: "2",
     name: "PTO_Application.pdf",
+    extension: "pdf",
     type: "Application",
-    project: "Batangas",
-    date: "Oct 5",
-    icon: "📄",
+    project: "Batangas Plant",
+    uploadedDate: "2024-10-05T14:20:00Z",
+    size: "1.8 MB",
+    uploadedBy: "Juan dela Cruz",
   },
   {
     id: "3",
     name: "SMR_Q3_2024.xlsx",
+    extension: "xlsx",
     type: "Report",
     project: "All Projects",
-    date: "Jul 15",
-    icon: "📊",
+    uploadedDate: "2024-07-15T09:00:00Z",
+    size: "456 KB",
+    uploadedBy: "Pedro Reyes",
   },
   {
     id: "4",
     name: "Site_Plan.dwg",
+    extension: "dwg",
     type: "Technical",
-    project: "Laguna",
-    date: "Jan 10",
-    icon: "🏗️",
+    project: "Laguna Warehouse",
+    uploadedDate: "2024-01-10T16:45:00Z",
+    size: "12.3 MB",
+    uploadedBy: "Sofia Martinez",
   },
   {
     id: "5",
     name: "EIA_Report.pdf",
+    extension: "pdf",
     type: "Assessment",
-    project: "Batangas",
-    date: "Jan 8",
-    icon: "📋",
+    project: "Batangas Plant",
+    uploadedDate: "2024-01-08T11:15:00Z",
+    size: "5.7 MB",
+    uploadedBy: "Michael Tan",
   },
   {
     id: "6",
     name: "Lab_Results.pdf",
+    extension: "pdf",
     type: "Analysis",
-    project: "Batangas",
-    date: "Sep 20",
-    icon: "🔬",
+    project: "Batangas Plant",
+    uploadedDate: "2024-09-20T13:30:00Z",
+    size: "890 KB",
+    uploadedBy: "Lisa Wong",
   },
   {
     id: "7",
     name: "Hazwaste_ID.pdf",
+    extension: "pdf",
     type: "Certificate",
-    project: "Laguna",
-    date: "Mar 15",
-    icon: "📑",
+    project: "Laguna Warehouse",
+    uploadedDate: "2024-03-15T08:00:00Z",
+    size: "1.2 MB",
+    uploadedBy: "Anna Lim",
   },
   {
     id: "8",
     name: "DP_Draft.docx",
+    extension: "docx",
     type: "Draft",
-    project: "Batangas",
-    date: "Oct 5",
-    icon: "📝",
+    project: "Batangas Plant",
+    uploadedDate: "2024-10-05T15:00:00Z",
+    size: "234 KB",
+    uploadedBy: "Roberto Cruz",
   },
 ]
 
 export default function DocumentsPage() {
   return (
-    <div className="flex-1 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          {/* Document Vault Header */}
-          <div className="lg:col-span-2">
-            <DocumentsHeader />
-          </div>
-
-          {/* Quick Stats */}
-          <div className="lg:col-span-1">
-            <QuickStats />
-          </div>
-        </div>
-
-        {/* Documents Table */}
-        <div className="bg-white rounded-lg border border-gray-200 shadow-sm">
-          <DocumentsTable documents={mockDocuments} />
-
-          {/* Pagination */}
-          <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-            <div className="text-sm text-gray-600">Showing 8 of 47 documents</div>
-            <div className="flex items-center gap-2">
-              <button className="px-3 py-1 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">
-                1
-              </button>
-              <button className="px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded">
-                2
-              </button>
-              <button className="px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded">
-                3
-              </button>
-              <button className="px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded">
-                4
-              </button>
-              <button className="px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded">
-                5
-              </button>
-              <button className="px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded">
-                6
-              </button>
-              <button className="px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded">
-                →
-              </button>
+    <div className="min-h-screen bg-slate-50/50">
+      <div className="max-w-7xl mx-auto p-6">
+        {/* Header with Stats */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-2xl font-semibold text-slate-900">Documents</h1>
+              <p className="text-sm text-slate-500 mt-1">
+                Manage all your environmental compliance documents
+              </p>
             </div>
+            <Button className="gap-2">
+              <Upload className="w-4 h-4" />
+              Upload Document
+            </Button>
           </div>
 
-          {/* Action Buttons */}
-          <DocumentsToolbar />
+          {/* Stats Bar */}
+          <QuickStats />
         </div>
+
+        {/* Search & Filters */}
+        <DocumentsHeader />
+
+        {/* Documents List */}
+        <DocumentsTable documents={mockDocuments} />
       </div>
     </div>
   )

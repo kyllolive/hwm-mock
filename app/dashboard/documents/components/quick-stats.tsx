@@ -1,35 +1,54 @@
 "use client"
 
+import { Files, HardDrive, TrendingUp } from "lucide-react"
+
 export function QuickStats() {
+  const storagePercent = 28.5
+
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
-      <h3 className="text-xl font-semibold text-gray-900 mb-6">Quick Stats</h3>
-
-      <div className="space-y-4">
-        <div className="flex items-start gap-3">
-          <div className="text-2xl">📁</div>
-          <div>
-            <div className="text-sm font-medium text-gray-700">Total Files</div>
-            <div className="text-2xl font-bold text-gray-900">47</div>
+    <div className="grid grid-cols-3 gap-3">
+      {/* Total Files */}
+      <div className="bg-white border border-slate-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
+            <Files className="w-5 h-5 text-blue-600" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-xs text-slate-500">Total Files</div>
+            <div className="text-xl font-semibold text-slate-900">47</div>
           </div>
         </div>
+      </div>
 
-        <div className="flex items-start gap-3">
-          <div className="text-2xl">💾</div>
-          <div className="flex-1">
-            <div className="text-sm font-medium text-gray-700 mb-2">Storage Used</div>
-            <div className="text-sm font-semibold text-gray-900 mb-2">285 MB / 1 GB</div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div className="bg-blue-600 h-2 rounded-full" style={{ width: "28.5%" }}></div>
-            </div>
+      {/* Storage Used */}
+      <div className="bg-white border border-slate-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0">
+            <HardDrive className="w-5 h-5 text-purple-600" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-xs text-slate-500">Storage</div>
+            <div className="text-sm font-semibold text-slate-900">285 MB</div>
           </div>
         </div>
+        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+          <div
+            className="bg-purple-600 h-1.5 rounded-full transition-all duration-500"
+            style={{ width: `${storagePercent}%` }}
+          />
+        </div>
+        <div className="mt-1 text-[10px] text-slate-400">28% of 1 GB used</div>
+      </div>
 
-        <div className="flex items-start gap-3">
-          <div className="text-2xl">📤</div>
-          <div>
-            <div className="text-sm font-medium text-gray-700">Last Upload</div>
-            <div className="text-sm text-gray-600">2 hours ago</div>
+      {/* Recent Activity */}
+      <div className="bg-white border border-slate-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0">
+            <TrendingUp className="w-5 h-5 text-emerald-600" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-xs text-slate-500">This Month</div>
+            <div className="text-xl font-semibold text-slate-900">12</div>
           </div>
         </div>
       </div>

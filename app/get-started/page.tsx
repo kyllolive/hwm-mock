@@ -35,11 +35,11 @@ const onboardingSteps = [
   {
     title: "Legal Advice Disclaimer",
     description:
-      "For legal advice, please seek the assistance of an attorney. Apo is not your attorney, nor are its employees. Apo provides access to software and self-help materials.",
+      "For legal advice, please seek the assistance of an attorney. HWMS is not your attorney, nor are its employees. HWMS provides access to software and self-help materials.",
   },
   {
     title: "Terms & Privacy",
-    description: "You agree to the Apo Terms of Service and accept Apo's Privacy Policy.",
+    description: "You agree to the HWMS Terms of Service and accept HWMS's Privacy Policy.",
   },
 ]
 

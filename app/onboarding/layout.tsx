@@ -13,7 +13,7 @@ const sections = [
   },
   {
     id: "documents",
-    name: "Upload Documents",
+    name: "Supporting Documents",
     href: "/onboarding/documents",
     description: "Required certificates and IDs",
   },
@@ -58,7 +58,7 @@ export default function OnboardingLayout({ children }: { children: React.ReactNo
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                 />
               </svg>
-              <h1 className="text-base font-semibold text-slate-900">Apo</h1>
+              <h1 className="text-base font-semibold text-slate-900">HWMS</h1>
             </div>
             <div className="text-sm text-slate-600">DENR Application — Standard Permit</div>
           </div>

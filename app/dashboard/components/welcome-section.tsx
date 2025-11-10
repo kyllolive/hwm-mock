@@ -38,7 +38,9 @@ export function WelcomeSection({ userInfo }: WelcomeSectionProps) {
                 <span className="text-3xl font-semibold text-slate-900 leading-none">
                   {userInfo.complianceScore}%
                 </span>
-                <div className={`flex items-center gap-0.5 ${isPositiveTrend ? 'text-emerald-600' : 'text-rose-600'}`}>
+                <div
+                  className={`flex items-center gap-0.5 ${isPositiveTrend ? "text-emerald-600" : "text-rose-600"}`}
+                >
                   {isPositiveTrend ? (
                     <TrendingUp className="w-4 h-4" />
                   ) : (
@@ -49,7 +51,7 @@ export function WelcomeSection({ userInfo }: WelcomeSectionProps) {
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400 mt-1">Compliance Score</p>
+              <p className="text-xs text-slate-400 mt-1">Storage Capacity</p>
             </div>
           </div>
 
@@ -62,7 +64,7 @@ export function WelcomeSection({ userInfo }: WelcomeSectionProps) {
           {/* Pending Tasks */}
           <div className="text-right">
             <div className="text-3xl font-semibold text-amber-600 leading-none">3</div>
-            <div className="text-xs text-slate-400 mt-1">Pending Tasks</div>
+            <div className="text-xs text-slate-400 mt-1">Pending Collections</div>
           </div>
         </div>
       </div>

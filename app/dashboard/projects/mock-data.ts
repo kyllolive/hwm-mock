@@ -2,7 +2,17 @@
 
 import type { ApplicationStatus } from "@/app/dashboard/components/badges"
 
-export type PermitType = "PTO" | "DP" | "ECC" | "Hazwaste ID" | "COC"
+export type PermitType =
+  | "PTO"
+  | "DP"
+  | "ECC"
+  | "Hazwaste ID"
+  | "COC"
+  | "HWID"
+  | "TSD"
+  | "COT"
+  | "PTT"
+  | "TRC"
 export type PermitStatus = ApplicationStatus
 
 export interface Permit {
@@ -38,9 +48,8 @@ export const projectsList: ProjectListItem[] = [
     pco: "Maria Santos",
     pcoEmail: "maria.santos@abcmfg.com",
     permits: [
-      { type: "ECC", status: "approved", expiryDate: "Dec 2025" },
-      { type: "PTO", status: "pending" },
-      { type: "DP", status: "submitted" },
+      { type: "TSD", status: "approved", expiryDate: "Dec 2025" },
+      { type: "HWID", status: "pending" },
     ],
     projectType: "Manufacturing Facility",
     lastUpdated: "2h ago",
@@ -57,8 +66,8 @@ export const projectsList: ProjectListItem[] = [
     pco: "Anna Lim",
     pcoEmail: "anna.lim@lagunadc.ph",
     permits: [
-      { type: "ECC", status: "approved", expiryDate: "Mar 2026" },
-      { type: "Hazwaste ID", status: "approved", expiryDate: "Jun 2025" },
+      { type: "COT", status: "approved", expiryDate: "Mar 2026" },
+      { type: "HWID", status: "approved", expiryDate: "Jun 2025" },
     ],
     projectType: "Storage & Distribution Facility",
     lastUpdated: "1d ago",
@@ -75,8 +84,8 @@ export const projectsList: ProjectListItem[] = [
     pco: "Roberto Cruz",
     pcoEmail: "roberto.cruz@caviteip.com",
     permits: [
-      { type: "ECC", status: "submitted" },
-      { type: "PTO", status: "draft" },
+      { type: "TSD", status: "submitted" },
+      { type: "HWID", status: "draft" },
     ],
     projectType: "Industrial Development",
     lastUpdated: "3d ago",
@@ -93,10 +102,10 @@ export const projectsList: ProjectListItem[] = [
     pco: "Lisa Wong",
     pcoEmail: "lisa.wong@greentech.ph",
     permits: [
-      { type: "ECC", status: "approved", expiryDate: "Sep 2025" },
-      { type: "PTO", status: "approved", expiryDate: "Sep 2025" },
-      { type: "DP", status: "approved", expiryDate: "Sep 2025" },
-      { type: "Hazwaste ID", status: "pending" },
+      { type: "TSD", status: "approved", expiryDate: "Sep 2025" },
+      { type: "HWID", status: "approved", expiryDate: "Sep 2025" },
+      { type: "TRC", status: "approved", expiryDate: "Sep 2025" },
+      { type: "PTT", status: "pending" },
     ],
     projectType: "Recycling & Waste Management",
     lastUpdated: "5h ago",

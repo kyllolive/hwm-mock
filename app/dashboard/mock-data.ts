@@ -67,9 +67,9 @@ export const projects: Project[] = [
     name: "Batangas Plant",
     type: "factory",
     permits: [
-      { type: "ECC", status: "approved" },
-      { type: "PTO", status: "pending", daysElapsed: "2 days" },
-      { type: "DP", status: "submitted" },
+      { type: "TSD", status: "approved" },
+      { type: "HWID", status: "pending", daysElapsed: "2 days" },
+      // { type: "DP", status: "submitted" },
     ],
     lastUpdate: "2 hours ago",
     progress: 75,
@@ -79,8 +79,8 @@ export const projects: Project[] = [
     name: "Laguna Warehouse",
     type: "warehouse",
     permits: [
-      { type: "ECC", status: "submitted" },
-      { type: "Hazwaste", status: "approved" },
+      { type: "COT", status: "submitted" },
+      { type: "HWID", status: "approved" },
     ],
     lastUpdate: "5 hours ago",
     progress: 60,
@@ -98,13 +98,13 @@ export const projectLimits = {
 export const upcomingDeadlines: Deadline[] = [
   {
     date: "Oct 15",
-    description: "Quarterly SMR Report",
+    description: "Completed Treatment",
     priority: "high",
     daysLeft: 7,
   },
   {
     date: "Oct 30",
-    description: "PTO Renewal Due",
+    description: "Pending Treatment",
     priority: "high",
     daysLeft: 22,
   },
@@ -119,28 +119,28 @@ export const upcomingDeadlines: Deadline[] = [
 // Recent Activity
 export const recentActivity: Activity[] = [
   {
-    title: "ECC Certificate",
-    description: "Environmental Compliance Certificate approved for Batangas Plant",
+    title: "Request for Treatment",
+    description: "Request for Treatment approved for Batangas Plant",
     timestamp: "2 hrs ago",
     action: "approved",
-    user: "DENR Officer",
-    userInitials: "DO"
+    user: "Juan Dela Cruz",
+    userInitials: "JD",
   },
   {
-    title: "Project Documents",
-    description: "ECC Certificate uploaded to Batangas Plant project",
+    title: "Certificate of Treatment Issued",
+    description: "Certificate of Treatment issued for Batangas Plant",
     timestamp: "5 hrs ago",
     action: "uploaded",
     user: "Juan Dela Cruz",
-    userInitials: "JD"
+    userInitials: "JD",
   },
   {
-    title: "PTO Application",
-    description: "Permit to Operate application submitted for review",
+    title: "Request for Treatment",
+    description: "Request for Treatment submitted for review",
     timestamp: "Yesterday",
     action: "submitted",
     user: "Juan Dela Cruz",
-    userInitials: "JD"
+    userInitials: "JD",
   },
   {
     title: "Project Settings",
@@ -148,24 +148,12 @@ export const recentActivity: Activity[] = [
     timestamp: "2 days ago",
     action: "updated",
     user: "Juan Dela Cruz",
-    userInitials: "JD"
+    userInitials: "JD",
   },
 ]
 
 // Permits Overview
 export const permits: Permit[] = [
-  {
-    type: "ECC",
-    status: "approved",
-    validUntil: "Dec 31, 2025",
-    daysLeft: 87,
-  },
-  {
-    type: "PTO",
-    status: "pending",
-    validUntil: "Oct 30, 2024",
-    daysLeft: 23,
-  },
   {
     type: "Hazwaste ID",
     status: "approved",

@@ -10,6 +10,35 @@ export interface ProjectDetail {
   address: string
   createdDate: string
   progress: number
+  // Additional profile fields for waste management
+  managingHead?: string
+  contactNumber?: string
+  natureOfBusiness?: string
+  city?: string
+  barangay?: string
+  streetAddress?: string
+  hazardousWasteRef?: string
+  permitToTransportRef?: string
+}
+
+// Waste Management Data Types
+export type WasteLogStatus = "pending collection" | "pending treatment" | "treatment complete"
+
+export interface WasteLog {
+  id: string
+  referenceNumber: string
+  volume: number // in m³
+  collectedBy: string
+  dateCollected?: string
+  treatedDate?: string
+  status: WasteLogStatus
+}
+
+export interface WasteChartDataPoint {
+  month: string
+  antibiotics: number // percentage
+  veterinaryPhyto: number // percentage
+  others: number // percentage
 }
 
 // Application/Permit statuses
@@ -144,14 +173,22 @@ export interface Document {
 export const projectDetails: Record<string, ProjectDetail> = {
   "1": {
     id: "1",
-    name: "Batangas Plant",
+    name: "River Plant Corporation",
     icon: "🏭",
-    type: "Manufacturing Facility",
-    region: "Region IV-A",
+    type: "Private",
+    region: "Region VII",
     psicCode: "3700",
-    address: "Brgy. Pinamucan, Batangas City, Batangas",
+    address: "Block 12, Governor Olango Street",
     createdDate: "Jan 5, 2024",
     progress: 75,
+    managingHead: "Engr. Michael Jackson De Jordan",
+    contactNumber: "+63 917 567 890",
+    natureOfBusiness: "Private",
+    city: "Cebu City",
+    barangay: "Kamputhaw",
+    streetAddress: "Block 12, Governor Olango Street",
+    hazardousWasteRef: "M501",
+    permitToTransportRef: "PT11034567",
   },
   "2": {
     id: "2",
@@ -794,4 +831,59 @@ export const projectDocuments: Record<string, Document[]> = {
       category: "Technical Reports",
     },
   ],
+}
+
+// Waste Logs for each project
+export const projectWasteLogs: Record<string, WasteLog[]> = {
+  "1": [
+    {
+      id: "log1",
+      referenceNumber: "REF003",
+      volume: 100,
+      collectedBy: "EZ Haulers Inc.",
+      dateCollected: undefined,
+      treatedDate: undefined,
+      status: "pending collection",
+    },
+    {
+      id: "log2",
+      referenceNumber: "REF002",
+      volume: 150,
+      collectedBy: "EZ Haulers Inc.",
+      dateCollected: "11/11/2025",
+      treatedDate: undefined,
+      status: "pending treatment",
+    },
+    {
+      id: "log3",
+      referenceNumber: "REF001",
+      volume: 67,
+      collectedBy: "EZ Haulers Inc.",
+      dateCollected: "11/01/2025",
+      treatedDate: "11/05/2025",
+      status: "treatment complete",
+    },
+  ],
+  "2": [],
+  "3": [],
+}
+
+// Waste Breakdown Chart Data for each project
+export const projectWasteChartData: Record<string, WasteChartDataPoint[]> = {
+  "1": [
+    { month: "Jan", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "Feb", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "Mar", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "Apr", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "May", antibiotics: 35, veterinaryPhyto: 38, others: 0 },
+    { month: "Jun", antibiotics: 40, veterinaryPhyto: 45, others: 20 },
+    { month: "Jul", antibiotics: 90, veterinaryPhyto: 0, others: 0 },
+    { month: "Aug", antibiotics: 45, veterinaryPhyto: 0, others: 0 },
+    { month: "Sep", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "Oct", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "Nov", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+    { month: "Dec", antibiotics: 0, veterinaryPhyto: 0, others: 0 },
+  ],
+  "2": [],
+  "3": [],
 }

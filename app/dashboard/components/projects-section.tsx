@@ -1,16 +1,10 @@
 "use client"
 
 import { Project } from "../mock-data"
-import {
-  Building2,
-  Warehouse,
-  Building,
-  Plus,
-  MoreVertical,
-  TrendingUp
-} from "lucide-react"
+import { Building2, Warehouse, Building, Plus, MoreVertical, TrendingUp } from "lucide-react"
 import { ApplicationBadge } from "./badges"
 import type { ApplicationType } from "./badges"
+import { PermitType } from "../projects/mock-data"
 
 interface ProjectsSectionProps {
   projects: Project[]
@@ -21,10 +15,7 @@ interface ProjectsSectionProps {
   }
 }
 
-export function ProjectsSection({
-  projects,
-  projectLimits,
-}: ProjectsSectionProps) {
+export function ProjectsSection({ projects, projectLimits }: ProjectsSectionProps) {
   const getProjectIcon = (type: string) => {
     switch (type) {
       case "factory":
@@ -66,13 +57,9 @@ export function ProjectsSection({
                 <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
                   <Icon className="w-4 h-4 text-slate-600" />
                 </div>
-
-                {/* Left Section - Project Info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <h3 className="text-sm font-semibold text-slate-900">
-                      {project.name}
-                    </h3>
+                    <h3 className="text-sm font-semibold text-slate-900">{project.name}</h3>
                   </div>
                   <p className="text-[11px] text-slate-500 mb-1.5">
                     Last updated {project.lastUpdate}
@@ -85,15 +72,9 @@ export function ProjectsSection({
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {project.permits.map((permit, idx) => {
-                        const permitType = permit.type.toLowerCase().replace(" ", "") as ApplicationType
+                        const permitType = permit.type as PermitType
 
-                        return (
-                          <ApplicationBadge
-                            key={idx}
-                            type={permitType}
-                            size="sm"
-                          />
-                        )
+                        return <ApplicationBadge key={idx} type={permitType} size="sm" />
                       })}
                     </div>
                   </div>
@@ -133,13 +114,9 @@ export function ProjectsSection({
                     <div className="text-center">
                       <div className="flex items-center gap-0.5">
                         <TrendingUp className="w-2.5 h-2.5 text-emerald-600" />
-                        <span className="text-[9px] font-medium text-emerald-600">
-                          On track
-                        </span>
+                        <span className="text-[9px] font-medium text-emerald-600">On track</span>
                       </div>
-                      <p className="text-[9px] text-slate-500">
-                        {100 - project.progress}% left
-                      </p>
+                      <p className="text-[9px] text-slate-500">{100 - project.progress}% left</p>
                     </div>
                   </div>
                 )}
@@ -163,9 +140,7 @@ export function ProjectsSection({
           }`}
         >
           <Plus className="w-4 h-4 text-slate-400 mb-1" />
-          <span className="text-sm font-medium text-slate-600">
-            Add New Project
-          </span>
+          <span className="text-sm font-medium text-slate-600">Add New Project</span>
           <span className="text-xs text-slate-500 mt-0.5">
             {projectLimits.total - projectLimits.used} slot remaining
           </span>

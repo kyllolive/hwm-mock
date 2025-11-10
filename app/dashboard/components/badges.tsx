@@ -12,10 +12,23 @@ import {
   IconFilePencil,
   IconSparkles,
   IconShield,
+  IconCircle,
 } from "@tabler/icons-react"
+import type { PermitType } from "../projects/mock-data"
 
 // Unified status types for all use cases
-export type ApplicationStatus = "approved" | "pending" | "submitted" | "draft" | "expired" | "completed" | "failed" | "under review"
+export type ApplicationStatus =
+  | "approved"
+  | "pending"
+  | "submitted"
+  | "draft"
+  | "expired"
+  | "completed"
+  | "failed"
+  | "under review"
+  | "pending collection"
+  | "pending treatment"
+  | "treatment complete"
 
 interface StatusBadgeProps {
   status: ApplicationStatus
@@ -28,16 +41,24 @@ export function StatusBadge({ status, size = "md", className }: StatusBadgeProps
     switch (status) {
       case "approved":
       case "completed":
+      case "treatment complete":
         return {
           bg: "bg-emerald-600",
           text: "text-white",
           icon: IconCircleCheck,
         }
       case "pending":
+      case "pending treatment":
         return {
           bg: "bg-amber-600",
           text: "text-white",
           icon: IconClock,
+        }
+      case "pending collection":
+        return {
+          bg: "bg-red-600",
+          text: "text-white",
+          icon: IconAlertCircle,
         }
       case "submitted":
       case "under review":
@@ -92,7 +113,7 @@ export function StatusBadge({ status, size = "md", className }: StatusBadgeProps
 }
 
 // Application types with their Tabler icons
-export type ApplicationType = "ecc" | "pto" | "discharge" | "hazwaste" | "hazwasteid" | "dp"
+export type ApplicationType = PermitType
 
 interface ApplicationBadgeProps {
   type: ApplicationType
@@ -101,29 +122,48 @@ interface ApplicationBadgeProps {
 }
 
 export function ApplicationBadge({ type, size = "md", className }: ApplicationBadgeProps) {
-  const getTypeConfig = (type: ApplicationType) => {
+  const getTypeConfig = (type: PermitType) => {
     switch (type) {
-      case "ecc":
+      case "ECC":
         return {
           label: "ECC",
           icon: IconCircleCheck,
         }
-      case "pto":
+      case "PTO":
         return {
           label: "PTO",
           icon: IconClock,
         }
-      case "discharge":
-      case "dp":
+      case "COC":
         return {
-          label: "Discharge",
+          label: "COC",
+          icon: IconSparkles,
+        }
+      case "HWID":
+        return {
+          label: "HWID",
+          icon: IconShield,
+        }
+      case "TSD":
+        return {
+          label: "TSD",
+          icon: IconTrash,
+        }
+      case "COT":
+        return {
+          label: "COT",
           icon: IconFileText,
         }
-      case "hazwaste":
-      case "hazwasteid":
+      case "PTT":
         return {
-          label: "Hazwaste",
-          icon: IconFileText,
+          label: "PTT",
+          icon: IconCircle,
+        }
+      case "TRC":
+      default:
+        return {
+          label: type,
+          icon: IconCircle,
         }
     }
   }
@@ -150,7 +190,7 @@ export function ApplicationBadge({ type, size = "md", className }: ApplicationBa
       )}
     >
       <Icon size={iconSizes[size]} stroke={2} />
-      {config.label}
+      {config.label.toUpperCase()}
     </span>
   )
 }
@@ -318,9 +358,13 @@ export function getStatusIndicator(status: ApplicationStatus): string {
   switch (status) {
     case "approved":
     case "completed":
+    case "treatment complete":
       return "✓"
     case "pending":
+    case "pending treatment":
       return "○"
+    case "pending collection":
+      return "!"
     case "submitted":
     case "under review":
       return "●"
@@ -341,9 +385,13 @@ export function getStatusColor(status: ApplicationStatus): string {
   switch (status) {
     case "approved":
     case "completed":
+    case "treatment complete":
       return "text-emerald-600"
     case "pending":
+    case "pending treatment":
       return "text-amber-600"
+    case "pending collection":
+      return "text-red-600"
     case "submitted":
     case "under review":
       return "text-blue-600"
@@ -368,18 +416,11 @@ export function getProjectStatus(permits: PermitForStatus[]): {
   label: string
   color: string
 } {
-  const hasExpired = permits.some(
-    (p) => p.status === "expired" || p.status === "failed"
-  )
+  const hasExpired = permits.some((p) => p.status === "expired" || p.status === "failed")
   const hasPending = permits.some(
-    (p) =>
-      p.status === "pending" ||
-      p.status === "submitted" ||
-      p.status === "under review"
+    (p) => p.status === "pending" || p.status === "submitted" || p.status === "under review"
   )
-  const allApproved = permits.every(
-    (p) => p.status === "approved" || p.status === "completed"
-  )
+  const allApproved = permits.every((p) => p.status === "approved" || p.status === "completed")
 
   if (hasExpired) return { label: "Action Required", color: "text-red-600" }
   if (allApproved) return { label: "Compliant", color: "text-emerald-600" }

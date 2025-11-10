@@ -83,14 +83,14 @@ export function PermitItem({ permit }: PermitItemProps) {
   // Map permit type to ApplicationType for badge
   const getPermitTypeForBadge = (): ApplicationType => {
     const typeMap: Record<string, ApplicationType> = {
-      "PTO": "pto",
-      "DP": "dp",
-      "ECC": "ecc",
-      "Hazwaste ID": "hazwasteid",
-      "PCO ID": "hazwasteid", // Reuse hazwaste icon for PCO
-      "COC": "discharge",
+      PTO: "PTO",
+      DP: "DP",
+      ECC: "ECC",
+      "Hazwaste ID": "HWID",
+      "PCO ID": "HWID", // Reuse hazwaste icon for PCO
+      COC: "COC",
     }
-    return typeMap[permit.permitType] || "ecc"
+    return typeMap[permit.permitType] || "ECC"
   }
 
   return (
@@ -105,7 +105,9 @@ export function PermitItem({ permit }: PermitItemProps) {
           <div className="flex items-center gap-2 mt-0.5">
             <StatusBadge status={displayStatus} size="sm" />
             {permit.certificateNumber && (
-              <span className="text-[11px] font-mono text-slate-500">{permit.certificateNumber}</span>
+              <span className="text-[11px] font-mono text-slate-500">
+                {permit.certificateNumber}
+              </span>
             )}
           </div>
         </div>
